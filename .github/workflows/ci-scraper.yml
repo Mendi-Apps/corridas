@@ -97,7 +97,10 @@ jobs:
         github.event_name == 'push' ||
         (!github.event.pull_request.draft && needs.changes.outputs.scraper == 'true')
       )
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest became 26.04 (late 2026) and Playwright refuses it
+    # ("Playwright does not support chromium on ubuntu26.04-x64"). Move to
+    # ubuntu-latest again once the pinned Playwright supports it.
+    runs-on: ubuntu-24.04
     # Hard ceiling: a hung source/Playwright/geocode must fail fast, never ride
     # GitHub's 6h default and pin the runner for hours. The reconcile recheck,
     # geocoding and image-enrichment phases are wall-clock bounded in
