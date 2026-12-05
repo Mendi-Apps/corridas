@@ -1,21 +1,30 @@
 [TF Sports] token não encontrado, tentando sem autenticação
-[TF Sports] run-series: erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] run-series: erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/run-series?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=eventData.startDate:asc&filters[eventData][startDate][$gte]=2026-12-05&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] run-series: 0 eventos brutos
-[TF Sports] run-series(sem data): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] run-series(sem data): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/run-series?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=id:desc&filters[eventData][startDate][$null]=true&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] run-series(sem data): 0 eventos brutos
-[TF Sports] run-series(recentes): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] run-series(recentes): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/run-series?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=id:desc&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] run-series(recentes): 0 eventos brutos
-[TF Sports] events(data): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] events(data): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=eventData.startDate:asc&filters[eventData][startDate][$gte]=2026-12-05&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] events(data): 0 eventos brutos
-[TF Sports] events(sem data): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] events(sem data): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=id:desc&filters[eventData][startDate][$null]=true&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] events(sem data): 0 eventos brutos
-[TF Sports] events(recentes): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] events(recentes): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=id:desc&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] events(recentes): 0 eventos brutos
-[TF Sports] experiences: erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] experiences: erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/experiences?publicationState=preview&populate=deep,5&sort=eventData.startDate:asc&filters[eventData][startDate][$gte]=2026-12-05&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] experiences: 0 eventos brutos
-[TF Sports] experiences(sem data): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] experiences(sem data): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/experiences?publicationState=preview&populate=deep,5&sort=id:desc&filters[eventData][startDate][$null]=true&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] experiences(sem data): 0 eventos brutos
-[TF Sports] experiences(recentes): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] experiences(recentes): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/experiences?publicationState=preview&populate=deep,5&sort=id:desc&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] experiences(recentes): 0 eventos brutos
 [TF Sports] 0 corridas encontradas
 EVENT_COUNT:0
