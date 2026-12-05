@@ -21,7 +21,10 @@ concurrency:
 jobs:
   test:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest became 26.04 (late 2026) and Playwright refuses it
+    # ("Playwright does not support chromium on ubuntu26.04-x64"). Move to
+    # ubuntu-latest again once the pinned Playwright supports it.
+    runs-on: ubuntu-24.04
     # The browser suite runs in ~3-5 min; cap well above that to catch a hang.
     timeout-minutes: 25
     steps:
