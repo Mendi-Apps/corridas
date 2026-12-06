@@ -38,7 +38,8 @@ python -m scraper.main
 
 # Test a single source (used by CI). Path is the module name under scraper/sources/
 # or scraper/sources/evento_unico/. Prints first 5 events and FAILURE_NOTE: line on
-# failure, returns exit 1 on failure or zero events.
+# failure, returns exit 1 on failure or zero events (unless the source explains an
+# empty result — SINGLE_EVENT or NO_UPCOMING_REASON, see "Diagnosing and dropping").
 python -m scraper.test_source ticket_sports
 python -m scraper.test_source evento_unico/london
 
@@ -173,6 +174,10 @@ fails once but passes on re-check does not get disabled.
 ## Diagnosing and dropping failing sources
 
 **"0 eventos" alone is not sufficient evidence of WAF blocking.** A source returning zero events could be WAF, but it could equally be a scraper bug, a changed site structure, a seasonal lull with no upcoming events, or an API endpoint that moved. Never drop a source or declare it WAF-blocked based solely on a failed CI result.
+
+**An empty result is only healthy when the scraper explains it.** `test_source` fails a run with 0 events except in two cases, both declared by the scraper itself:
+- `SINGLE_EVENT = True` (and every `evento_unico/` module) — one recurring race between editions.
+- `NO_UPCOMING_REASON` — a module attribute a calendar source sets **during `scrape()`** when its catalog answered and parsed but every running event in it is already past (e.g. `ativo` between seasons). Set it only after checking that the feed was read, has running events, has no upcoming one that was dropped, and its newest event is recent (`ativo` uses 90 days), so a broken, empty or stale feed still fails. Reset it to `None` at the start of `scrape()`.
 
 The correct process before removing a source:
 

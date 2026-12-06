@@ -60,6 +60,16 @@ def run(source: str) -> int:
         if source.startswith("evento_unico/") or getattr(mod, "SINGLE_EVENT", False):
             print(f"ℹ️   {source}: 0 eventos (sem edição futura anunciada — comportamento esperado entre edições)")
             return 0
+        # A calendar source can be healthy and empty too: its catalog answered
+        # and parsed, but every running event in it is already past (e.g. Ativo
+        # between seasons). Such a scraper sets the module attribute
+        # NO_UPCOMING_REASON during scrape() — and only after checking that the
+        # catalog was read and has a recent event, so a broken, empty or stale
+        # feed still fails here.
+        reason = getattr(mod, "NO_UPCOMING_REASON", None)
+        if reason:
+            print(f"ℹ️   {source}: 0 eventos futuros — {reason}")
+            return 0
         print(f"⚠️   {source}: 0 eventos retornados")
         print("FAILURE_NOTE:0 eventos")
         return 1
