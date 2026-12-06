@@ -2,6 +2,7 @@
 from __future__ import annotations
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, timedelta
 
 from bs4 import BeautifulSoup
 
@@ -18,6 +19,15 @@ _RUNNING_TYPES = {"corrida de rua", "corrida de montanha", "trail running", "cor
 
 _CANONICAL = [(42.195, 41.5, 43.0), (21.097, 20.5, 21.5)]
 
+# Healthy-but-empty signal read by scraper.test_source. scrape() sets it when
+# the API answered with running events that are all in the past and the newest
+# is at most _RECENT_DAYS old — Ativo's calendar between seasons. A failed
+# fetch, a feed with no running events, a dropped upcoming event, or a feed
+# whose newest race is older than that (stale or dead feed) leave it None, so
+# those still count as failures.
+NO_UPCOMING_REASON: str | None = None
+_RECENT_DAYS = 90
+
 # Keyword-anchored time for Brazilian Portuguese race pages
 _HORARIO_KW_RE = re.compile(
     r"(?:hor[aá]rio|largada|in[íi]cio|sa[íi]da|hora\s+de\s+(?:in[íi]cio|largada|sa[íi]da))"
@@ -32,6 +42,8 @@ _GENERIC_TIME_RE = re.compile(
 
 
 def scrape() -> list[Corrida]:
+    global NO_UPCOMING_REASON
+    NO_UPCOMING_REASON = None
     today = today_iso()
     try:
         resp = get(API_URL)
@@ -54,7 +66,27 @@ def scrape() -> list[Corrida]:
                 print(f"[{SOURCE_NAME}] erro ao parsear '{ev.get('post_title')}': {e}")
 
     print(f"[{SOURCE_NAME}] {len(corridas)} corridas encontradas")
+    if not corridas:
+        NO_UPCOMING_REASON = _no_upcoming_reason(events, today)
     return corridas
+
+
+def _no_upcoming_reason(events: list[dict], today: str) -> str | None:
+    """Why an empty result is healthy, or None when it isn't (see NO_UPCOMING_REASON)."""
+    dates = sorted(
+        d for d in ((ev.get("dt_evento") or "")[:10] for ev in events
+                    if (ev.get("ds_tipo_evento") or "").lower() in _RUNNING_TYPES)
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)
+    )
+    if not dates or dates[-1] >= today:
+        return None
+    cutoff = (date.fromisoformat(today) - timedelta(days=_RECENT_DAYS)).isoformat()
+    if dates[-1] < cutoff:
+        return None
+    return (
+        f"o catálogo respondeu com {len(dates)} corrida(s), todas já realizadas "
+        f"(a mais recente em {dates[-1]})"
+    )
 
 
 def _parse_km(s: str) -> float | None:
