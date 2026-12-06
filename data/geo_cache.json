@@ -1,9 +1,33 @@
 {
+  "19.2849,-99.6763||mx": {
+    "estado": "MEX",
+    "pais": "MX"
+  },
+  "19.4152,-99.1990||mx": {
+    "estado": "CMX",
+    "pais": "MX"
+  },
+  "19.4229,-99.1757||mx": {
+    "estado": "CMX",
+    "pais": "MX"
+  },
+  "20.7383,-100.4828||mx": {
+    "estado": "QUE",
+    "pais": "MX"
+  },
+  "20.8365,-103.7318||mx": {
+    "estado": "JAL",
+    "pais": "MX"
+  },
   "311 w long st||us": {
     "estado": "OH",
     "pais": "US"
   },
   "A Ba Cang Zu Qiang Zu Zi Zhi Zhou ||cn": {
+    "estado": "",
+    "pais": "CN"
+  },
+  "De Hong Dai Zu Jing Po Zu Zi Zhi Zhou ||cn": {
     "estado": "",
     "pais": "CN"
   },
@@ -76,6 +100,10 @@
     "pais": "BR"
   },
   "aalborg||dk": {
+    "estado": "",
+    "pais": "DK"
+  },
+  "aarhus||dk": {
     "estado": "",
     "pais": "DK"
   },
@@ -2331,6 +2359,10 @@
     "estado": "FL",
     "pais": "US"
   },
+  "clevedon marine lake, clevedon, north somerset||gb": {
+    "estado": "ENG",
+    "pais": "GB"
+  },
   "cleveland||us": {
     "estado": "OH",
     "pais": "US"
@@ -3846,6 +3878,10 @@
   "guiche||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "guildford||gb": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "guilin||cn": {
     "estado": "",
@@ -5567,6 +5603,10 @@
     "estado": "",
     "pais": "SE"
   },
+  "lot||be": {
+    "estado": "",
+    "pais": "FR"
+  },
   "lou lou||se": {
     "estado": "",
     "pais": "FR"
@@ -6115,6 +6155,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "mg mg||br": {
+    "estado": "",
+    "pais": "MG"
+  },
   "miami beach||us": {
     "estado": "FL",
     "pais": "US"
@@ -6178,6 +6222,10 @@
   "minacu minacu||br": {
     "estado": "GO",
     "pais": "BR"
+  },
+  "minehead||gb": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "mineiros mineiros||br": {
     "estado": "GO",
@@ -8455,6 +8503,10 @@
     "estado": "MA",
     "pais": "US"
   },
+  "royal borough of greenwich||gb": {
+    "estado": "ENG",
+    "pais": "GB"
+  },
   "royal tunbridge wells||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -9711,6 +9763,10 @@
     "estado": "NY",
     "pais": "US"
   },
+  "szekesfehervar||hu": {
+    "estado": "",
+    "pais": "HU"
+  },
   "taboao da serra taboao da serra||br": {
     "estado": "SP",
     "pais": "BR"
@@ -10086,6 +10142,10 @@
   "toronto||ca": {
     "estado": "ON",
     "pais": "CA"
+  },
+  "torpoint||gb": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "torquay||gb": {
     "estado": "ENG",
