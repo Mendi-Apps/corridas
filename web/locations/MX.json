@@ -27,7 +27,11 @@
     },
     {
       "code": "CMX",
-      "name": "Mexico City"
+      "name": "Mexico City",
+      "aliases": [
+        "Ciudad de México",
+        "CDMX"
+      ]
     },
     {
       "code": "COA",
@@ -59,7 +63,10 @@
     },
     {
       "code": "MEX",
-      "name": "State of Mexico"
+      "name": "State of Mexico",
+      "aliases": [
+        "Estado de México"
+      ]
     },
     {
       "code": "MIC",
