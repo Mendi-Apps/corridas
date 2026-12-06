@@ -1,261 +1,279 @@
 [main] iniciando scraping...
-[main] 13190 corridas no estado anterior
-[main] priorizando 6 fonte(s) com falha anterior: tf_sports, tf_sports_app, ativo, minhas_inscricoes, brasil_corrida, carreras_mexico
-[Carreras MÃ©xico] page 0: erro Client error '401 Unauthorized' for url 'https://www.tiempometa.com/api3/js_site/events?api_key=48513987f33edea8&page=0&page_size=50&target_url=https%3A%2F%2Fcarrerasmexico.com%2F'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
-[Carreras MÃ©xico] 0 corridas encontradas
-[Atletis] 68 candidatos de 75 eventos
+[main] 13227 corridas no estado anterior
+[main] priorizando 55 fonte(s) com falha anterior: atletis, central_da_corrida, ticket_sports, tf_sports, tf_sports_app, iguana_sports, yescom, ativo, mks_esportes, corridas_brasil, minhas_inscricoes, runner_brasil, teniscerto_provas, brasil_corrida, portal_das_corridas, conta_passos, correr_brasilia, bora_correr, circuito_das_estacoes, largada_esportiva, maratona_rio, maratona_porto_alegre, sp_city_marathon, evento_unico/sao_silvestre, evento_unico/tokyo, evento_unico/boston, evento_unico/london, evento_unico/berlin, evento_unico/chicago, evento_unico/nyc, evento_unico/sydney, evento_unico/venice, evento_unico/prague, evento_unico/copenhagen, evento_unico/stockholm, evento_unico/amsterdam, evento_unico/dublin, evento_unico/athens, evento_unico/valencia, evento_unico/comrades, evento_unico/paris, evento_unico/edinburgh, evento_unico/great_north_run, evento_unico/cardiff_half, evento_unico/manchester, evento_unico/manchester_half, evento_unico/brighton, volta_do_lago, runsignup, raceroster, usroadrunning, worldsmarathons, finishers, asdeporte, carreras_mexico
+[Atletis] 67 candidatos de 72 eventos
+[MKS Esportes] pulando 'Meia De Búzios' (sem distâncias publicadas)
+[MKS Esportes] 2 corridas encontradas
 [Minhas Inscrições] modalidade corrida-de-rua: 0 candidato(s)
-[Central da Corrida] sem distâncias, pulando: 'Corrida Do Idoso Taguaparque'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Sp)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Mg)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Rj)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Pr)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Sc)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Ce)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Pe)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K (Mt)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km (Mt)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Df)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Go)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Rs)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Ma)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Ba)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Se)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Novembro (Pa)'
-[Central da Corrida] sem distâncias, pulando: 'Treinão Vila Run'
+[Ativo] 0 corridas encontradas
+[Runner Brasil] 18 eventos no calendário
+[TF Sports App] token não encontrado, tentando sem autenticação
+[TF Sports] token não encontrado, tentando sem autenticação
+[Iguana Sports] 5 corridas encontradas
 [Central da Corrida] sem distâncias, pulando: '10 Milhas Dos Lindões'
+[Minhas Inscrições] modalidade trail-run: 0 candidato(s)
+[TF Sports] run-series: erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/run-series?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=eventData.startDate:asc&filters[eventData][startDate][$gte]=2026-12-06&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+[TF Sports] run-series: 0 eventos brutos
+[TF Sports App] events(data,pt-BR): erro página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate=deep,6&sort=eventData.startDate:asc&filters[eventData][startDate][$gte]=2026-12-06&locale=pt-BR&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+[TF Sports App] events(data,pt-BR): 0 brutos
+[TF Sports] run-series(sem data): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/run-series?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=id:desc&filters[eventData][startDate][$null]=true&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+[TF Sports App] events(sem-data,pt-BR): erro página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate=deep,6&sort=id:desc&filters[eventData][startDate][$null]=true&locale=pt-BR&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+[TF Sports App] events(sem-data,pt-BR): 0 brutos[TF Sports] run-series(sem data): 0 eventos brutos
+
+[TF Sports App] events(recentes,pt-BR): erro página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate=deep,6&sort=id:desc&locale=pt-BR&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503[TF Sports] run-series(recentes): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/run-series?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=id:desc&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+[TF Sports] run-series(recentes): 0 eventos brutos
+
+[TF Sports App] events(recentes,pt-BR): 0 brutos
+[TF Sports App] total Strapi locale=pt-BR: 0 únicos
+[Ticket Sports] distâncias de 'Corrida Da Laranja' obtidas do regulamento
+[Central da Corrida] sem distâncias, pulando: 'The Best Run'
 [Central da Corrida] sem distâncias, pulando: 'Corrida 6 Anos By Joy'
 [Central da Corrida] sem distâncias, pulando: '5 Imbé Night Run'
-[Central da Corrida] sem distâncias, pulando: 'Cmbrun/27'
-[Central da Corrida] 46 corridas encontradas
-[MKS Esportes] pulando 'Meia De Búzios' (sem distâncias publicadas)
-[Ativo] 0 corridas encontradas
-[TF Sports] token não encontrado, tentando sem autenticação
-[TF Sports App] token não encontrado, tentando sem autenticação
-[Brasil Corrida] 6 corridas encontradas
-[Minhas Inscrições] modalidade trail-run: 0 candidato(s)
-[Iguana Sports] 7 corridas encontradas
-[MKS Esportes] 2 corridas encontradas
-[TF Sports] run-series: erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
-[TF Sports] run-series: 0 eventos brutos
-[Runner Brasil] 21 eventos no calendário
-[TF Sports App] events(data,pt-BR): erro página 1: painel-website.tfsports.com.br bloqueado (403)
-[TF Sports App] events(data,pt-BR): 0 brutos
-[TF Sports] run-series(sem data): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
-[TF Sports] run-series(sem data): 0 eventos brutos
-[TF Sports] run-series(recentes): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
-[TF Sports] run-series(recentes): 0 eventos brutos
-[Ticket Sports] distâncias de '1 Corrida Do Cav 20 Anos' obtidas do regulamento
-[Corridas Brasil] 1834 eventos na listagem, buscando detalhes...
-[Conta Passos] 2 corridas encontradas
-[Portal das Corridas] 196 páginas para inspecionar
-[TF Sports App] events(sem-data,pt-BR): erro página 1: painel-website.tfsports.com.br bloqueado (403)[TF Sports] events(data): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[Portal das Corridas] 199 páginas para inspecionar
+[Brasil Corrida] 5 corridas encontradas
+[TF Sports] events(data): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=eventData.startDate:asc&filters[eventData][startDate][$gte]=2026-12-06&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] events(data): 0 eventos brutos
-
-[TF Sports App] events(sem-data,pt-BR): 0 brutos
-[TF Sports] events(sem data): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports] events(sem data): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=id:desc&filters[eventData][startDate][$null]=true&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] events(sem data): 0 eventos brutos
-[Ticket Sports] distâncias de 'Corrida Unasp Run' obtidas do regulamento
+[Ticket Sports] distâncias de 'Corre Bacacheri' obtidas do regulamento
+[TF Sports] events(recentes): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate[eventData][populate]=*&populate[pageSeo][populate]=*&sort=id:desc&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+[TF Sports] events(recentes): 0 eventos brutos
 [Minhas Inscrições] modalidade ultramaratona: 0 candidato(s)
 [Minhas Inscrições] 0 candidato(s); buscando páginas de detalhe...
 [Minhas Inscrições] 0 corridas encontradas
-[TF Sports App] events(recentes,pt-BR): erro página 1: painel-website.tfsports.com.br bloqueado (403)
-[TF Sports App] events(recentes,pt-BR): 0 brutos
-[TF Sports App] total Strapi locale=pt-BR: 0 únicos
-[Yescom] 3 corridas encontradas
-[TF Sports] events(recentes): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
-[TF Sports] events(recentes): 0 eventos brutos
-[TF Sports] experiences: erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[Conta Passos] 4 corridas encontradas
+[TF Sports] experiences: erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/experiences?publicationState=preview&populate=deep,5&sort=eventData.startDate:asc&filters[eventData][startDate][$gte]=2026-12-06&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] experiences: 0 eventos brutos
-[TF Sports] experiences(sem data): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
+[Yescom] 2 corridas encontradas
+[Portal das Corridas] sem distâncias, pulando: '2ª Corrida Ecológica De São Thomé Das Letras'
+[TF Sports] experiences(sem data): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/experiences?publicationState=preview&populate=deep,5&sort=id:desc&filters[eventData][startDate][$null]=true&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports] experiences(sem data): 0 eventos brutos
+[TF Sports] experiences(recentes): erro ao buscar página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/experiences?publicationState=preview&populate=deep,5&sort=id:desc&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+[TF Sports] experiences(recentes): 0 eventos brutos
+[TF Sports] 0 corridas encontradas
+[Ticket Sports] distâncias de 'Corrida De Natal 2026 - Musal' obtidas do regulamento
 [Largada Esportiva] HTTP OK 1210B → https://largadaesportiva.com.br/eventos
 [Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
 [Largada Esportiva] HTTP: página obtida (1210B) mas sem eventos reconhecíveis
-[TF Sports] experiences(recentes): erro ao buscar página 1: painel-website.tfsports.com.br bloqueado (403)
-[TF Sports] experiences(recentes): 0 eventos brutos
-[TF Sports] 0 corridas encontradas
-[Portal das Corridas] sem distâncias, pulando: '1 Alprun 035'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Dezembro (Ac)'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Dezembro (Go)'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Dezembro (Pa)'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Dezembro (Ma)'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Dezembro (Rs)'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio Virtual 70Km Dezembro (Df)'
+[Central da Corrida] sem distâncias, pulando: 'Rota61 Aquathlon Brasília 2027 - 1 Etapa'
+[Central da Corrida] sem distâncias, pulando: 'Cmbrun/27'
+[Central da Corrida] 37 corridas encontradas
+[Circuito das Estações] 19 corridas encontradas
+[Ticket Sports] distâncias de 'Corrida Iluminada De Natal 2026' obtidas do regulamento
 [Maratona do Rio] 1 corrida: 2027-05-30 dist=[5.0, 10.0, 21.097, 42.195]
-[Circuito das Estações] 24 corridas encontradas
-[SP City Marathon] artigo SP City não encontrado no calendário
-[Runner Brasil] 21 corridas encontradas
 [TF Sports App] Playwright listing: 0 eventos capturados
 [TF Sports App] total após merge: 0
 [TF Sports App] 0 corridas encontradas
+[Portal das Corridas] sem distâncias, pulando: '1 Alprun 035'
+[Runner Brasil] 18 corridas encontradas
 [São Silvestre] sem horário publicado no site oficial — evento incluído sem horário
-[Portal das Corridas] sem distâncias, pulando: '2ª Corrida Ecológica De São Thomé Das Letras'
+[SP City Marathon] artigo SP City não encontrado no calendário
+[Corridas Brasil] 1282 eventos na listagem, buscando detalhes...
 [Largada Esportiva] Playwright https://largadaesportiva.com.br/eventos: 0 respostas JSON interceptadas
 [Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
 [BMW Berlin Marathon] nenhuma ediÃ§Ã£o futura identificada
-[TCS New York City Marathon] nenhuma ediÃ§Ã£o futura identificada
 [Maratona de Porto Alegre] 1 corrida encontrada (TS 86759): 42ª Maratona Internacional De Porto Alegre - 2027
+[TCS New York City Marathon] nenhuma ediÃ§Ã£o futura identificada
 [Stockholm Marathon] erro ao buscar pÃ¡gina: www.stockholmmarathon.se bloqueado (403)
 [Stockholm Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Ticket Sports] distâncias de 'Hoka Sunset Run 2026 - Manaus' obtidas do regulamento
-[Prague Marathon] nenhuma ediÃ§Ã£o futura identificada
 [Dublin City Marathon] erro ao buscar pÃ¡gina: Server disconnected without sending a response.
 [Dublin City Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Prague Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Portal das Corridas] 15 corridas encontradas
 [TCS Sydney Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Largada Esportiva] Playwright https://largadaesportiva.com.br/corridas: 0 respostas JSON interceptadas
-[Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
-[Portal das Corridas] 14 corridas encontradas
 [Athens Classic Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Paris Marathon] erro ao buscar pÃ¡gina: Server error '500 Domain Not Found' for url 'https://www.schneiderelectricparismarathon.com/en/'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
-[Ticket Sports] distâncias de 'Inclusão A Toda Prova - SP 2026' obtidas do regulamento
-[Great North Run] nenhuma ediÃ§Ã£o futura identificada
+[Comrades Marathon] não foi possível extrair data/distância/chegada da página
 [Cardiff Half Marathon] erro ao buscar pÃ¡gina: www.cardiffhalfmarathon.co.uk bloqueado (403)
 [Cardiff Half Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Comrades Marathon] não foi possível extrair data/distância/chegada da página
+[Great North Run] nenhuma ediÃ§Ã£o futura identificada
+[Paris Marathon] erro ao buscar pÃ¡gina: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.schneiderelectricparismarathon.com'. (_ssl.c:1011)
+[Largada Esportiva] Playwright https://largadaesportiva.com.br/corridas: 0 respostas JSON interceptadas
+[Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
+[Ticket Sports] distâncias de 'Trilheiros Trail Run' obtidas do regulamento
 [Amsterdam Marathon] nenhuma ediÃ§Ã£o futura identificada
-[World's Marathons] 7200 eventos no sitemap; buscando todos
+[World's Marathons] 7257 eventos no sitemap; buscando todos
+[Race Roster] 'running': 1 upcoming de 200
+[Ticket Sports] distâncias de 'Vikings Run 2027' obtidas do regulamento
 [Volta do Lago] evento não encontrado em nenhuma plataforma
-[Ticket Sports] distâncias de 'Corrida Da Laranja' obtidas do regulamento
-[Largada Esportiva] Playwright https://largadaesportiva.com.br/calendario: 0 respostas JSON interceptadas
+[Correr Brasília] 22 corridas encontradas
 [RunSignup] API response keys: ['races']
 [RunSignup] total_results: ?
 [RunSignup] página 1: 250 corridas
+[Largada Esportiva] Playwright https://largadaesportiva.com.br/calendario: 0 respostas JSON interceptadas
 [Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
-[Race Roster] 'running': 180 upcoming de 2000
+[Asdeporte] 0 corrida(s) encontrada(s)
+[Carreras MÃ©xico] page 0: erro Client error '401 Unauthorized' for url 'https://www.tiempometa.com/api3/js_site/events?api_key=48513987f33edea8&page=0&page_size=50&target_url=https%3A%2F%2Fcarrerasmexico.com%2F'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+[Carreras MÃ©xico] 0 corridas encontradas
 [RunSignup] página 2: 250 corridas
-[Ticket Sports] distâncias de 'Corrida De Natal 2026 - Musal' obtidas do regulamento
-[Correr Brasília] 25 corridas encontradas
+[Race Roster] 'marathon': 134 upcoming de 2000
+[Race Roster] '5k': 0 upcoming de 100
+[Ticket Sports] distâncias de 'Videira Wine Run 2027' obtidas do regulamento
+[Race Roster] '10k': 0 upcoming de 100
 [Largada Esportiva] Playwright https://largadaesportiva.com.br/corridas-de-rua: 0 respostas JSON interceptadas
 [Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
 [RunSignup] página 3: 250 corridas
-[Ticket Sports] distâncias de 'Federação De Atletas Fbca 2026' obtidas do regulamento
-[Ticket Sports] distâncias de 'Corrida Iluminada De Natal 2026' obtidas do regulamento
-[Asdeporte] estado indeterminável, pulando: 'Barbie Run Alcobendas Madrid 2026'
 [RunSignup] página 4: 250 corridas
+[Ticket Sports] distâncias de 'Happy Birthday Run' obtidas do regulamento
 [RunSignup] 1000 corridas brutas no total
-[Race Roster] 'marathon': 163 upcoming de 2000
-[RunSignup] 928 corridas válidas (72 ignoradas)
+[RunSignup] 844 corridas válidas (156 ignoradas)
 [Largada Esportiva] Playwright https://largadaesportiva.com.br: 1 respostas JSON interceptadas
 [Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
 [Largada Esportiva] 0 corridas encontradas
-[Race Roster] '5k': 75 upcoming de 1300
-[Ticket Sports] distâncias de 'Trilheiros Trail Run' obtidas do regulamento
-[Asdeporte] 7 corrida(s) encontrada(s)
-[Bora Correr] 19 corridas encontradas
-[Ticket Sports] distâncias de 'Vikings Run 2027' obtidas do regulamento
-[Race Roster] '10k': 122 upcoming de 1700
-[Ticket Sports] distâncias de 'Videira Wine Run 2027' obtidas do regulamento
-[Race Roster] 'half marathon': 161 upcoming de 2000
+[Race Roster] 'half marathon': 143 upcoming de 2000
+[Bora Correr] 16 corridas encontradas
+[Race Roster] 'trail run': 101 upcoming de 2000
+[Race Roster] 4493 eventos únicos após dedup
+[Race Roster] 219 corridas válidas (4274 ignoradas)
 [Ticket Sports] distâncias de 'Treinão Coração Em Movimento' obtidas do regulamento
-[Race Roster] 'trail run': 85 upcoming de 2000
-[Race Roster] 6745 eventos únicos após dedup
-[Race Roster] 315 corridas válidas (6430 ignoradas)
+[Ticket Sports] distâncias de 'Corrida Turística De Lindóia' obtidas do regulamento
+Ignoring wrong pointing object 6 0 (offset 0)
+Ignoring wrong pointing object 10 0 (offset 0)
+Ignoring wrong pointing object 12 0 (offset 0)
+Ignoring wrong pointing object 14 0 (offset 0)
+Ignoring wrong pointing object 17 0 (offset 0)
+Ignoring wrong pointing object 19 0 (offset 0)
+Ignoring wrong pointing object 21 0 (offset 0)
+Ignoring wrong pointing object 27 0 (offset 0)
+Ignoring wrong pointing object 38 0 (offset 0)
+Ignoring wrong pointing object 40 0 (offset 0)
+[Ticket Sports] distâncias de '2ª Invictas Run' obtidas do regulamento
 [Ticket Sports] distâncias de 'Corrida Juntos Pelo Autismo' obtidas do regulamento
-[Ticket Sports] pulando 'Summit Abraceo Regional Centro Oeste' (sem distâncias)
-[Ticket Sports] pulando 'Xterra Ilhabela 2026' (sem distâncias)
-[Ticket Sports] pulando 'Corrida Da Consciência Negra' (sem distâncias)
-[Ticket Sports] pulando 'Outubro Rosa E Novembro Azul' (sem distâncias)
-[Ticket Sports] pulando 'Wtr Serra Do Mar 2026' (sem distâncias)
-[Ticket Sports] pulando 'Final Do Circuito Procorrer 2026 - Mizuno' (sem distâncias)
-[Ticket Sports] pulando 'Patrulha Kids Vs T-Rex' (sem distâncias)
-[Ticket Sports] pulando 'Night Run Outubro Rosa E Novembro Azul' (sem distâncias)
-[Ticket Sports] pulando '1ª Corrida Da Conquista' (sem distâncias)
-[Ticket Sports] pulando 'Corrida E Samba - Etapa Orla De Iguabinha (Araruama)' (sem distâncias)
-[Ticket Sports] pulando 'Ts Academy In Belo Horizonte I 25 De Novembro' (sem distâncias)
-[Ticket Sports] pulando '10ª Corrida Novembro Azul' (sem distâncias)
-[Ticket Sports] pulando '1ª Night Run Dos Namorados' (sem distâncias)
-[Ticket Sports] pulando 'Megarace 2026 - 3 Etapa Xangri-Lá' (sem distâncias)
-[Ticket Sports] pulando 'AP - Federação Amapaense De Triahtlon - Featri - Registro Federativo - 2026' (sem distâncias)
-[Ticket Sports] pulando 'Lets Hop · Running Experience Pacaembu Com Jan Frodeno' (sem distâncias)
-[Ticket Sports] pulando 'Enda Tour Brasil -São Sebastião Do Paraíso - MG' (sem distâncias)
-[Ticket Sports] pulando '5Km Freire Frutas' (sem distâncias)
-[Ticket Sports] pulando 'Mov Experience' (sem distâncias)
-[Ticket Sports] pulando 'Corrida Kids Caça Ao Tesouro' (sem distâncias)
-[Ticket Sports] pulando 'Corrida Kids Shopping Barra E Bambuzal' (sem distâncias)
-[Ticket Sports] pulando 'Rota040 - 2ª Edição' (sem distâncias)
-[Ticket Sports] pulando '1ª Corrida E Caminhada Defesa Civil De Maricá 2026' (sem distâncias)
-[Ticket Sports] pulando 'Corrida E Caminhada Dos Engenheiros E Arquitetos - 2026' (sem distâncias)
-[Ticket Sports] pulando 'Espetáculo De Dança' (sem distâncias)
+[Ticket Sports] distâncias de 'Corrida Do Chaves 2027 - Etapa SP' obtidas do regulamento
+[Ticket Sports] pulando 'Fórum Futebol Feminino - 2ª Edição' (sem distâncias)
 [Ticket Sports] pulando 'Gonzaguinha Kids 2026' (sem distâncias)
 [Ticket Sports] pulando 'Circuito Vaiê! Etapa Polo Shopping Indaiatuba' (sem distâncias)
 [Ticket Sports] pulando '30ª Corrida São Silvestrinha - 2026' (sem distâncias)
-[Ticket Sports] pulando 'Treinão Da Integração - Ano 1' (sem distâncias)
 [Ticket Sports] pulando '25ª Corrida Pela Cidadania' (sem distâncias)
 [Ticket Sports] pulando '1º Desafio Coronel Adventure Rio Preto' (sem distâncias)
 [Ticket Sports] pulando '8ª Guarulhos Run Kids - Toda Criança É Up!' (sem distâncias)
 [Ticket Sports] pulando 'Run For Your Lives - A Corrida Oficial Do Iron Maiden (Curitiba)' (sem distâncias)
+[Ticket Sports] pulando 'Circuito Vaiê! Etapa Tivoli Shopping' (sem distâncias)
+[Ticket Sports] pulando 'AP - Federação Amapaense De Triahtlon - Featri - Registro Federativo - 2026' (sem distâncias)
 [Ticket Sports] pulando 'O Murph Strikefit 2026' (sem distâncias)
 [Ticket Sports] pulando 'Night Run Tietê' (sem distâncias)
 [Ticket Sports] pulando '3ª Circuito Alpha Barueri' (sem distâncias)
+[Ticket Sports] pulando '3ª Circuito Alpha Barueri Edição Especial' (sem distâncias)
+[Ticket Sports] pulando '1ª Natal Run' (sem distâncias)
+[Ticket Sports] pulando 'Corrida E Caminhada Dos Engenheiros E Arquitetos - 2026' (sem distâncias)
 [Ticket Sports] pulando 'Corrida Celebra Réveillon' (sem distâncias)
+[Ticket Sports] pulando 'Alphaville Run' (sem distâncias)
 [Ticket Sports] pulando 'Turbo Kids Run' (sem distâncias)
 [Ticket Sports] pulando '101ª Corrida Internacional De São Silvestre' (sem distâncias)
 [Ticket Sports] pulando 'Registro De Treinadores De Santa Catarina 2026' (sem distâncias)
 [Ticket Sports] pulando '1ª Corrida Do Verde' (sem distâncias)
+[Ticket Sports] pulando '1ª Corrida Celebra 2027' (sem distâncias)
 [Ticket Sports] pulando 'Sun Ultra' (sem distâncias)
+[Ticket Sports] pulando 'Corridinha Kids Rock Running - Obstacle Race 2027' (sem distâncias)
+[Ticket Sports] pulando 'Festa Dos Premiados - 2027' (sem distâncias)
+[Ticket Sports] pulando 'Eco Run Club' (sem distâncias)
+[Ticket Sports] pulando 'Andar Com Fé, Eu Vou!' (sem distâncias)
 [Ticket Sports] pulando 'Brasil Kids Run - Shopping Plaza Rio Das Ostras' (sem distâncias)
-[Ticket Sports] pulando 'Night Music Run - Etapa Sbc' (sem distâncias)
+[Ticket Sports] pulando 'Corrida E Samba - Parque De Madureira - Carnaval' (sem distâncias)
+[Ticket Sports] pulando 'Corredor Conceito 2027' (sem distâncias)
 [Ticket Sports] pulando 'Caranguejoman - 1ª Etapa - Season 2027' (sem distâncias)
+[Ticket Sports] pulando 'Super Action 2027 Combo 5 Etapas' (sem distâncias)
+[Ticket Sports] pulando 'Super Run Indaiatuba 2027 - Nova York' (sem distâncias)
 [Ticket Sports] pulando 'Corrida De Carnaval 2027' (sem distâncias)
 [Ticket Sports] pulando 'Corrida De Carnaval Beira-Mar De São José - 5 Km' (sem distâncias)
 [Ticket Sports] pulando 'Circuito De Corridas Pague Menos 2027 - Combo Todas As Etapas' (sem distâncias)
+[Ticket Sports] pulando 'Intimistas Run Fest By Rio Open' (sem distâncias)
+[Ticket Sports] pulando 'Connect 2027' (sem distâncias)
 [Ticket Sports] pulando 'Spinnation 3ª Edição' (sem distâncias)
+[Ticket Sports] pulando 'Kr Chopp Run' (sem distâncias)
+[Ticket Sports] pulando 'Ôxe Triatlo Long Distance Maceió' (sem distâncias)
+[Ticket Sports] pulando 'Ôxe Triatlo 10ª Temporada Pacotes De Inscrições 2027' (sem distâncias)
+[Ticket Sports] pulando 'Brasil Kids Run - Botafogo Praia Shopping' (sem distâncias)
 [Ticket Sports] pulando 'Corrida Granado Pink São Paulo 2027' (sem distâncias)
-[Ticket Sports] pulando '2ª Invictas Run' (sem distâncias)
 [Ticket Sports] pulando '10 Milhas Alagoas 2027' (sem distâncias)
 [Ticket Sports] pulando 'Copa Nordeste E Circuito Brasileiro Longa Distância 2027 - Etapa Salvador' (sem distâncias)
+[Ticket Sports] pulando 'Megarace - Corrida Com Obstáculos 2027 - 1ª Etapa Estrela' (sem distâncias)
+[Ticket Sports] pulando 'Blue Long Distance Abril 2027' (sem distâncias)
+[Ticket Sports] pulando '2ª Corrida Ômega Run 5Km E Canicross Santos 2027' (sem distâncias)
 [Ticket Sports] pulando 'Tri-Versão' (sem distâncias)
+[Ticket Sports] pulando 'Ôxe Triatlo Aracaju' (sem distâncias)
+[Ticket Sports] pulando 'Corrida Kids Caça Às Medalhas' (sem distâncias)
 [Ticket Sports] pulando 'Cani X' (sem distâncias)
 [Ticket Sports] pulando 'Desafio Da Floresta Kids' (sem distâncias)
+[Ticket Sports] pulando 'Ôxe Triatlo João Pessoa' (sem distâncias)
+[Ticket Sports] pulando '12ª Corridinha Turistica De Piracicaba' (sem distâncias)
 [Ticket Sports] pulando 'Nuts Trail Run' (sem distâncias)
 [Ticket Sports] pulando 'Hoka Speed Run 2027 - São Paulo' (sem distâncias)
 [Ticket Sports] pulando 'Hoka Speed Run 2027 - Salvador' (sem distâncias)
+[Ticket Sports] pulando 'Ôxe Triatlo Natal' (sem distâncias)
 [Ticket Sports] pulando 'Iron Biker Kids 2027' (sem distâncias)
 [Ticket Sports] pulando 'Hoka Speed Run 2027 - Rio De Janeiro' (sem distâncias)
-[Ticket Sports] 545 corridas encontradas
-[Finishers] 4750 eventos road (de 11703 provas) no Typesense
-[Finishers] buscando horário de 4444 eventos novos ou sem horário em cache (buildId=BcFdcMFq8BVC00gOcQpFv)
-[US Road Running] 624 corridas encontradas
+[Ticket Sports] pulando 'Corrida Meia Da Conceição 2027' (sem distâncias)
+[Ticket Sports] pulando 'Ôxe Triatlo Maceió' (sem distâncias)
+[Ticket Sports] 499 corridas encontradas
+[Finishers] 4744 eventos road (de 11704 provas) no Typesense
+[Finishers] buscando horário de 4442 eventos novos ou sem horário em cache (buildId=Ak_s4n7fQ5fUGPaQdXB23)
 [Atletis] 40 corridas encontradas
-[Finishers] 4726 corridas encontradas
-[World's Marathons] 1088 corridas encontradas
-[Corridas Brasil] 1834 corridas encontradas
-[Tênis Certo] 339 corrida(s) encontrada(s)
-[main] 10629 registros coletados (antes do merge)
-[main] 10552 registros após validação
-[merger] 13 URL(s) detected as overused inscription links (treating as generic): ['https://minhasinscricoes.com.br/evento/uaireverse2026', 'https://tenis.cc/47kvapy', 'https://tenis.cc/4e5s3vy', 'https://tenis.cc/4pwr11u', 'https://tenis.cc/4rl2bqc']
-[main] 9546 corridas após merge
-[main] verificando links de 4311 evento(s) não encontrado(s) no scrape (limite 900.0s)...
-[main] recheck de links: 4281 resgatado(s), 0 removido(s), 0 adiado(s) para a próxima execução
-[main] 15584 corridas após reconciliação
-[merger] 4 URL(s) detected as overused inscription links (treating as generic): ['https://minhasinscricoes.com.br/evento/uaireverse2026', 'https://www.portorun.com', 'ticketsports.com.br/e/87138', 'ticketsports.com.br/e/88634']
-[main] 15584 corridas após dedup final
+[US Road Running] 654 corridas encontradas
+[Finishers] 4715 corridas encontradas
+[Corridas Brasil] 1282 corridas encontradas
+[World's Marathons] 1156 corridas encontradas
+[Tênis Certo] 156 corrida(s) encontrada(s)
+[main] 9724 registros coletados (antes do merge)
+[main] 9627 registros após validação
+[merger] 5 URL(s) detected as overused inscription links (treating as generic): ['https://tenis.cc/47kvapy', 'https://tenis.cc/4rl2bqc', 'https://tenis.cc/livebras%c3%adlia', 'https://tenis.cc/liveosasco', 'https://tenis.cc/villalobosiii']
+[main] 8956 corridas após merge
+[main] 'Kilimanjaro Marathon' (wm_kilimanjaro-marathon) absorvido como duplicata de finishers_10889ac3-dd2e-42dc-aaa3-e6062f2f3ed2
+[main] 'MG Vadodara International Marathon' (wm_vadodara-international-half-marathon) absorvido como duplicata de finishers_221e91ec-ec89-49a5-8cc0-c93efc9485b6
+[main] 'Au Jaipur Marathon' (wm_marathon-jaipur) absorvido como duplicata de finishers_d36ef17f-b282-47a2-88d1-db7df26cd2cc
+[main] 'Salt Lake City Marathon, Half Marathon, 10K & 5K' (halfmarathons_121836_2027) absorvido como duplicata de wm_salt-lake-city-marathon
+[main] 'Rio De Janeiro Marathon' (wm_rio-de-janeiro-marathon-and-half-marathon) absorvido como duplicata de finishers_02fd6836-917a-443d-8e62-19057568b6c8
+[main] 'Scania Halve Marathon Zwolle' (wm_zwolle-half-marathon) absorvido como duplicata de finishers_8f32c9c1-9503-4a34-aff3-f0e59dee9cbf
+[main] 'Perth Half Marathon Running Festival' (wm_perth-half-marathon-running-festival) absorvido como duplicata de finishers_51676a65-2b12-466f-b444-b3c86c693e4d
+[main] verificando links de 3167 evento(s) não encontrado(s) no scrape (limite 900.0s)...
+[main] recheck de links: 3098 resgatado(s), 0 removido(s), 0 adiado(s) para a próxima execução
+[main] 16642 corridas após reconciliação
+[merger] 1 URL(s) detected as overused inscription links (treating as generic): ['ticketsports.com.br/e/88634']
+[main] 16637 corridas após dedup final
 [geo] limite de tempo (Nominatim/execução) atingido — adiando resoluções restantes para a próxima execução
-[main] 43 estado(s) resolvido(s) pelo geo cache
-[main] AVISO: 2338 evento(s) removido(s) por localização inválida:
-  • movalt-desafio-50k-novembro-ba_ba_2026-11-30 (pais=SV, estado vazio)
+[main] 42 estado(s) resolvido(s) pelo geo cache
+[main] AVISO: 2351 evento(s) removido(s) por localização inválida:
   • tokyo-marathon_jp_2027 (pais=JP, estado vazio)
   • copenhagen-marathon_dk_2027 (pais=DK, estado vazio)
-  • schneider-electric-paris-marathon_fr_2027 (pais=FR, estado vazio)
   • edinburgh-marathon-festival_gb_2027 (pais=GB, estado vazio)
+  • schneider-electric-paris-marathon_fr_2027 (pais=FR, estado vazio)
   • valencia-trinidad-alfonso-marathon_es_2026 (pais=ES, estado vazio)
-  • finishers_6c5251e8-22a8-4013-a8f5-63775b6a6a3a (pais=FR, estado vazio)
-  • finishers_278d78f5-1ae6-453c-88e7-69c130fd1788 (pais=HK, estado vazio)
-  • finishers_565faca9-1f26-428f-afd4-3fdebabe2674 (pais=CH, estado vazio)
-  • finishers_fddfa816-1044-46fa-b393-c991646de3e7 (pais=CH, estado vazio)
-  • finishers_dc3da2b4-f901-4e84-9c31-bb80112e2b37 (pais=FR, estado vazio)
-  • finishers_cbc32818-f2cb-4b68-8671-e99c56fdafb2 (pais=FR, estado vazio)
-  • finishers_129b208d-3358-46b6-979f-861ef4e3b78e (pais=FR, estado vazio)
-  • finishers_2fba95a2-a3af-4975-8fbd-7b0309cc093a (pais=IT, estado vazio)
-  • finishers_612ed376-236e-4167-b8aa-c430954bffef (pais=BS, estado vazio)
-  • finishers_6d0715dc-8c11-496f-a99d-5ced68f72fbb (pais=FR, estado vazio)
-  • finishers_878d0f94-94e4-4554-8302-c193b63d0dc7 (pais=FR, estado vazio)
-  • finishers_dc74791c-4b55-4e8e-a2e5-b67e9fd32728 (pais=ES, estado vazio)
-  • finishers_ccbad5f4-1af9-479e-ab72-3b80520abf1b (pais=CZ, estado vazio)
-  • finishers_8db06c44-a0e6-478f-ac56-51bb582fc449 (pais=FR, estado vazio)
-  … e mais 2318
+  • ts_89132 (pais=FR, estado vazio)
+  • finishers_eebf1dfa-1596-4fdc-8101-75f5f14c55c9 (pais=FR, estado vazio)
+  • finishers_41188752-baa2-4225-aba7-4686ac66419b (pais=FR, estado vazio)
+  • finishers_25bd4fb5-1128-4fd3-9d4c-d758ed6a9488 (pais=FR, estado vazio)
+  • finishers_d300f9fb-fd93-4dca-b421-da34282116dc (pais=FR, estado vazio)
+  • finishers_5e8a00e2-6d98-4d6c-85b5-33fd3096963a (pais=FR, estado vazio)
+  • finishers_50d83580-7784-46df-b019-88d4db8ac5a8 (pais=FR, estado vazio)
+  • finishers_efbdbfd3-1a71-4cf7-90ca-f3316f8d5c0f (pais=FR, estado vazio)
+  • finishers_8609a2d1-d46e-4bb5-8549-35d7dec2d2bb (pais=EG, estado vazio)
+  • finishers_70c8f13b-5beb-456f-8f65-d8c9f0972b9d (pais=FR, estado vazio)
+  • finishers_dbbc20a8-9d29-4284-8e05-c214eb48483a (pais=FR, estado vazio)
+  • finishers_9812e023-81ca-4fcd-86b2-c232b0f24d80 (pais=FR, estado vazio)
+  • finishers_4550342c-3a52-475c-8ab4-f1e2e26e61d3 (pais=FR, estado vazio)
+  • finishers_ab151e3b-10b7-4ade-9edf-c412c422ffd0 (pais=FR, estado vazio)
+  • finishers_8db770ca-8cac-4908-9fe4-12232de5ccf2 (pais=FR, estado vazio)
+  … e mais 2331
 [selos] Wikidata indisponível — usando cache de majors: query.wikidata.org bloqueado (403)
 [selos] 7 Majors do Wikidata: ['Berlin Marathon', 'Boston Marathon', 'Chicago Marathon', 'London Marathon', 'New York City Marathon', 'Sydney Marathon', 'Tokyo Marathon']
-[selos] 59 provas com selo (futuras) no World Athletics
-[selos] 39 eventos receberam selo World Athletics; 10 marcados como Major
-[main] AVISO: link não-único 'Runner Brasil' em 3 eventos; mantido runnerbrasil_9992, removidos 2
-[main] AVISO: link não-único 'Corridas Brasil' em 3 eventos; mantido corridasbrasil_60349, removidos 2
-[main] AVISO: link não-único 'Corridas Brasil' em 5 eventos; mantido corridasbrasil_56510, removidos 4
-[main] 13227 corridas salvas em /home/runner/work/corridas/corridas/data/corridas.json
+[selos] 42 provas com selo (futuras) no World Athletics
+[selos] 22 eventos receberam selo World Athletics; 11 marcados como Major
+[main] 12526 corridas salvas em /home/runner/work/corridas/corridas/data/corridas.json
