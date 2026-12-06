@@ -242,10 +242,13 @@ def test_prerender_localized_per_language():
     data = _json.loads((WEB / "corridas.json").read_text(encoding="utf-8"))
     corridas = data["corridas"] if isinstance(data, dict) else data
     title_paises: dict[str, set] = {}
+    title_dates: dict[str, set] = {}
     for c in corridas:
         # the pre-render normalizes titles (control chars out, whitespace
         # collapsed) — compare on the same normalized form
-        title_paises.setdefault(gp._clean_text(c.get("titulo")), set()).add(c.get("pais") or "")
+        t = gp._clean_text(c.get("titulo"))
+        title_paises.setdefault(t, set()).add(c.get("pais") or "")
+        title_dates.setdefault(t, set()).add(c.get("data_evento") or "")
 
     blocks = _prerender_blocks()
     assert len(set(blocks.values())) > 1, (
@@ -262,9 +265,20 @@ def test_prerender_localized_per_language():
             assert paises - claimed or not paises & claimed, (
                 f"en: first pre-rendered event '{first}' belongs to another locale ({paises})"
             )
-        else:
-            assert paises & allowed, (
-                f"{prefix}: first pre-rendered event '{first}' not in {sorted(allowed)} ({paises})"
+        elif not paises & allowed:
+            # A language whose countries have nothing upcoming is padded with
+            # worldwide events (select_events). That fallback is legitimate
+            # only if no targeted event was still ahead when the block was
+            # generated — and every event dated on/after the block's first
+            # event was ahead then, since the block only holds upcoming ones.
+            cutoff = min(title_dates.get(first) or {""})
+            ahead = sorted(
+                c.get("titulo") or "" for c in corridas
+                if (c.get("pais") or "") in allowed and (c.get("data_evento") or "") >= cutoff
+            )
+            assert cutoff and not ahead, (
+                f"{prefix}: first pre-rendered event '{first}' not in {sorted(allowed)} "
+                f"({paises}) although targeted events are upcoming: {ahead[:3]}"
             )
 
 
