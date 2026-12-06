@@ -228,7 +228,8 @@ workflow). It runs in ~1 minute, uses the full proxy chain
 | Result | Meaning | Strategy |
 |---|---|---|
 | HTTP 200 + JSON with event list | Public REST API ✅ | REST scraper, paginate |
-| HTTP 200 + HTML with `__NEXT_DATA__` containing events | Next.js SSR ✅ | Extract `__NEXT_DATA__` (see `asdeporte.py`) |
+| HTTP 200 + HTML with `__NEXT_DATA__` containing events | Next.js SSR ✅ | Extract `__NEXT_DATA__` (see `world_athletics.py`) |
+| HTTP 200 + HTML with `self.__next_f.push` chunks containing events | Next.js App Router (RSC) ✅ | Decode the flight chunks and parse the embedded JSON (see `asdeporte.py`, `conta_passos.py`) |
 | HTTP 200 + HTML, no `__NEXT_DATA__`, no embedded JSON | Client-side SPA | Playwright or inviable |
 | HTTP 401 / 403 on API, but 200 on HTML page | API requires auth, HTML is public | Scrape HTML instead |
 | HTTP 401 / 403 on both | Auth required or WAF | Check if there's a widget/embed endpoint |
@@ -265,7 +266,8 @@ Choose the right pattern:
 | Probe finding | Reference scraper |
 |---|---|
 | Paginated REST JSON API | `runsignup.py`, `halfmarathons.py` |
-| Next.js `__NEXT_DATA__` | `asdeporte.py` |
+| Next.js `__NEXT_DATA__` | `world_athletics.py` |
+| Next.js App Router RSC payload (`self.__next_f`) | `asdeporte.py`, `conta_passos.py` |
 | Paginated search API + per-event detail JSON | `tf_sports.py` |
 | Single known event page | `scraper/sources/evento_unico/_base.py` |
 | Playwright needed | `largada_esportiva.py` |

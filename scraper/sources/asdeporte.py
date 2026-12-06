@@ -1,24 +1,41 @@
 """Scraper for Asdeporte.com — Mexican multi-sport event platform.
 
-Next.js site. Events are loaded client-side, but the SSR __NEXT_DATA__ script
-contains pageProps.recomended — a list of upcoming featured public events.
-We paginate through the /eventos listing pages, collecting unique events by id.
+The /eventos search page is a Next.js App Router page. Its server-rendered RSC
+payload (the ``self.__next_f.push([1, "..."])`` chunks) carries the React Query
+state of the event search, including the full page of hits:
+
+    "state": {"data": {"events": [{id, official_name, date, sports, distances,
+                                   address, event_type, uri, image_desktop,
+                                   inscription_allow, date_start, date_end, ...}],
+                       "page": 1, "totalPages": 5, "totalHits": 77}}
+
+``/eventos?pagina=N`` serves page N (16 hits, ascending date, past events
+excluded). We read every page up to ``totalPages`` — no page cap.
+
+Every field we need is structured on the hit itself:
+  * ``sports`` — the platform's own sport classification ("Carrera", "Trail",
+    "Ciclismo", "Acuatlón", ...);
+  * ``distances`` — the race's category labels ("5km", "21 km", "100 mt",
+    "Caminata", ...); km/mile values are read from these labels only, never
+    from the title;
+  * ``date`` — start instant in UTC, converted to the venue's local time;
+  * ``address`` — venue text, resolved to a Mexican state.
 """
 from __future__ import annotations
 import json
 import re
-from datetime import datetime
-
-from bs4 import BeautifulSoup
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from ..http_client import get
-from ..models import Corrida, Distancia, FonteInfo
-from ..utils import normalize_titulo, slugify, now_iso, today_iso, extract_distances_from_text
+from ..models import Corrida, Distancia, FonteInfo, PeriodoInscricao
+from ..utils import normalize_titulo, now_iso, today_iso, extract_distances_from_text
 from .. import geo as _geo
 
 SOURCE_NAME = "Asdeporte"
 _BASE       = "https://www.asdeporte.com"
 _LIST_URL   = f"{_BASE}/eventos"
+_EVENT_URL  = f"{_BASE}/evento/{{uri}}"
 
 _MX_STATES: dict[str, str] = {
     "aguascalientes": "AGU", "baja california": "BCN", "baja california sur": "BCS",
@@ -97,13 +114,29 @@ _VENUE_KW = re.compile(
     re.IGNORECASE,
 )
 
-_DIST_RE = re.compile(
-    r"\b(\d+(?:\.\d+)?)\s*(?:k|km|kms?)\b"
-    r"|\b(\d+(?:\.\d+)?)\s*mi(?:les?)?\b"
-    r"|\b(marat[oó]n|marath)\b"
-    r"|\b(medio.?marat[oó]n|half.?marathon)\b",
-    re.IGNORECASE,
-)
+
+# The platform's sport labels that are running. "Carrera Vertical" (stair
+# climbs) is deliberately not matched — only whole labels count.
+_RUNNING_SPORTS = re.compile(r"^(?:carrera|trail|running|ultra\w*|marat[oó]n)$", re.IGNORECASE)
+_CANCELLED = re.compile(r"\bcancelad[oa]\b|\bsuspendid[oa]\b", re.IGNORECASE)
+
+# Venue time zones. Mexico dropped DST in 2022 (border municipalities follow
+# the US); IANA zones handle both. The fixed offsets are only a fallback for a
+# host without a tz database.
+_STATE_TZ: dict[str, tuple[str, int]] = {
+    "ROO": ("America/Cancun", -5),
+    "BCN": ("America/Tijuana", -8),
+    "BCS": ("America/Mazatlan", -7),
+    "SIN": ("America/Mazatlan", -7),
+    "NAY": ("America/Mazatlan", -7),
+    "SON": ("America/Hermosillo", -7),
+    "CHH": ("America/Chihuahua", -6),
+}
+_DEFAULT_TZ = ("America/Mexico_City", -6)
+
+# React Query state of the search: {"events": [...], "page": N, "totalPages": M, ...}
+_PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
+_SEARCH_STATE = '"data":{"events":['
 
 
 def scrape() -> list[Corrida]:
@@ -111,135 +144,167 @@ def scrape() -> list[Corrida]:
     corridas: list[Corrida] = []
     seen_ids: set[str] = set()
 
-    page = 0
+    pagina = 1
     while True:
-        page += 1
         try:
-            resp = get(
-                _LIST_URL,
-                params={"competencias": "publicas", "pagina": page},
-                source=SOURCE_NAME,
-                timeout=30,
-            )
-        except Exception as e:
-            print(f"[{SOURCE_NAME}] page {page} erro: {e}")
-            break
-
-        if resp.status_code in (400, 404):
-            break
-        try:
+            resp = get(_LIST_URL, params={"pagina": pagina}, source=SOURCE_NAME, timeout=30)
             resp.raise_for_status()
         except Exception as e:
-            print(f"[{SOURCE_NAME}] page {page} HTTP {resp.status_code}: {e}")
+            print(f"[{SOURCE_NAME}] página {pagina} erro: {e}")
             break
 
-        soup = BeautifulSoup(resp.text, "lxml")
-        events = _extract_events(soup)
-        if not events:
+        state = _extract_search_state(resp.text)
+        if state is None:
+            print(f"[{SOURCE_NAME}] página {pagina}: estado da busca não encontrado no payload RSC")
             break
-
-        new_this_page = 0
+        events = state.get("events") or []
+        new = 0
         for ev in events:
-            ev_id = ev.get("id") or ""
-            if ev_id and ev_id in seen_ids:
+            ev_id = ev.get("id") or ev.get("eventid") or ""
+            if not ev_id or ev_id in seen_ids:
                 continue
-            if ev_id:
-                seen_ids.add(ev_id)
-            c = _parse_event(ev, today)
+            seen_ids.add(ev_id)
+            new += 1
+            try:
+                c = _parse_event(ev, today)
+            except Exception as e:
+                print(f"[{SOURCE_NAME}] erro em {ev.get('official_name')!r}: {e}")
+                continue
             if c:
                 corridas.append(c)
-                new_this_page += 1
 
-        # Stop when no new events appeared (recomended list is static per page)
-        if page > 1 and new_this_page == 0:
+        total_pages = state.get("totalPages") or 0
+        print(f"[{SOURCE_NAME}] página {pagina}/{total_pages}: {len(events)} evento(s)")
+        # Stop at the last page, or when a page adds nothing new (guards
+        # against a paginator that clamps out-of-range pages).
+        if not new or pagina >= total_pages:
             break
+        pagina += 1
 
-    print(f"[{SOURCE_NAME}] {len(corridas)} corrida(s) encontrada(s)")
+    print(f"[{SOURCE_NAME}] {len(seen_ids)} evento(s) no catálogo → {len(corridas)} corrida(s)")
     return corridas
 
 
-def _extract_events(soup: BeautifulSoup) -> list[dict]:
-    script = soup.find("script", {"id": "__NEXT_DATA__"})
-    if not script or not script.string:
-        return []
+def _rsc_text(html: str) -> str:
+    parts = []
+    for m in _PUSH_RE.finditer(html):
+        try:
+            parts.append(json.loads(f'"{m.group(1)}"'))
+        except ValueError:
+            continue
+    return "".join(parts)
+
+
+def _extract_search_state(html: str) -> dict | None:
+    """The event-search query state ({"events", "page", "totalPages", ...})."""
+    text = _rsc_text(html)
+    i = text.find(_SEARCH_STATE)
+    if i < 0:
+        return None
     try:
-        data = json.loads(script.string)
-    except Exception:
-        return []
-    pp = data.get("props", {}).get("pageProps", {})
-    return pp.get("recomended") or []
+        state, _ = json.JSONDecoder().raw_decode(text, i + len('"data":'))
+    except ValueError:
+        return None
+    return state if isinstance(state, dict) else None
+
+
+def _is_running(ev: dict, titulo: str) -> bool:
+    sports = [s.strip() for s in ev.get("sports") or [] if isinstance(s, str)]
+    if sports:
+        if not any(_RUNNING_SPORTS.match(s) for s in sports):
+            return False
+    elif not _RUNNING_KW.search(titulo):
+        return False
+    if _NON_RUNNING.search(titulo) and not _RUNNING_KW.search(titulo):
+        return False
+    return True
+
+
+def _local(iso_utc: str | None, estado: str) -> datetime | None:
+    """UTC ISO instant → aware datetime in the venue's time zone."""
+    if not iso_utc:
+        return None
+    try:
+        dt = datetime.fromisoformat(iso_utc.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    name, offset = _STATE_TZ.get(estado, _DEFAULT_TZ)
+    try:
+        tz = ZoneInfo(name)
+    except ZoneInfoNotFoundError:
+        tz = timezone(timedelta(hours=offset))
+    return dt.astimezone(tz)
 
 
 def _parse_event(ev: dict, today: str) -> Corrida | None:
-    titulo_raw = (ev.get("nameEvent") or "").strip()
+    titulo_raw = (ev.get("official_name") or "").strip()
     if not titulo_raw:
         return None
     titulo = normalize_titulo(titulo_raw)
 
-    if _NON_RUNNING.search(titulo) and not _RUNNING_KW.search(titulo):
+    if ev.get("deleted") or ev.get("disabled") or ev.get("test") or ev.get("published") is False:
         return None
-    if not _RUNNING_KW.search(titulo):
+    if (ev.get("event_type") or "physical") == "virtual":
+        return None
+    if _CANCELLED.search(titulo_raw):
+        return None
+    if not _is_running(ev, titulo):
         return None
 
-    date_raw = ev.get("date") or ""
-    if not date_raw:
+    distancias = _parse_distances(ev.get("distances") or [])
+    if not distancias:
+        print(f"[{SOURCE_NAME}] sem distâncias de corrida, pulando: {titulo!r}")
         return None
-    try:
-        data_evento = date_raw[:10]  # "YYYY-MM-DD"
-        datetime.strptime(data_evento, "%Y-%m-%d")
-    except ValueError:
+
+    address = (ev.get("address") or "").strip()
+    ciudad, estado = _parse_location(address)
+    if not estado:
+        # Every hit carries the venue's coordinates, and Nominatim's search
+        # resolves a "lat,lng" query to the place there. They come before the
+        # venue text: venue-only addresses ("Preserve Juriquilla") don't geocode
+        # by name, and a bare street name ("Paseo de la Reforma") geocodes to a
+        # same-named street in another state.
+        coords = _coords(ev)
+        if coords:
+            _, estado = _geo.resolve(coords, "", "MX")
+    if not estado:
+        _, estado = _geo.resolve(address, "", "MX")
+    if not estado:
+        # estado must come from the venue address/coordinates or the geo
+        # resolver — never scanned out of the event title. Skip if unknown.
+        print(f"[{SOURCE_NAME}] estado indeterminável, pulando: {titulo!r} ({address!r})")
         return None
+
+    start = _local(ev.get("date"), estado)
+    if start is None:
+        return None
+    data_evento = start.date().isoformat()
     if data_evento < today:
         return None
+    # Local midnight is the platform's "no start time" placeholder.
+    horario = start.strftime("%H:%M") if (start.hour, start.minute) != (0, 0) else None
 
-    horario: str | None = None
-    if len(date_raw) > 10:
-        mt = re.search(r"[T ](\d{2}):(\d{2})", date_raw)
-        if mt:
-            h, mi = int(mt.group(1)), int(mt.group(2))
-            if 4 <= h <= 23 and 0 <= mi <= 59:  # exclude midnight placeholders
-                horario = f"{h:02d}:{mi:02d}"
+    abre = _local(ev.get("date_start"), estado)
+    fecha = _local(ev.get("date_end"), estado)
+    periodo = None
+    if abre or fecha:
+        periodo = PeriodoInscricao(
+            abertura=abre.date().isoformat() if abre else None,
+            encerramento=fecha.date().isoformat() if fecha else None,
+        )
+    allow = ev.get("inscription_allow")
+    inscricoes_abertas = allow if isinstance(allow, bool) else None
 
-    # Prefer explicit city/state fields if the API provides them
-    api_city  = (ev.get("city") or ev.get("municipality") or "").strip()
-    api_state = (ev.get("state") or ev.get("stateName") or "").strip()
-    place     = (ev.get("place") or "").strip()
-    ciudad, estado = _parse_location(place, api_city, api_state)
-    if not estado:
-        _, estado = _geo.resolve(place or api_city, "", "MX")
-    if not estado:
-        # estado must come from structured fields (API place/city/state) or the
-        # geo resolver — never scanned out of the event title. Skip if unknown.
-        print(f"[{SOURCE_NAME}] estado indeterminável, pulando: {titulo!r}")
-        return None
+    uri = ev.get("uri") or ""
+    event_link = _EVENT_URL.format(uri=uri) if uri else _LIST_URL
+    imagem = ev.get("image_desktop") or ev.get("cover") or None
 
-    route = ev.get("routeConvocatoria") or ""
-    event_link = _BASE + route if route.startswith("/") else (route or _LIST_URL)
-
-    # Distances + horário come from the event's convocatoria page (structured
-    # __NEXT_DATA__ / page fields) — never parsed out of the title.
-    distancias: list[Distancia] = []
-    if event_link != _LIST_URL:
-        extra_dists, extra_horario = _fetch_event_details(event_link)
-        distancias = extra_dists
-        if not horario and extra_horario:
-            horario = extra_horario
-    if not distancias:
-        print(f"[{SOURCE_NAME}] sem distâncias estruturadas, pulando: {titulo!r}")
-        return None
-    # Horário no longer mandatory (policy 2026-07-11): keep the event without it.
-    # if not horario:
-    #     print(f"[{SOURCE_NAME}] sem horário, pulando: {titulo!r}")
-    #     return None
-
-    imagem = ev.get("imgEventDesktop") or ev.get("imgEvent") or None
-
-    ev_id = ev.get("id") or slugify(titulo + "_" + data_evento)
-    race_id = f"asdeporte_{ev_id}"
+    ev_id = ev.get("id") or ev.get("eventid")
     now = now_iso()
-
     return Corrida(
-        id=race_id,
+        id=f"asdeporte_{ev_id}",
         titulo=titulo,
         data_evento=data_evento,
         horario=horario,
@@ -249,13 +314,55 @@ def _parse_event(ev: dict, today: str) -> Corrida | None:
         pais="MX",
         distancias=distancias,
         imagem_url=imagem,
-        inscricoes_abertas=None,
-        periodo_inscricao=None,
+        inscricoes_abertas=inscricoes_abertas,
+        periodo_inscricao=periodo,
         fontes=[FonteInfo(nome=SOURCE_NAME, link_evento=event_link, links_inscricao=[event_link], tipo="inscricao")],
         miss_count=0,
         first_seen_at=now,
         updated_at=now,
     )
+
+
+def _coords(ev: dict) -> str:
+    """The venue's "lat,lng" (4 decimals ≈ 10 m), or "" when absent/invalid."""
+    try:
+        lat, lng = float(ev.get("lat")), float(ev.get("lng"))
+    except (TypeError, ValueError):
+        loc = ev.get("_geoloc") or []
+        try:
+            lat, lng = float(loc[0]), float(loc[1])
+        except (TypeError, ValueError, IndexError):
+            return ""
+    if not (-90 <= lat <= 90 and -180 <= lng <= 180) or (lat, lng) == (0.0, 0.0):
+        return ""
+    return f"{lat:.4f},{lng:.4f}"
+
+
+def _parse_distances(labels: list) -> list[Distancia]:
+    """Race distances from the event's category labels ("5km", "21 km", "10 mi").
+
+    Each label is a short structured value, so a standalone "Maratón" /
+    "Medio Maratón" label counts (named_in_prose). Kids' sprints ("100 mt"),
+    "Caminata", "Individual" etc. carry no km and are dropped.
+    """
+    result: list[Distancia] = []
+    seen: set = set()
+    for label in labels:
+        if not isinstance(label, str):
+            continue
+        for km in extract_distances_from_text(label, min_km=1.0, named_in_prose=True):
+            key = round(float(km), 1)
+            if key not in seen:
+                seen.add(key)
+                result.append(Distancia(km=km, data=None, horario=None))
+        # Miles are preserved verbatim as "N mi" strings (formatKm passes them
+        # through); the km helper only handles kilometres.
+        for m in re.finditer(r"\b(\d+(?:\.\d+)?)\s*mi(?:les?)?\b", label, re.IGNORECASE):
+            mi = f"{m.group(1)} mi"
+            if mi not in seen:
+                seen.add(mi)
+                result.append(Distancia(km=mi, data=None, horario=None))
+    return sorted(result, key=lambda d: d.km if isinstance(d.km, float) else 1e9)
 
 
 _CITY_SUBSTR_RE: dict[str, tuple[re.Pattern, str]] = {
@@ -321,106 +428,4 @@ def _parse_location(text: str, api_city: str = "", api_state: str = "") -> tuple
 def _looks_like_venue(text: str) -> bool:
     return bool(re.search(r"\d", text) or _VENUE_KW.search(text) or len(text) > 50)
 
-
-_NEXT_DATA_RE = re.compile(
-    r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>\s*(\{.*?\})\s*</script>',
-    re.DOTALL,
-)
-
-
-_TIME_RE = re.compile(
-    r"\b(\d{1,2})[hH:]([0-5]\d)\s*(?:min\s*)?[hH]?\b(?!\s*[kK])"
-    r"|\b(\d{1,2})\s*[hH]\b(?!\s*\d)",
-    re.IGNORECASE,
-)
-
-
-def _extract_horario(text: str) -> str | None:
-    m = _TIME_RE.search(text)
-    if not m:
-        return None
-    if m.group(1) is not None:
-        h, mi = int(m.group(1)), int(m.group(2))
-    else:
-        h, mi = int(m.group(3)), 0
-    if 4 <= h <= 23 and 0 <= mi <= 59:
-        return f"{h:02d}:{mi:02d}"
-    return None
-
-
-def _fetch_event_details(url: str) -> tuple[list[Distancia], str | None]:
-    """Fetch the event convocatoria page; return (distances, horario)."""
-    try:
-        resp = get(url, source=SOURCE_NAME, timeout=25)
-        resp.raise_for_status()
-        html = resp.text
-    except Exception as e:
-        print(f"[{SOURCE_NAME}] fetch externo falhou ({url[:70]}): {e}")
-        return [], None
-
-    horario: str | None = None
-
-    # Try __NEXT_DATA__ first — richer structured data
-    m = _NEXT_DATA_RE.search(html)
-    if m:
-        try:
-            data = json.loads(m.group(1))
-            page_props = data.get("props", {}).get("pageProps", {})
-            event_obj = page_props.get("event") or page_props.get("data") or {}
-            # Extract horario from event date field
-            for date_key in ("date", "dateStart", "startDate", "fecha"):
-                date_val = event_obj.get(date_key) or ""
-                if date_val and len(date_val) > 10:
-                    mt = re.search(r"[T ](\d{2}):(\d{2})", date_val)
-                    if mt:
-                        h, mi = int(mt.group(1)), int(mt.group(2))
-                        if 4 <= h <= 23 and 0 <= mi <= 59:
-                            horario = f"{h:02d}:{mi:02d}"
-            # Try categories array for distances
-            for cat in (event_obj.get("categories") or event_obj.get("modalidades") or []):
-                if isinstance(cat, dict):
-                    val = cat.get("distance") or cat.get("distancia") or cat.get("categoria") or ""
-                    if val:
-                        dists = _parse_distances(str(val))
-                        if dists:
-                            return dists, horario
-            # Try top-level distance field
-            top_dist = event_obj.get("distance") or event_obj.get("distancia") or ""
-            if top_dist:
-                dists = _parse_distances(str(top_dist))
-                if dists:
-                    return dists, horario
-            # Scan the entire __NEXT_DATA__ blob with the distance regex
-            dists = _parse_distances(m.group(1))
-            if dists:
-                return dists, horario
-        except Exception:
-            pass
-
-    # Last resort: regex over page text
-    plain_text = re.sub(r"<[^>]+>", " ", html)
-    if not horario:
-        horario = _extract_horario(plain_text)
-    return _parse_distances(plain_text), horario
-
-
-def _parse_distances(titulo: str) -> list[Distancia]:
-    result: list[Distancia] = []
-    seen: set = set()
-    # Numeric km + named distances (maratón / medio maratón), shared-suffix and
-    # Spanish-"y"-connector aware. named_in_prose=True preserves the prior
-    # behaviour of recognising a standalone "Maratón"/"Medio Maratón".
-    for km in extract_distances_from_text(titulo, min_km=1.0, named_in_prose=True):
-        key = round(float(km))
-        if key not in seen:
-            seen.add(key)
-            result.append(Distancia(km=km, data=None, horario=None))
-    # Miles distances are preserved verbatim as "N mi" strings (formatKm passes
-    # them through); the km helper only handles kilometres.
-    for m in re.finditer(r"\b(\d+(?:\.\d+)?)\s*mi(?:les?)?\b", titulo, re.IGNORECASE):
-        mi = f"{m.group(1)} mi"
-        if mi not in seen:
-            seen.add(mi)
-            result.append(Distancia(km=mi, data=None, horario=None))
-    return result
 
