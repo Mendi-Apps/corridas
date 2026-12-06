@@ -63,7 +63,7 @@ compartilham o mesmo código de cores**. O plano completo e as decisões estão 
 | Ativo<!--ativo--> | ✅ | `ativo.com/eventos.json` | JSON API | 2026-12-06 17:36 | ❌ 0 eventos | 2026-11-15 16:01 · 1 ev |
 | MKS Esportes<!--mks_esportes--> | ✅ | `mksesportes.com.br` (sitemap + HTML) | HTML | 2026-12-06 17:36 | ✅ | 2026-12-06 17:36 · 2 ev |
 | Corridas Brasil<!--corridas_brasil--> | ✅ | `corridasbrasil.com.br/calendario/` | HTML | 2026-12-06 17:41 | ✅ | 2026-12-06 17:41 · 1282 ev |
-| Minhas Inscrições<!--minhas_inscricoes--> | ✅ | `minhasinscricoes.com.br/api/eventos` (calendário) + páginas de evento | JSON API + HTML | 2026-12-06 17:37 | ❌ 0 eventos | 2026-11-10 16:46 · 145 ev |
+| Minhas Inscrições<!--minhas_inscricoes--> | ✅ | `minhasinscricoes.com.br/api/eventos` (calendário) + páginas de evento | JSON API + HTML | 2026-12-06 18:07 | ✅ | 2026-12-06 18:07 · 79 ev |
 | Runner Brasil<!--runner_brasil--> | ✅ | `runnerbrasil.com.br` | HTML | 2026-12-06 17:37 | ✅ | 2026-12-06 17:37 · 18 ev |
 | Largada Esportiva<!--largada_esportiva--> | ✅ | `largadaesportiva.com.br` | Playwright (intercepção de JSON) + HTML | 2026-12-06 17:37 | ✅ | 2026-12-06 17:37 · 0 ev |
 | Portal das Corridas<!--portal_das_corridas--> | ✅ | `portaldascorridas.com.br/event-pages-sitemap.xml` | Wix sitemap + páginas individuais (JSON-LD) | 2026-12-06 17:37 | ✅ | 2026-12-06 17:37 · 13 ev |
