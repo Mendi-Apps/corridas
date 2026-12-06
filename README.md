@@ -60,7 +60,7 @@ compartilham o mesmo código de cores**. O plano completo e as decisões estão 
 | Atletis<!--atletis--> | ✅ | `atletis.com.br/events/coordinates` | GeoJSON + JSON-LD por evento | 2026-12-06 17:38 | ✅ | 2026-12-06 17:38 · 40 ev |
 | Brasil Corrida<!--brasil_corrida--> | ✅ | `brasilcorrida.com.br/api/src/Site` | JSON API | 2026-12-06 17:36 | ✅ | 2026-12-06 17:36 · 5 ev |
 | Iguana Sports<!--iguana_sports--> | ✅ | `iguanasports.com.br/blogs/calendario-corridas-de-rua` | HTML (blog de calendário) | 2026-12-06 17:37 | ✅ | 2026-12-06 17:37 · 5 ev |
-| Ativo<!--ativo--> | ✅ | `ativo.com/eventos.json` | JSON API | 2026-12-06 17:36 | ❌ 0 eventos | 2026-11-15 16:01 · 1 ev |
+| Ativo<!--ativo--> | ✅ | `ativo.com/eventos.json` | JSON API | 2026-12-06 19:28 | ✅ | 2026-12-06 19:28 · 0 ev |
 | MKS Esportes<!--mks_esportes--> | ✅ | `mksesportes.com.br` (sitemap + HTML) | HTML | 2026-12-06 17:36 | ✅ | 2026-12-06 17:36 · 2 ev |
 | Corridas Brasil<!--corridas_brasil--> | ✅ | `corridasbrasil.com.br/calendario/` | HTML | 2026-12-06 17:41 | ✅ | 2026-12-06 17:41 · 1282 ev |
 | Minhas Inscrições<!--minhas_inscricoes--> | ✅ | `minhasinscricoes.com.br/api/eventos` (calendário) + páginas de evento | JSON API + HTML | 2026-12-06 18:07 | ✅ | 2026-12-06 18:07 · 79 ev |
