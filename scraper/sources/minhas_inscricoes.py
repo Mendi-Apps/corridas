@@ -1,50 +1,67 @@
 """Scraper for minhasinscricoes.com.br — Brazilian race registration platform.
 
-The calendar (/pt-br/calendario?url=<modality>) server-renders every event as a
-<div class="thumbnail card-default"> card containing:
+The site was rebuilt in Nov/2026 (Next.js). The old server-rendered calendar
+(/pt-br/calendario?url=<modality>, `.thumbnail.card-default` cards) now just
+redirects to the home page, which is why this source returned 0 events from
+2026-11-11 on.
 
-    .titulo-destaque               → event title
-    <p><i.fa-calendar-alt> DD/MM/YYYY → event date
-    <i.fa-map-marker> <span>City, UF</span> → location
-    a[data-evento-key=<uuid>]      → redirect link to the event page
+The new calendar (/calendario) loads its cards from a public JSON endpoint,
+the same one its "Carregar mais" button calls:
 
-The card itself has no distances, so we follow the redirect (which serves the
-full event page) and parse distances from the registration prose. The redirect
-page also exposes the canonical event URL via og:url.
+    GET /api/eventos?offset=<N>&limit=<page size>
+    → {"items": [...], "total": <int>, "nextOffset": <int | null>}
 
-The calendar is split by modality (the "Tipo de Evento" filter). We scrape every
-*running* modality (road, trail, ultra) — a road-running-only calendar misses
-trail/ultra events entirely (e.g. the UAI Ultramaratona dos Anjos, a trail run).
-Each modality is paginated: page 1 is the calendar page, pages 2..N come from the
-AJAX `Calendario/Filtro` endpoint (identical card markup). We paginate until a
-page returns no new events — never a fixed page cap (CLAUDE.md: check every
-result a source returns).
+Each item carries the title (`name`), date (`eventDate`, UTC midnight of the
+local day), location (`location`, "City - UF"), categories (`categories`, the
+platform's "Tipo de Evento") and the registration link (`link`). The server
+caps the page size at 24, so we follow `nextOffset` until it is null — every
+event is fetched, never a fixed page count (CLAUDE.md: no result caps).
+
+The listing has no distances (`modalities` is always empty), so each running
+event's detail page is fetched for them, as before:
+
+  * Events still on the legacy portal link to
+    `mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?...&keycode=<uuid>`,
+    which serves the server-rendered event page. Distances and start time are
+    read from its "Sobre o Evento" prose; `og:url` gives the canonical URL. The
+    keycode is the same key the old calendar cards carried, so event IDs
+    (`mi_<keycode>`) are unchanged across the redesign.
+  * Events on the new goMI portal (`gominhasinscricoes.com.br/evento/<slug>`)
+    are a client-side app: the public HTML holds no event data, so they are
+    skipped (counted in the log) until a public structured source exists.
 """
 from __future__ import annotations
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date
+from datetime import datetime, timedelta, timezone
+from urllib.parse import parse_qs, urlparse
+
 from bs4 import BeautifulSoup
 
 from ..http_client import get
 from ..models import Corrida, Distancia, FonteInfo
-from ..utils import normalize_date, normalize_time, normalize_titulo, now_iso, today_iso, extract_distances_from_text
+from ..utils import normalize_time, normalize_titulo, now_iso, today_iso, extract_distances_from_text
 from .. import geo as _geo
 
 BASE = "https://minhasinscricoes.com.br"
-CALENDARIO_URL = f"{BASE}/pt-br/calendario"
-FILTRO_URL = f"{BASE}/pt-br/Calendario/Filtro"
+CALENDARIO_URL = f"{BASE}/calendario"
+EVENTOS_API = f"{BASE}/api/eventos"
 SOURCE_NAME = "Minhas Inscrições"
 
-# Running modalities on the platform's "Tipo de Evento" filter, addressed by the
-# friendly ?url=<slug> shortcut (which pre-checks a single Tipo). Scraping per
-# running modality means we only follow detail-page redirects for running events
-# instead of every cycling/triathlon/swimming card. This is classification (which
-# categories count as running), not event data — analogous to the inclusion
-# keyword lists other sources use.
-_RUNNING_MODALITIES = ("corrida-de-rua", "trail-run", "ultramaratona")
+# Page size requested from the listing API (the server caps it at 24). This is
+# a per-request size, not a result cap — pagination continues until the API
+# reports no next page.
+_PAGE_SIZE = 24
 
-_CANONICAL = [(42.195, 41.5, 43.0), (21.097, 20.5, 21.5)]
+# Which of the platform's "Tipo de Evento" categories count as running. This is
+# classification (whether an event is a race), not event data. Walks, virtual
+# challenges, obstacle races and non-running sports stay out.
+_RUNNING_CATEGORY = re.compile(r"corrida|trail|ultra|maratona|montanha", re.IGNORECASE)
+_NON_RUNNING_CATEGORY = re.compile(r"virtual|obst[aá]culo", re.IGNORECASE)
+
+# Event dates are published as UTC midnight of the local (Brasília) day.
+_BRT = timezone(timedelta(hours=-3))
+
 # Drop hydration/abastecimento mentions that aren't race distances
 _INTERVAL = re.compile(
     r"a cada \d+(?:[.,]\d+)?\s*km?\b|cada \d+(?:[.,]\d+)?\s*km?\b"
@@ -53,105 +70,34 @@ _INTERVAL = re.compile(
 )
 
 
-def _card_key(card) -> str:
-    el = card.find(attrs={"data-evento-key": True})
-    return el["data-evento-key"] if el else ""
-
-
-def _iter_modality_cards(slug: str):
-    """Yield every event card for one modality, across all calendar pages.
-
-    Page 1 is the server-rendered calendar; pages 2..N come from the AJAX
-    `Calendario/Filtro` fragment (same `.thumbnail.card-default` markup). Stops
-    when a page contributes no new event keys — this terminates both on a truly
-    empty page and on paginators that clamp an out-of-range page to the last one
-    (so there is no fixed page cap, and no infinite loop either).
-    """
-    seen: set[str] = set()
-
-    def _emit(cards):
-        new = []
-        for c in cards:
-            key = _card_key(c)
-            if key and key in seen:
-                continue
-            if key:
-                seen.add(key)
-            new.append(c)
-        return new
-
-    # Page 1 — the calendar page itself.
-    try:
-        resp = get(f"{CALENDARIO_URL}?url={slug}")
-        resp.raise_for_status()
-    except Exception as e:
-        print(f"[{SOURCE_NAME}] erro ao buscar modalidade {slug}: {e}")
-        return
-    cards = BeautifulSoup(resp.text, "lxml").select(".thumbnail.card-default")
-    new = _emit(cards)
-    yield from new
-    if not new:
-        return
-
-    # Pages 2..N — the Filtro fragment endpoint (GET works despite the form's
-    # data-ajax-method="POST"; the page/filter state lives in the query string).
-    hoje = date.today().strftime("%d/%m/%Y")
-    pagina = 2
-    while True:
-        params = {
-            "pagina": pagina,
-            "Valor": "0,500",
-            "PesquisaDataInicio": hoje,
-            "PesquisaDataFim": "31/12/9999",
-            "url": slug,
-            "exclusivo": "False",
-            "internacional": "False",
-            "qtipos": "1",
-        }
-        try:
-            resp = get(FILTRO_URL, params=params)
-            resp.raise_for_status()
-        except Exception as e:
-            print(f"[{SOURCE_NAME}] erro na página {pagina} de {slug}: {e}")
-            break
-        cards = BeautifulSoup(resp.text, "lxml").select(".thumbnail.card-default")
-        new = _emit(cards)
-        if not new:
-            break
-        yield from new
-        pagina += 1
-
-
 def scrape() -> list[Corrida]:
-    # Collect candidate cards across every running modality (network-light: a
-    # handful of listing pages), deduped by key. Then fetch the per-event detail
-    # pages — the expensive part, one request each — in parallel. Hundreds of
-    # detail fetches done sequentially would dominate the run; the thread pool
-    # keeps the whole source well inside the pipeline's per-source budget without
-    # dropping any event (CLAUDE.md: large source → more parallelism, never caps).
-    metas: list[dict] = []
-    seen_keys: set[str] = set()
-    for slug in _RUNNING_MODALITIES:
-        count = 0
-        for card in _iter_modality_cards(slug):
-            # An event listed under several modalities (e.g. a trail ultra) is
-            # fetched/parsed once — dedup by key before the detail-page fetch.
-            key = _card_key(card)
-            if key and key in seen_keys:
-                continue
-            if key:
-                seen_keys.add(key)
-            try:
-                meta = _parse_card_meta(card)
-            except Exception as e:
-                print(f"[{SOURCE_NAME}] erro: {e}")
-                continue
-            if meta:
-                metas.append(meta)
-                count += 1
-        print(f"[{SOURCE_NAME}] modalidade {slug}: {count} candidato(s)")
+    items = _fetch_all_items()
+    print(f"[{SOURCE_NAME}] {len(items)} evento(s) no calendário")
 
-    print(f"[{SOURCE_NAME}] {len(metas)} candidato(s); buscando páginas de detalhe...")
+    metas: list[dict] = []
+    not_running = skipped_portal = 0
+    for item in items:
+        if not _is_running(item):
+            not_running += 1
+            continue
+        try:
+            meta = _parse_item(item)
+        except Exception as e:
+            print(f"[{SOURCE_NAME}] erro ao ler '{item.get('name')}': {e}")
+            continue
+        if meta is None:
+            continue
+        if not meta["keycode"]:
+            skipped_portal += 1
+            continue
+        metas.append(meta)
+    print(
+        f"[{SOURCE_NAME}] {len(metas)} candidato(s) de corrida; "
+        f"{not_running} fora de corrida; {skipped_portal} sem página pública de detalhe (goMI/externo)"
+    )
+
+    # One detail fetch per event — run them in parallel (CLAUDE.md: large
+    # source → more parallelism, never caps).
     corridas: list[Corrida] = []
     with ThreadPoolExecutor(max_workers=8) as ex:
         futures = {ex.submit(_build_corrida, m): m for m in metas}
@@ -167,62 +113,118 @@ def scrape() -> list[Corrida]:
     return corridas
 
 
-def _parse_card_meta(card) -> dict | None:
-    """Network-free parse of a calendar card → metadata dict, or None to skip.
+def _fetch_all_items() -> list[dict]:
+    """Every event the calendar lists, following `nextOffset` to the end."""
+    items: list[dict] = []
+    seen: set[str] = set()
+    offset: int | None = 0
+    while offset is not None:
+        try:
+            resp = get(
+                EVENTOS_API,
+                params={"offset": offset, "limit": _PAGE_SIZE},
+                source=SOURCE_NAME,
+                extra_headers={"Accept": "application/json", "Referer": CALENDARIO_URL},
+            )
+            resp.raise_for_status()
+            data = resp.json()
+        except Exception as e:
+            print(f"[{SOURCE_NAME}] erro na API (offset {offset}): {e}")
+            break
+        page = data.get("items") or []
+        new = 0
+        for item in page:
+            key = str(item.get("id") or "")
+            if key and key in seen:
+                continue
+            if key:
+                seen.add(key)
+            items.append(item)
+            new += 1
+        next_offset = data.get("nextOffset")
+        # Stop on the last page, and defensively on a page that adds nothing
+        # (an API that clamps an out-of-range offset would otherwise loop).
+        if not page or not new or not isinstance(next_offset, int) or next_offset <= offset:
+            break
+        offset = next_offset
+    return items
 
-    Everything cheap (title, date, location, redirect URL) is read here so the
-    only per-event network call left is the detail-page fetch in _build_corrida,
-    which runs in parallel.
-    """
-    cap = card.select_one(".caption-evento")
-    if not cap:
-        return None
 
-    titulo_el = cap.select_one(".titulo-destaque")
-    titulo = normalize_titulo(titulo_el.get_text(strip=True) if titulo_el else "")
+def _is_running(item: dict) -> bool:
+    cats = [c for c in (item.get("categories") or []) if c] or [item.get("category") or ""]
+    joined = " | ".join(cats)
+    return bool(_RUNNING_CATEGORY.search(joined)) and not _NON_RUNNING_CATEGORY.search(joined)
+
+
+def _parse_item(item: dict) -> dict | None:
+    """Network-free parse of one listing item → metadata dict, or None to skip."""
+    titulo = normalize_titulo(item.get("name") or "")
     if not titulo or len(titulo) < 3:
         return None
 
-    text = cap.get_text(" ", strip=True)
-
-    # Date: DD/MM/YYYY
-    m = re.search(r"\b(\d{1,2}/\d{1,2}/\d{4})\b", text)
-    data = normalize_date(m.group(1)) if m else None
+    data = _local_date(item.get("eventDate") or "")
     if not data or data < today_iso():
         return None
 
-    # Location: <span> after the map-marker icon → "City, UF"
-    localizacao, cidade, estado = _parse_location(cap)
+    localizacao, cidade, estado = _parse_location(item.get("location") or "")
     if not estado:
         return None
 
-    # Redirect link via data-evento-key
-    keycode = _card_key(card)
-    redirect_url = (
-        f"{BASE}/pt-br/ClickEventos/Redirecionar?origem=1&keycode={keycode}"
-        if keycode else f"{CALENDARIO_URL}?url=corrida-de-rua"
-    )
+    link = item.get("link") or ""
+    keycode = ""
+    if urlparse(link).hostname in ("mi.minhasinscricoes.com.br", "minhasinscricoes.com.br",
+                                    "www.minhasinscricoes.com.br"):
+        keycode = (parse_qs(urlparse(link).query).get("keycode") or [""])[0].lower()
+
     return {
         "titulo": titulo, "data": data, "localizacao": localizacao,
         "cidade": cidade, "estado": estado, "keycode": keycode,
-        "redirect_url": redirect_url,
+        "redirect_url": link, "imagem_url": _banner_url(item),
     }
+
+
+def _local_date(raw: str) -> str | None:
+    """'2026-12-06T03:00:00Z' (UTC midnight of the local day) → '2026-12-06'."""
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.date().isoformat()
+    return dt.astimezone(_BRT).date().isoformat()
+
+
+def _parse_location(raw: str) -> tuple[str, str, str]:
+    """'City - UF' → (localizacao, cidade, estado)."""
+    raw = re.sub(r"\s+", " ", raw).strip()
+    cidade, estado = raw, ""
+    m = re.match(r"^(.*?)\s*[-–,/]\s*([A-Z]{2})$", raw)
+    if m:
+        cidade, estado = m.group(1).strip(), m.group(2)
+    if not estado and raw:
+        _pais_geo, _estado_geo = _geo.resolve(raw, cidade, "BR")
+        estado = _estado_geo or ""
+    localizacao = f"{cidade}, {estado}" if estado else cidade
+    return localizacao, cidade, estado
+
+
+def _banner_url(item: dict) -> str | None:
+    variants = [b for b in (item.get("banner") or []) if isinstance(b, dict) and b.get("url")]
+    if not variants:
+        return None
+    return max(variants, key=lambda b: b.get("width") or 0)["url"]
 
 
 def _build_corrida(meta: dict) -> Corrida | None:
     """Fetch the event detail page and assemble a Corrida (runs in a worker)."""
-    # Fetch the event page for distances, canonical URL, and start time
     link_evento, distancias, horario = _fetch_event_page(meta["redirect_url"])
     if not distancias:
         return None
     # Horário no longer mandatory (policy 2026-07-11): keep the event without it.
-    # if horario is None:
-    #     return None  # start time not yet published — skip until it is
     if not link_evento:
         link_evento = meta["redirect_url"]
-
-    keycode, data, cidade = meta["keycode"], meta["data"], meta["cidade"]
-    ev_id = f"mi_{keycode}" if keycode else f"mi_{data}_{cidade.lower().replace(' ', '')}"
 
     now = now_iso()
     fonte = FonteInfo(
@@ -232,16 +234,16 @@ def _build_corrida(meta: dict) -> Corrida | None:
         tipo="inscricao",
     )
     return Corrida(
-        id=ev_id,
+        id=f"mi_{meta['keycode']}",
         titulo=meta["titulo"],
-        data_evento=data,
+        data_evento=meta["data"],
         horario=horario,
         localizacao=meta["localizacao"],
-        cidade=cidade,
+        cidade=meta["cidade"],
         estado=meta["estado"],
         pais="BR",
         distancias=distancias,
-        imagem_url=None,
+        imagem_url=meta["imagem_url"],
         inscricoes_abertas=None,
         periodo_inscricao=None,
         fontes=[fonte],
@@ -251,36 +253,10 @@ def _build_corrida(meta: dict) -> Corrida | None:
     )
 
 
-def _parse_location(cap) -> tuple[str, str, str]:
-    """Extract (localizacao, cidade, estado) from 'City, UF' span."""
-    raw = ""
-    marker = cap.find("i", class_=re.compile("map-marker"))
-    if marker:
-        span = marker.find_next("span")
-        if span:
-            raw = span.get_text(" ", strip=True)
-    if not raw:
-        m = re.search(r"([A-ZÁÉÍÓÚ][\wÀ-ÿ\s.]+?),\s*([A-Z]{2})\b", cap.get_text(" ", strip=True))
-        if m:
-            raw = m.group(0)
-
-    estado = ""
-    cidade = raw
-    m = re.search(r"^(.*?),\s*([A-Z]{2})\b", raw)
-    if m:
-        cidade = m.group(1).strip()
-        estado = m.group(2)
-    if not estado:
-        _pais_geo, _estado_geo = _geo.resolve(raw or cidade, cidade, "BR")
-        estado = _estado_geo or ""
-    localizacao = f"{cidade}, {estado}" if estado else cidade
-    return localizacao, cidade, estado
-
-
 def _fetch_event_page(url: str) -> tuple[str, list[Distancia], str | None]:
     """Fetch the event page; return (canonical_url, distancias, horario)."""
     try:
-        resp = get(url)
+        resp = get(url, source=SOURCE_NAME)
         resp.raise_for_status()
     except Exception as e:
         print(f"[{SOURCE_NAME}] erro ao buscar evento {url}: {e}")

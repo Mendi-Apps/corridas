@@ -14,7 +14,7 @@ SOURCES_HTTP = [
     ("Corridas Brasil",     "https://corridasbrasil.com.br/calendario/"),
     ("Brasil que Corre",    "https://brasilquecorre.com/distritofederal"),
     ("Central da Corrida",  "https://centraldacorrida.com.br/corridas/?estado=df"),
-    ("Minhas Inscrições",   "https://minhasinscricoes.com.br/pt-br/calendario?url=corrida-de-rua"),
+    ("Minhas Inscrições",   "https://minhasinscricoes.com.br/api/eventos?offset=0&limit=24"),
     ("LiveRun",             "https://www.liverun.com.br/"),
     ("Runner Brasil",       "https://www.runnerbrasil.com.br/"),
     ("Brasil Corrida",      "https://brasilcorrida.com.br/"),
