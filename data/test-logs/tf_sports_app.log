@@ -1,9 +1,12 @@
 [TF Sports App] token não encontrado, tentando sem autenticação
-[TF Sports App] events(data,pt-BR): erro página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports App] events(data,pt-BR): erro página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate=deep,6&sort=eventData.startDate:asc&filters[eventData][startDate][$gte]=2026-12-06&locale=pt-BR&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports App] events(data,pt-BR): 0 brutos
-[TF Sports App] events(sem-data,pt-BR): erro página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports App] events(sem-data,pt-BR): erro página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate=deep,6&sort=id:desc&filters[eventData][startDate][$null]=true&locale=pt-BR&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports App] events(sem-data,pt-BR): 0 brutos
-[TF Sports App] events(recentes,pt-BR): erro página 1: painel-website.tfsports.com.br bloqueado (403)
+[TF Sports App] events(recentes,pt-BR): erro página 1: Server error '503 Service Temporarily Unavailable' for url 'https://painel-website.tfsports.com.br/api/events?publicationState=preview&populate=deep,6&sort=id:desc&locale=pt-BR&pagination[pageSize]=100&pagination[page]=1'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
 [TF Sports App] events(recentes,pt-BR): 0 brutos
 [TF Sports App] total Strapi locale=pt-BR: 0 únicos
 [TF Sports App] Playwright listing: 0 eventos capturados
