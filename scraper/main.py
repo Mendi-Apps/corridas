@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 from .merger import are_duplicates, merge_rodada, _merge_pair
 from .enrichment_selos import enrich as _enrich_selos
@@ -510,6 +511,51 @@ def _update_from(existing: Corrida, incoming: Corrida) -> Corrida:
 # is actually gone.
 _ALIVE_WAF_STATUS = {403, 406, 429, 503}
 
+_ID_RUN = re.compile(r"\d{4,}|[0-9a-f]{8,}")
+
+
+def _url_identifiers(url: str) -> set[str]:
+    """The parts of an event URL that identify that event.
+
+    These are the last path segment (without extension), the query values, and
+    any run of 4+ digits or 8+ hex digits inside them. The runs survive a slug
+    rename such as ``/e/old-name-123456`` → ``/e/new-name-123456``.
+    """
+    parts = urlsplit(url)
+    segment = unquote(parts.path.rstrip("/").rsplit("/", 1)[-1]).lower()
+    segment = segment.rsplit(".", 1)[0] if "." in segment else segment
+    values = [unquote(v).lower() for _, v in parse_qsl(parts.query)]
+    raw = [p for p in [segment, *values] if len(p) >= 3]
+    runs = {r for p in raw for r in _ID_RUN.findall(p)}
+    return set(raw) | runs
+
+
+def _host(hostname: str | None) -> str:
+    host = (hostname or "").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def _redirected_away(requested: str, resp) -> bool:
+    """True when a redirect left the event page for an unrelated one.
+
+    A removed event is often answered with a redirect to the same site's home,
+    listing or error page, which then serves 200 (a "soft 404"). Such a
+    response counts as the event page only if its final URL still carries one
+    of the requested URL's identifiers. A redirect to another host (a link
+    shortener, a platform move) is a forward, not a soft 404, and is kept, as
+    is a URL with no identifier at all (a bare home page).
+    """
+    if not getattr(resp, "history", None):
+        return False
+    final = urlsplit(str(resp.url))
+    if _host(final.hostname) != _host(urlsplit(requested).hostname):
+        return False
+    tokens = _url_identifiers(requested)
+    if not tokens:
+        return False
+    landed = unquote(f"{final.path}?{final.query}").lower()
+    return not any(t in landed for t in tokens)
+
 
 def _check_and_refresh_links(existing: Corrida) -> bool:
     """True if the event still has a live page.
@@ -518,7 +564,8 @@ def _check_and_refresh_links(existing: Corrida) -> bool:
     an inscription URL may 404/redirect while the event page stays up, so both
     must be considered. Uses get_direct (which does NOT raise on a WAF status) so
     a bot-protected-but-live page (e.g. Ticket Sports behind Cloudflare with
-    registration closed) counts as alive rather than as a miss.
+    registration closed) counts as alive rather than as a miss. A 200 reached by
+    redirecting away from the event page (see ``_redirected_away``) does not.
     """
     links: list[str] = []
     for fonte in existing.fontes:
@@ -538,6 +585,8 @@ def _check_and_refresh_links(existing: Corrida) -> bool:
             return True  # page exists, just bot-protected — keep the event
         if sc != 200:
             continue  # 404/410/etc. — this link is dead, try the next
+        if _redirected_away(link, resp):
+            continue  # soft 404: redirected to the home/listing page
         return True
     return False
 
