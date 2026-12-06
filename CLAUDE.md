@@ -99,8 +99,8 @@ Every source module must set `tipo` on its `FonteInfo`. The three categories and
 
 | `tipo` | Meaning | Current sources |
 |---|---|---|
-| `"inscricao"` | Platform where the user actually registers | `atletis`, `ativo`, `asdeporte`, `carreras_mexico`, `minhas_inscricoes`, `portal_das_corridas`, `raceroster`, `runsignup`, `ticket_sports`, `yescom` |
-| `"organizador"` | Official race organizer — owns and runs the event | `circuito_das_estacoes`, `maratona_porto_alegre`, `maratona_rio`, `mks_esportes`, `sao_silvestre`, `sesc_df`, `sp_city_marathon`, `tf_sports`, `tf_sports_app`, `usroadrunning`, `volta_do_lago`, all `evento_unico/` |
+| `"inscricao"` | Platform where the user actually registers | `atletis`, `ativo`, `asdeporte`, `carreras_mexico`, `minhas_inscricoes`, `portal_das_corridas`, `raceroster`, `runsignup`, `tf_sports_app`, `ticket_sports`, `yescom` |
+| `"organizador"` | Official race organizer — owns and runs the event | `circuito_das_estacoes`, `maratona_porto_alegre`, `maratona_rio`, `mks_esportes`, `sao_silvestre`, `sesc_df`, `sp_city_marathon`, `tf_sports`, `usroadrunning`, `volta_do_lago`, all `evento_unico/` |
 | `"calendario"` | Aggregator/calendar that lists events but doesn't process registration | `bora_correr`, `brasil_corrida`, `brasil_que_corre`, `central_da_corrida`, `correr_brasilia`, `corridas_brasil`, `halfmarathons`, `iguana_sports`, `largada_esportiva`, `runner_brasil`, `world_athletics` |
 
 When in doubt: if you can click a "register" button on that source's page and pay money, it's `"inscricao"`. If the site is the race's official page, it's `"organizador"`. Otherwise, `"calendario"`.
@@ -470,11 +470,12 @@ browser calls it with `credentials: "omit"`):
 
 ### tf_sports_app.py — what it actually finds
 
-`tf_sports_app.py` queries the Strapi `run-series` collection with
-`locale=pt-BR`. It successfully finds pt-BR-only events (e.g. Run Series IDs
-102824+) that `tf_sports.py` (which uses the pt-BR Bearer token from the Next.js
-bundle) misses. The two scrapers are complementary; keep both active.
-Flying Run is not in Strapi and will never appear via `tf_sports_app.py`.
+`tf_sports_app.py` reads the same BFF catalog as `tf_sports.py` (it reuses
+`fetch_catalog` / `build_corrida` from there) and keeps every running item whose
+`tfCategory` is **not** TF's own — third-party races sold through the TF app
+(Running Experience, Assessorias, Projetos…). TF is the registration platform
+for these, not the organizer, so `tipo` is `"inscricao"`. IDs are
+`tfsapp_<activityId>`. Keep both sources active: each covers half the catalog.
 
 
 ### bora_correr.py — custom HTML table, not WordPress (restored 2026-05-24)
