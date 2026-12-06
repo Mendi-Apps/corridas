@@ -19,7 +19,7 @@ SOURCES_HTTP = [
     ("Runner Brasil",       "https://www.runnerbrasil.com.br/"),
     ("Brasil Corrida",      "https://brasilcorrida.com.br/"),
     ("Bora Correr",         "https://coelhodeprograma.com.br/boracorrer/"),
-    ("TF Sports",           "https://www.tfsports.com.br/run-series/"),
+    ("TF Sports",           "https://api-prod.tfsports.com.br/bff-athletes/v2/search?context=activities&page=1&itemsPerPage=50&subcategory=Corrida&subcategory=Running"),
     ("SESC DF",             "https://www.sescdf.com.br/corridas"),
     ("BMW Berlin",          "https://www.bmw-berlin-marathon.com/en/"),
     ("Boston",              "https://www.baa.org/races/boston-marathon/"),
