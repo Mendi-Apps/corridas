@@ -92,7 +92,7 @@ compartilham o mesmo código de cores**. O plano completo e as decisões estão 
 
 | Fonte | Em uso | URL de busca | Observação | Testado em | Status | Últ. sucesso |
 | --- | --- | --- | --- | --- | --- | --- |
-| Asdeporte<!--asdeporte--> | ✅ | `asdeporte.com/eventos?pagina=N` | Next.js App Router; lê o estado da busca (`events`, `totalPages`) do payload RSC; todas as páginas | 2026-12-06 17:36 | ❌ 0 eventos | 2026-11-17 18:02 · 7 ev |
+| Asdeporte<!--asdeporte--> | ✅ | `asdeporte.com/eventos?pagina=N` | Next.js App Router; lê o estado da busca (`events`, `totalPages`) do payload RSC; todas as páginas | 2026-12-06 18:37 | ✅ | 2026-12-06 18:37 · 40 ev |
 
 ### Fontes internacionais — plataformas agregadoras
 
