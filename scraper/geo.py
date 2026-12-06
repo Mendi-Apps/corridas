@@ -33,8 +33,12 @@ def _load_locations() -> None:
             code = sub["code"]
             name = sub["name"]
             by_code[code] = name
-            by_name[name.lower()] = code
-            by_name[unidecode(name.lower())] = code
+            # Optional "aliases": other names a geocoder may return for the
+            # subdivision (Nominatim answers in the local language, e.g.
+            # "Ciudad de México" for "Mexico City").
+            for label in (name, *sub.get("aliases", ())):
+                by_name[label.lower()] = code
+                by_name[unidecode(label.lower())] = code
         _SUBDIV_BY_CODE[iso2] = by_code
         _SUBDIV_BY_NAME[iso2] = by_name
 
