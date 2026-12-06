@@ -171,6 +171,10 @@
     "estado": "",
     "pais": "EE"
   },
+  "agadir||ma": {
+    "estado": "",
+    "pais": "MA"
+  },
   "agios epifanios||cy": {
     "estado": "",
     "pais": "CY"
@@ -667,6 +671,10 @@
     "estado": "TX",
     "pais": "US"
   },
+  "auxerre||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "av. santana, 792 - centro - botucatu/sp.||br": {
     "estado": "SP",
     "pais": "BR"
@@ -1022,6 +1030,10 @@
   "bellingham||us": {
     "estado": "WA",
     "pais": "US"
+  },
+  "belmont||au": {
+    "estado": "",
+    "pais": "FR"
   },
   "belo horizonte belo horizonte||br": {
     "estado": "TO",
@@ -1923,6 +1935,10 @@
     "estado": "",
     "pais": "GB"
   },
+  "carentan les marais||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "cariacica cariacica||br": {
     "estado": "ES",
     "pais": "BR"
@@ -2107,6 +2123,10 @@
     "estado": "",
     "pais": "ES"
   },
+  "cervia||it": {
+    "estado": "",
+    "pais": "IT"
+  },
   "cesenatico||it": {
     "estado": "",
     "pais": "IT"
@@ -2122,6 +2142,10 @@
   "chaiyaphum||th": {
     "estado": "",
     "pais": "TH"
+  },
+  "chambery||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "chame||np": {
     "estado": "PA",
@@ -2222,6 +2246,10 @@
   "cheltenham||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "chemille-en-anjou||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "chennai||in": {
     "estado": "TN",
@@ -2575,6 +2603,10 @@
     "estado": "",
     "pais": "GB"
   },
+  "crni lug||hr": {
+    "estado": "",
+    "pais": "HR"
+  },
   "crozon||fr": {
     "estado": "",
     "pais": "FR"
@@ -2820,6 +2852,10 @@
     "pais": "ES"
   },
   "dorking||gb": {
+    "estado": "ENG",
+    "pais": "GB"
+  },
+  "dorney||gb": {
     "estado": "ENG",
     "pais": "GB"
   },
@@ -3119,6 +3155,10 @@
     "estado": "NW",
     "pais": "ZA"
   },
+  "epagny metz-tessy||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "epidavros||gr": {
     "estado": "",
     "pais": "DE"
@@ -3386,6 +3426,10 @@
   "frankfurt||de": {
     "estado": "HE",
     "pais": "DE"
+  },
+  "frankston||au": {
+    "estado": "VIC",
+    "pais": "AU"
   },
   "frauenfeld||ch": {
     "estado": "TG",
@@ -4631,6 +4675,10 @@
     "estado": "CA",
     "pais": "US"
   },
+  "josselin||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "juazeiro do norte juazeiro do norte||br": {
     "estado": "CE",
     "pais": "BR"
@@ -4903,6 +4951,10 @@
     "estado": "",
     "pais": "CZ"
   },
+  "klaeng||th": {
+    "estado": "",
+    "pais": "TH"
+  },
   "klagenfurt am worthersee||at": {
     "estado": "2",
     "pais": "AT"
@@ -5135,6 +5187,10 @@
     "estado": "MA",
     "pais": "BR"
   },
+  "lago heights||aw": {
+    "estado": "",
+    "pais": "NL"
+  },
   "lahaina||us": {
     "estado": "HI",
     "pais": "US"
@@ -5262,6 +5318,10 @@
   "lazio||it": {
     "estado": "",
     "pais": "IT"
+  },
+  "le caire||eg": {
+    "estado": "",
+    "pais": "FR"
   },
   "le mans||fr": {
     "estado": "",
@@ -6015,6 +6075,10 @@
     "estado": "ENG",
     "pais": "GB"
   },
+  "martinvast||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "marugame||jp": {
     "estado": "",
     "pais": "JP"
@@ -6759,6 +6823,10 @@
     "estado": "IL",
     "pais": "US"
   },
+  "new plymouth||nz": {
+    "estado": "TKI",
+    "pais": "NZ"
+  },
   "new territories||hk": {
     "estado": "",
     "pais": "CN"
@@ -7402,6 +7470,10 @@
   "parnell||nz": {
     "estado": "IA",
     "pais": "US"
+  },
+  "paros municipality||gr": {
+    "estado": "",
+    "pais": "GR"
   },
   "parque da cidade sarah kubitschek, srps asa sul, brasilia, df||br": {
     "estado": "DF",
@@ -8587,11 +8659,19 @@
     "estado": "",
     "pais": "FR"
   },
+  "saint-cesaire||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "saint-cyr-sur-loire||fr": {
     "estado": "",
     "pais": "FR"
   },
   "saint-etienne-les-orgues||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "saint-etienne||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -8612,6 +8692,10 @@
     "pais": "FR"
   },
   "saint-jorioz||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "saint-just-en-chaussee||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -8680,6 +8764,10 @@
     "pais": "US"
   },
   "saltburn||gb": {
+    "estado": "ENG",
+    "pais": "GB"
+  },
+  "salthouse fields, clevedon, bs21 7tr||gb": {
     "estado": "ENG",
     "pais": "GB"
   },
@@ -8854,6 +8942,10 @@
   "santa cruz do capibaribe santa cruz do capibaribe||br": {
     "estado": "PE",
     "pais": "BR"
+  },
+  "santa cruz||aw": {
+    "estado": "CB",
+    "pais": "ES"
   },
   "santa eularia des riu||es": {
     "estado": "",
@@ -9151,6 +9243,10 @@
     "estado": "GA",
     "pais": "US"
   },
+  "savigny-le-sec||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "savone||it": {
     "estado": "",
     "pais": "IT"
@@ -9371,6 +9467,10 @@
     "estado": "SD",
     "pais": "US"
   },
+  "siparia||tt": {
+    "estado": "SIP",
+    "pais": "TT"
+  },
   "siria||ro": {
     "estado": "",
     "pais": "RO"
@@ -9534,6 +9634,10 @@
   "st albans||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "st augustine||tt": {
+    "estado": "FL",
+    "pais": "US"
   },
   "st austell||gb": {
     "estado": "ENG",
@@ -9858,6 +9962,10 @@
   "tanjong sepat||my": {
     "estado": "12",
     "pais": "MY"
+  },
+  "tanndalen||se": {
+    "estado": "",
+    "pais": "SE"
   },
   "tanunda||au": {
     "estado": "SA",
@@ -10547,6 +10655,10 @@
     "estado": "",
     "pais": "VA"
   },
+  "vaudreuil-dorion||ca": {
+    "estado": "QC",
+    "pais": "CA"
+  },
   "vaxjo||se": {
     "estado": "",
     "pais": "SE"
@@ -10683,6 +10795,10 @@
     "estado": "",
     "pais": "PT"
   },
+  "vila praia de ancora||pt": {
+    "estado": "",
+    "pais": "PT"
+  },
   "vila real||pt": {
     "estado": "",
     "pais": "ES"
@@ -10752,6 +10868,10 @@
     "pais": "AU"
   },
   "voglans||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "voiron||fr": {
     "estado": "",
     "pais": "FR"
   },
