@@ -89,7 +89,7 @@ WAF statuses — used by `fotos.py` for optional image fetches.
 1. Create `scraper/sources/<name>.py` exporting `scrape() -> list[Corrida]`. Use `from ..models import Corrida, Distancia, FonteInfo` and `from ..http_client import get`. Each `Corrida` must include exactly one `FonteInfo` (the merger handles multi-source consolidation later). Set `first_seen_at` / `updated_at` to `now_iso()`.
 2. Register the module in **both** `scraper/sources/__init__.py` (the import block) and `scraper/main.py` (`SOURCES` list — order is unimportant but keep section comments consistent).
 3. Add the module name (e.g. `runsignup` or `evento_unico/london`) to the dropdown options in `.github/workflows/monitor-source-health.yml`. Sort alphabetically within the existing groupings.
-4. Reference patterns: `ticket_sports.py` for direct JSON APIs, `tf_sports.py` for Strapi APIs with Bearer tokens scraped from a Next.js bundle, `runsignup.py` for paginated REST APIs, `evento_unico/_base.py` for the shared single-event scaffold.
+4. Reference patterns: `ticket_sports.py` for direct JSON APIs, `tf_sports.py` for a paginated search API plus parallel per-event detail fetches, `runsignup.py` for paginated REST APIs, `evento_unico/_base.py` for the shared single-event scaffold.
 5. Strict scope: title-keyword filtering (running terms in, non-running out) is mandatory for general-purpose platforms (`sympla.py`, `runsignup.py`) — they list thousands of unrelated events. Always apply both an inclusion and an exclusion regex, mirroring `sympla.py` `_RUNNING_KW` / `_NON_RUNNING_KW`.
 6. **Every `FonteInfo` must declare `tipo`** — one of the three values below. This is enforced by `test_source.py` (hard failure if missing or invalid). The frontend uses `tipo` to order source buttons (inscription/organizer first, calendar last).
 
@@ -261,7 +261,7 @@ Choose the right pattern:
 |---|---|
 | Paginated REST JSON API | `runsignup.py`, `halfmarathons.py` |
 | Next.js `__NEXT_DATA__` | `asdeporte.py` |
-| Strapi / Next.js with token in JS bundle | `tf_sports.py` |
+| Paginated search API + per-event detail JSON | `tf_sports.py` |
 | Single known event page | `scraper/sources/evento_unico/_base.py` |
 | Playwright needed | `largada_esportiva.py` |
 
@@ -441,40 +441,32 @@ ID scheme: EventOn emits `@id` values like `"event_44938_0"` — use those when
 present (`correrbsb_event_44938_0`) for stability; fall back to
 `correrbsb_{slug}_{year}` for events that lack a numeric ID.
 
-### TF Sports — architecture map (researched 2026-05-23)
+### TF Sports — architecture map (researched 2026-05-23, updated 2026-12-06)
 
-TF Sports operates **three separate backend systems**. Know which one you're
-dealing with before probing:
+Since 2026-11 the website (`www.tfsports.com.br/eventos`) reads its whole event
+catalog from the **public athlete BFF** — anonymous, no token, no cookies (the
+browser calls it with `credentials: "omit"`):
 
-| Domain | What it is | Auth |
-|---|---|---|
-| `painel-website.tfsports.com.br/api` | Strapi CMS (website content) | Public for `run-series`; 403 for `events` |
-| `api.prod.tfsports.com.br` | Mobile app backend (REST + GraphQL) | **All endpoints require Bearer token** |
-| `link.prod.tfsports.com.br/events/{slug}` | Deeplink SPA — opens app | No event data; redirects to app store |
-| `events.tfsports.com.br` | Planned/decommissioned web app | DNS does not resolve (as of 2026-05-23) |
-| `assets-prod.tfsports.com.br` | S3/CloudFront asset storage | Static files only |
+| Endpoint | What it returns |
+|---|---|
+| `GET api-prod.tfsports.com.br/bff-athletes/v2/search?context=activities&page=N&itemsPerPage=50&subcategory=Corrida&subcategory=Running` | Catalog cards: `activityId`, `name`, `tfCategory`, `subcategory`, `address {city, uf}`, `coverPhoto`, `startDate`, `startTime`, `isOnline`; `pagination.totalPages` |
+| `GET api-prod.tfsports.com.br/bff-athletes/activities/<activityId>?type=event` | Detail: venue `address`, `timeline` (schedule prose with "5h15 - Largada 15km" lines), `map.description` ("Percursos 5km e 10km"), `description`, `photos`, `isCancelled`/`isFinished`, subscription window |
+| `www.tfsports.com.br/eventos/<activityId>/` | Public event page (client-rendered) — used as `link_evento` |
 
-**Strapi CMS** (`painel-website.tfsports.com.br/api`): The `run-series`
-collection is publicly paginated at `/api/run-series?populate=...&locale=pt-BR`.
-The `events` collection exists but returns 403. Approximately 1900 events were
-scanned across all locales — Flying Run is **not** in Strapi.
-
-**Mobile API** (`api.prod.tfsports.com.br`): Every endpoint —
-`/events`, `/events/{id}`, `/events?slug=...`, `/graphql` — returns
-`{"message":"Unauthorized"}` or `{"message":"Missing Authentication Token"}`.
-No anonymous/public access path was found. The domain may also be
-geo-restricted (DNS fails from GitHub Actions in some runs, resolves in others).
-
-**Deeplink service**: `link.prod.tfsports.com.br/events/{slug}` is a generic
-SPA. The redirect JS does `window.location.href.replace("https://","tfsports://")`,
-i.e. universal links into the mobile app. No event metadata is in the HTML.
-Flying Run's slug is `flying-run-sunset-braslia-2026` (note: missing "i", typo
-from TF Sports side).
-
-**Bottom line**: Flying Run Sunset Brasília and similar TF Sports app-native
-events are **not accessible** via any public API. They are sourced via
-`correr_brasilia.py` (which aggregates them from correrbrasilia.com.br).
-Do not re-investigate TF Sports mobile auth — the path is closed.
+- **Split between the two sources:** `tf_sports` keeps TF's own circuits (every
+  `tfCategory` starting with `"TF "`: TF Run Series, TF Experience…);
+  `tf_sports_app` keeps third-party races sold through the TF app (Running
+  Experience, Assessorias, Projetos…). "Treinão de Corrida" (group training) is
+  a separate subcategory and is never requested.
+- **Distances:** the timeline's "Largada" lines are the source of truth (they
+  also give per-distance start times). `map.description` is a fallback only — on
+  several Run Series stages it is stale, copied from another stage.
+- The old Strapi CMS (`painel-website.tfsports.com.br/api`) answers 503 since
+  2026-11 and is no longer used. Don't use the mobile API
+  (`api.prod.tfsports.com.br`, note the dot) — every endpoint requires a Bearer
+  token, and tokens or keys extracted from JS bundles must not be used.
+- Before the BFF existed, app-only events (e.g. Flying Run Sunset Brasília) were
+  reachable only through `correr_brasilia.py`; that source still lists them.
 
 ### tf_sports_app.py — what it actually finds
 
