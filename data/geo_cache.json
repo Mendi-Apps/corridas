@@ -995,6 +995,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "baynesfield||za": {
+    "estado": "KZN",
+    "pais": "ZA"
+  },
   "bayonne||fr": {
     "estado": "",
     "pais": "FR"
@@ -2563,6 +2567,10 @@
     "estado": "OH",
     "pais": "US"
   },
+  "clifton||us": {
+    "estado": "NJ",
+    "pais": "US"
+  },
   "clontarf||au": {
     "estado": "MN",
     "pais": "US"
@@ -2790,6 +2798,10 @@
   "cruz das almas cruz das almas||br": {
     "estado": "BA",
     "pais": "BR"
+  },
+  "cuguen||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "cuiaba cuiaba||br": {
     "estado": "MT",
@@ -3555,6 +3567,10 @@
     "estado": "SC",
     "pais": "BR"
   },
+  "foecy||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "folkestone and hythe||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -4186,6 +4202,10 @@
   "gulf shores||us": {
     "estado": "AL",
     "pais": "US"
+  },
+  "gustavia||bl": {
+    "estado": "",
+    "pais": "FR"
   },
   "gyeongju-si||kr": {
     "estado": "",
@@ -5239,6 +5259,10 @@
     "estado": "1",
     "pais": "ML"
   },
+  "kitakyushu||jp": {
+    "estado": "",
+    "pais": "JP"
+  },
   "kitty hawk||us": {
     "estado": "NC",
     "pais": "US"
@@ -5883,6 +5907,10 @@
     "estado": "",
     "pais": "GB"
   },
+  "lles de cerdanya||es": {
+    "estado": "",
+    "pais": "ES"
+  },
   "lloret de mar||es": {
     "estado": "",
     "pais": "ES"
@@ -6380,6 +6408,10 @@
     "pais": "BR"
   },
   "marina di campo||it": {
+    "estado": "",
+    "pais": "IT"
+  },
+  "marina di carrara||it": {
     "estado": "",
     "pais": "IT"
   },
@@ -8975,6 +9007,10 @@
     "estado": "CA",
     "pais": "US"
   },
+  "riyadh||sa": {
+    "estado": "",
+    "pais": "SA"
+  },
   "roanoke||us": {
     "estado": "VA",
     "pais": "US"
@@ -9918,6 +9954,10 @@
   "sedro-woolley||us": {
     "estado": "WA",
     "pais": "US"
+  },
+  "seef mall||bh": {
+    "estado": "",
+    "pais": "BH"
   },
   "segovia||es": {
     "estado": "",
@@ -10943,6 +10983,10 @@
     "estado": "",
     "pais": "ES"
   },
+  "toulouges||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "toulouse||fr": {
     "estado": "",
     "pais": "FR"
@@ -11558,6 +11602,10 @@
   "vitoria-gasteiz||es": {
     "estado": "",
     "pais": "ES"
+  },
+  "vitoria||au": {
+    "estado": "VIC",
+    "pais": "AU"
   },
   "vitoria||br": {
     "estado": "VIC",
