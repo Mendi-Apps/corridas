@@ -187,6 +187,10 @@
     "estado": "",
     "pais": "CY"
   },
+  "agropoli||it": {
+    "estado": "CT",
+    "pais": "IT"
+  },
   "aguascalientes||mx": {
     "estado": "AGU",
     "pais": "MX"
@@ -534,6 +538,10 @@
   "arcata||us": {
     "estado": "CA",
     "pais": "US"
+  },
+  "ardon||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "argentat-sur-dordogne||fr": {
     "estado": "",
@@ -2675,6 +2683,10 @@
     "estado": "",
     "pais": "IT"
   },
+  "comrie||gb": {
+    "estado": "",
+    "pais": "GB"
+  },
   "conceicao do coite||br": {
     "estado": "BA",
     "pais": "BR"
@@ -3414,6 +3426,10 @@
   "escondido||us": {
     "estado": "CA",
     "pais": "US"
+  },
+  "escrick||gb": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "eskil||tr": {
     "estado": "68",
@@ -5418,6 +5434,10 @@
   "koycegiz||tr": {
     "estado": "48",
     "pais": "TR"
+  },
+  "kristiansand||no": {
+    "estado": "",
+    "pais": "NO"
   },
   "krong siem reap||kh": {
     "estado": "",
@@ -7659,6 +7679,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "odivelas||pt": {
+    "estado": "",
+    "pais": "PT"
+  },
   "oeiras||pt": {
     "estado": "",
     "pais": "PT"
@@ -7954,6 +7978,10 @@
   "palo alto||us": {
     "estado": "CA",
     "pais": "US"
+  },
+  "pamplona||es": {
+    "estado": "NA",
+    "pais": "ES"
   },
   "panaji||in": {
     "estado": "GA",
@@ -10243,6 +10271,10 @@
     "estado": "",
     "pais": "MK"
   },
+  "skorping||dk": {
+    "estado": "",
+    "pais": "DK"
+  },
   "skovde||se": {
     "estado": "",
     "pais": "SE"
@@ -10298,6 +10330,10 @@
   "south bend||us": {
     "estado": "IN",
     "pais": "US"
+  },
+  "south derbyshire||gb": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "south hams||gb": {
     "estado": "ENG",
