@@ -67,6 +67,10 @@
     "estado": "",
     "pais": "CN"
   },
+  "San Ming Shi ||cn": {
+    "estado": "",
+    "pais": "CN"
+  },
   "Sha Men Shi ||cn": {
     "estado": "",
     "pais": "CN"
@@ -186,6 +190,10 @@
   "aguascalientes||mx": {
     "estado": "AGU",
     "pais": "MX"
+  },
+  "aigrefeuille-d'aunis||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "aireville park, skipton, bd23 1ud||gb": {
     "estado": "ENG",
@@ -926,6 +934,10 @@
   "barcelona||es": {
     "estado": "",
     "pais": "ES"
+  },
+  "bari||it": {
+    "estado": "",
+    "pais": "IT"
   },
   "barletta||it": {
     "estado": "",
@@ -1987,6 +1999,10 @@
     "estado": "AB",
     "pais": "CA"
   },
+  "cannes||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "cannock chase||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -2651,6 +2667,10 @@
     "estado": "OH",
     "pais": "US"
   },
+  "commentry||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "como||it": {
     "estado": "",
     "pais": "IT"
@@ -2850,6 +2870,10 @@
   "dalton||us": {
     "estado": "GA",
     "pais": "US"
+  },
+  "damgan||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "dammeron valley||us": {
     "estado": "UT",
@@ -3435,6 +3459,10 @@
     "estado": "ES",
     "pais": "BR"
   },
+  "etampes||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "etten-leur||nl": {
     "estado": "",
     "pais": "NL"
@@ -3898,6 +3926,10 @@
   "giglio porto||it": {
     "estado": "",
     "pais": "IT"
+  },
+  "gigouzac||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "gippingen||ch": {
     "estado": "AG",
@@ -4855,6 +4887,10 @@
     "estado": "GO",
     "pais": "BR"
   },
+  "iwaki||jp": {
+    "estado": "",
+    "pais": "JP"
+  },
   "iz-zurrieq||mt": {
     "estado": "",
     "pais": "MT"
@@ -4862,6 +4898,10 @@
   "izmir||tr": {
     "estado": "35",
     "pais": "TR"
+  },
+  "jablonec nad nisou||cz": {
+    "estado": "",
+    "pais": "CZ"
   },
   "jaboatao dos guararapes jaboatao dos guararapes||br": {
     "estado": "PE",
@@ -5483,6 +5523,10 @@
     "estado": "974",
     "pais": "FR"
   },
+  "la plaine des palmistes||re": {
+    "estado": "974",
+    "pais": "FR"
+  },
   "la porte||us": {
     "estado": "TX",
     "pais": "US"
@@ -5659,6 +5703,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "le landeron||ch": {
+    "estado": "NE",
+    "pais": "CH"
+  },
   "le mans||fr": {
     "estado": "",
     "pais": "FR"
@@ -5744,6 +5792,10 @@
     "pais": "CH"
   },
   "les rousses||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "lestrem||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -6047,6 +6099,10 @@
     "estado": "",
     "pais": "PT"
   },
+  "lousada||pt": {
+    "estado": "",
+    "pais": "PT"
+  },
   "louxor||eg": {
     "estado": "",
     "pais": "EG"
@@ -6062,6 +6118,10 @@
   "lubeck||de": {
     "estado": "SH",
     "pais": "DE"
+  },
+  "luc-sur-mer||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "lucca||it": {
     "estado": "",
@@ -6367,6 +6427,10 @@
     "estado": "WI",
     "pais": "US"
   },
+  "maraussan||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "marazion||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -6514,6 +6578,10 @@
   "mayer||us": {
     "estado": "AZ",
     "pais": "US"
+  },
+  "mazerolles||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "mcallen||us": {
     "estado": "TX",
@@ -6918,6 +6986,10 @@
   "morcote||ch": {
     "estado": "TI",
     "pais": "CH"
+  },
+  "morcourt||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "moree||au": {
     "estado": "NSW",
@@ -7483,6 +7555,10 @@
     "estado": "PA",
     "pais": "BR"
   },
+  "noyal-chatillon-sur-seiche||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "nr preston||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -7743,6 +7819,10 @@
     "estado": "",
     "pais": "PL"
   },
+  "otsu||jp": {
+    "estado": "",
+    "pais": "JP"
+  },
   "ottaviano||it": {
     "estado": "CT",
     "pais": "IT"
@@ -7926,6 +8006,10 @@
   "parelhas parelhas||br": {
     "estado": "RN",
     "pais": "BR"
+  },
+  "parigne-l'eveque||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "paris||fr": {
     "estado": "",
@@ -9283,6 +9367,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "saint-paer||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "saint-priest||fr": {
     "estado": "",
     "pais": "FR"
@@ -10115,6 +10203,10 @@
     "estado": "",
     "pais": "SG"
   },
+  "sint-niklaas||be": {
+    "estado": "",
+    "pais": "BE"
+  },
   "sintra||pt": {
     "estado": "",
     "pais": "PT"
@@ -10202,6 +10294,10 @@
   "south albury||au": {
     "estado": "NSW",
     "pais": "AU"
+  },
+  "south bend||us": {
+    "estado": "IN",
+    "pais": "US"
   },
   "south hams||gb": {
     "estado": "ENG",
@@ -10547,6 +10643,10 @@
     "estado": "WA",
     "pais": "US"
   },
+  "taegu||kr": {
+    "estado": "",
+    "pais": "KR"
+  },
   "taguatinga||br": {
     "estado": "TO",
     "pais": "BR"
@@ -10711,6 +10811,10 @@
     "estado": "",
     "pais": "IL"
   },
+  "tel-aviv||il": {
+    "estado": "",
+    "pais": "IL"
+  },
   "telde||es": {
     "estado": "CB",
     "pais": "ES"
@@ -10718,6 +10822,10 @@
   "telemaco borba telemaco borba||br": {
     "estado": "PR",
     "pais": "BR"
+  },
+  "telgruc-sur-mer||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "tembaine, tunisia||tn": {
     "estado": "",
@@ -11435,6 +11543,10 @@
     "estado": "",
     "pais": "IT"
   },
+  "verrieres-en-anjou||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "vestmannaeyjabaer||is": {
     "estado": "",
     "pais": "IS"
@@ -11496,6 +11608,10 @@
     "pais": "PT"
   },
   "vila flor||pt": {
+    "estado": "",
+    "pais": "PT"
+  },
+  "vila franca de xira||pt": {
     "estado": "",
     "pais": "PT"
   },
@@ -12034,6 +12150,10 @@
   "xanxere xanxere||br": {
     "estado": "SC",
     "pais": "BR"
+  },
+  "xativa||es": {
+    "estado": "",
+    "pais": "ES"
   },
   "xiamen||cn": {
     "estado": "",
