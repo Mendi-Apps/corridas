@@ -3739,6 +3739,10 @@
     "estado": "AZ",
     "pais": "US"
   },
+  "flato||se": {
+    "estado": "02",
+    "pais": "FI"
+  },
   "fleet||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -9571,6 +9575,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "round rock||us": {
+    "estado": "TX",
+    "pais": "US"
+  },
   "rousset||fr": {
     "estado": "",
     "pais": "FR"
@@ -10734,6 +10742,10 @@
   "sola||no": {
     "estado": "",
     "pais": "FR"
+  },
+  "sollentuna||se": {
+    "estado": "",
+    "pais": "SE"
   },
   "soll||at": {
     "estado": "7",
