@@ -271,6 +271,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "alcantara||pt": {
+    "estado": "MA",
+    "pais": "BR"
+  },
   "alcoa||us": {
     "estado": "TN",
     "pais": "US"
@@ -507,6 +511,10 @@
     "estado": "",
     "pais": "RU"
   },
+  "aomori||jp": {
+    "estado": "",
+    "pais": "JP"
+  },
   "apache junction||us": {
     "estado": "AZ",
     "pais": "US"
@@ -571,6 +579,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "argenteuil||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "arkalochori||gr": {
     "estado": "",
     "pais": "GR"
@@ -626,6 +638,10 @@
   "aschaffenburg||de": {
     "estado": "",
     "pais": "DE"
+  },
+  "ascona||ch": {
+    "estado": "TI",
+    "pais": "CH"
   },
   "asenovgrad||bg": {
     "estado": "16",
@@ -734,6 +750,10 @@
   "augusta||us": {
     "estado": "",
     "pais": "DE"
+  },
+  "aulnay||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "auneau||fr": {
     "estado": "",
@@ -859,6 +879,10 @@
     "estado": "",
     "pais": "IS"
   },
+  "balatonfured||hu": {
+    "estado": "",
+    "pais": "HU"
+  },
   "balea lac||ro": {
     "estado": "",
     "pais": "RO"
@@ -979,6 +1003,14 @@
     "estado": "",
     "pais": "ES"
   },
+  "barcelos||pt": {
+    "estado": "",
+    "pais": "PT"
+  },
+  "barenton||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "bari||it": {
     "estado": "",
     "pais": "IT"
@@ -1071,6 +1103,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "beaulon||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "beaune||fr": {
     "estado": "",
     "pais": "FR"
@@ -1110,6 +1146,10 @@
   "beitostolen||no": {
     "estado": "",
     "pais": "NO"
+  },
+  "belchatow||pl": {
+    "estado": "",
+    "pais": "PL"
   },
   "belem belem||br": {
     "estado": "",
@@ -1210,6 +1250,10 @@
   "bergen||no": {
     "estado": "",
     "pais": "NO"
+  },
+  "bergerac||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "beringel||pt": {
     "estado": "",
@@ -1411,9 +1455,17 @@
     "estado": "",
     "pais": "CO"
   },
+  "bois-le-roi||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "boise||us": {
     "estado": "ID",
     "pais": "US"
+  },
+  "boissy-saint-leger||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "bologna||it": {
     "estado": "",
@@ -1430,6 +1482,10 @@
   "bolzano||it": {
     "estado": "",
     "pais": "IT"
+  },
+  "bondues||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "bonigen||ch": {
     "estado": "",
@@ -1516,6 +1572,10 @@
     "pais": "FR"
   },
   "boulogne-billancourt||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "boulogne-sur-mer||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -1643,6 +1703,10 @@
     "estado": "",
     "pais": "IT"
   },
+  "bressuire||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "brest||fr": {
     "estado": "",
     "pais": "FR"
@@ -1694,6 +1758,10 @@
   "bristol||us": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "brive-la-gaillarde||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "brixworth country park, northampton road, brixworth, nn6 9dg||gb": {
     "estado": "ENG",
@@ -1823,6 +1891,10 @@
     "estado": "BM",
     "pais": "BI"
   },
+  "bukhara||uz": {
+    "estado": "",
+    "pais": "UZ"
+  },
   "bukit bendera||my": {
     "estado": "",
     "pais": "MY"
@@ -1886,6 +1958,10 @@
   "byxelkrok||se": {
     "estado": "",
     "pais": "SE"
+  },
+  "cabeceiras de basto||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "cable beach, broome||au": {
     "estado": "WA",
@@ -2131,6 +2207,10 @@
     "estado": "RS",
     "pais": "BR"
   },
+  "capavenir vosges||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "cape breton||ca": {
     "estado": "NS",
     "pais": "CA"
@@ -2192,6 +2272,10 @@
     "pais": "US"
   },
   "carnac||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "carpentras||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -2515,6 +2599,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "chassieu||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "chateau-gontier-sur-mayenne||fr": {
     "estado": "",
     "pais": "FR"
@@ -2627,6 +2715,10 @@
     "estado": "ENG",
     "pais": "GB"
   },
+  "chinon||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "chippenham||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -2695,6 +2787,10 @@
     "estado": "",
     "pais": "IT"
   },
+  "civrac-de-dordogne||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "clacton-on-sea||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -2726,6 +2822,14 @@
   "clowne||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "cluj-napoca||ro": {
+    "estado": "",
+    "pais": "RO"
+  },
+  "cluses||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "coamo||pr": {
     "estado": "",
@@ -2779,6 +2883,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "colombier||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "colombo||lk": {
     "estado": "",
     "pais": "LK"
@@ -2827,6 +2935,10 @@
     "estado": "",
     "pais": "PT"
   },
+  "condrieu||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "contagem||br": {
     "estado": "MG",
     "pais": "BR"
@@ -2854,6 +2966,10 @@
   "cork||ie": {
     "estado": "",
     "pais": "IE"
+  },
+  "corniglio||it": {
+    "estado": "",
+    "pais": "IT"
   },
   "corning||us": {
     "estado": "NY",
@@ -2938,6 +3054,10 @@
   "crazy horse memorial||us": {
     "estado": "SD",
     "pais": "US"
+  },
+  "crevin||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "criciuma||br": {
     "estado": "SC",
@@ -3071,6 +3191,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "decines-charpieu||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "degeberga||se": {
     "estado": "",
     "pais": "SE"
@@ -3143,6 +3267,10 @@
     "estado": "DR",
     "pais": "NL"
   },
+  "dijon||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "diksmuide||be": {
     "estado": "",
     "pais": "BE"
@@ -3188,6 +3316,10 @@
     "pais": "FR"
   },
   "domerat||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "dompierre-sur-besbre||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -3251,6 +3383,10 @@
     "estado": "",
     "pais": "MA"
   },
+  "drammen||no": {
+    "estado": "",
+    "pais": "NO"
+  },
   "drebber||de": {
     "estado": "",
     "pais": "DE"
@@ -3270,6 +3406,10 @@
   "dronero||it": {
     "estado": "",
     "pais": "IT"
+  },
+  "druelle balsac||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "drumheller||ca": {
     "estado": "AB",
@@ -3310,6 +3450,10 @@
   "dungog||au": {
     "estado": "NSW",
     "pais": "AU"
+  },
+  "dunkerque||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "dunlewey||ie": {
     "estado": "",
@@ -3535,6 +3679,10 @@
     "estado": "NW",
     "pais": "ZA"
   },
+  "entraigues-sur-sorgue||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "entre-deux||re": {
     "estado": "974",
     "pais": "FR"
@@ -3627,6 +3775,10 @@
     "estado": "CA",
     "pais": "US"
   },
+  "evian-les-bains||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "evora||pt": {
     "estado": "",
     "pais": "PT"
@@ -3655,6 +3807,10 @@
     "estado": "",
     "pais": "CN"
   },
+  "fargues-saint-hilaire||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "farnham common||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -3670,6 +3826,10 @@
   "faro||pt": {
     "estado": "",
     "pais": "PT"
+  },
+  "farschviller||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "fatima||pt": {
     "estado": "BA",
@@ -3731,6 +3891,10 @@
     "estado": "",
     "pais": "IT"
   },
+  "fitilieu||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "fiumicino||it": {
     "estado": "",
     "pais": "IT"
@@ -3752,6 +3916,10 @@
     "pais": "FR"
   },
   "fleury||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "flines-lez-raches||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -3790,6 +3958,10 @@
   "forges-les-bains||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "forjaes||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "forli||it": {
     "estado": "",
@@ -3995,6 +4167,10 @@
     "estado": "",
     "pais": "DE"
   },
+  "fuvahmulah||mv": {
+    "estado": "",
+    "pais": "MV"
+  },
   "gaborone||bw": {
     "estado": "",
     "pais": "BW"
@@ -4066,6 +4242,10 @@
   "gdynia||pl": {
     "estado": "",
     "pais": "PL"
+  },
+  "genes||it": {
+    "estado": "",
+    "pais": "IT"
   },
   "geneve||ch": {
     "estado": "GE",
@@ -4170,6 +4350,10 @@
   "gloucester||us": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "gniezno||pl": {
+    "estado": "",
+    "pais": "PL"
   },
   "goathland||gb": {
     "estado": "ENG",
@@ -4435,6 +4619,10 @@
     "estado": "AL",
     "pais": "US"
   },
+  "gunsan||kr": {
+    "estado": "",
+    "pais": "KR"
+  },
   "gustavia||bl": {
     "estado": "",
     "pais": "FR"
@@ -4695,6 +4883,10 @@
     "estado": "",
     "pais": "JP"
   },
+  "hitachi||jp": {
+    "estado": "",
+    "pais": "JP"
+  },
   "ho chi minh city||vn": {
     "estado": "",
     "pais": "VN"
@@ -4934,6 +5126,10 @@
   "ilheus ilheus||br": {
     "estado": "BA",
     "pais": "BR"
+  },
+  "ilidza||ba": {
+    "estado": "",
+    "pais": "BA"
   },
   "ilkley||gb": {
     "estado": "ENG",
@@ -5359,6 +5555,10 @@
     "estado": "",
     "pais": "JP"
   },
+  "kasumigaura||jp": {
+    "estado": "",
+    "pais": "JP"
+  },
   "kathmandu||np": {
     "estado": "",
     "pais": "NP"
@@ -5711,6 +5911,10 @@
     "estado": "11",
     "pais": "DO"
   },
+  "la canee||gr": {
+    "estado": "",
+    "pais": "GR"
+  },
   "la chaussee-saint-victor||fr": {
     "estado": "",
     "pais": "FR"
@@ -5767,6 +5971,10 @@
     "estado": "WLX",
     "pais": "BE"
   },
+  "la roche-sur-yon||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "la roche-vineuse||fr": {
     "estado": "",
     "pais": "FR"
@@ -5779,9 +5987,17 @@
     "estado": "",
     "pais": "FR"
   },
+  "labege||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "lackenhof||at": {
     "estado": "3",
     "pais": "AT"
+  },
+  "lacq||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "laeso||dk": {
     "estado": "",
@@ -5825,6 +6041,10 @@
   },
   "lake hughes||us": {
     "estado": "CA",
+    "pais": "US"
+  },
+  "lake okeechobee, florida, usa||us": {
+    "estado": "FL",
     "pais": "US"
   },
   "lake placid||us": {
@@ -5890,6 +6110,10 @@
   "lara||au": {
     "estado": "L",
     "pais": "VE"
+  },
+  "lardosa||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "larnaca||cy": {
     "estado": "",
@@ -5959,6 +6183,18 @@
     "estado": "",
     "pais": "FR"
   },
+  "le passage||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "le pradet||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "le puy-en-velay||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "le relecq-kerhuon||fr": {
     "estado": "",
     "pais": "FR"
@@ -5995,6 +6231,10 @@
     "estado": "",
     "pais": "NL"
   },
+  "lege-cap-ferret||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "leh||in": {
     "estado": "LA",
     "pais": "IN"
@@ -6028,6 +6268,10 @@
     "pais": "DE"
   },
   "lentigny||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "leognan||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -6087,9 +6331,21 @@
     "estado": "ENG",
     "pais": "GB"
   },
+  "lexington||us": {
+    "estado": "KY",
+    "pais": "US"
+  },
   "leysin||ch": {
     "estado": "VD",
     "pais": "CH"
+  },
+  "lezennes||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "liberec||cz": {
+    "estado": "",
+    "pais": "CZ"
   },
   "lichfield||gb": {
     "estado": "ENG",
@@ -6146,6 +6402,10 @@
   "limoges||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "limone sul garda||it": {
+    "estado": "",
+    "pais": "IT"
   },
   "lincoln||nz": {
     "estado": "NE",
@@ -6383,6 +6643,10 @@
     "estado": "",
     "pais": "EG"
   },
+  "lovere||it": {
+    "estado": "",
+    "pais": "IT"
+  },
   "lowell||us": {
     "estado": "MA",
     "pais": "US"
@@ -6430,6 +6694,10 @@
   "lumut||my": {
     "estado": "07",
     "pais": "MY"
+  },
+  "lupsingen||ch": {
+    "estado": "BL",
+    "pais": "CH"
   },
   "lustica, montenegro||me": {
     "estado": "",
@@ -6691,6 +6959,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "mantilly||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "mar del plata||ar": {
     "estado": "",
     "pais": "AR"
@@ -6734,6 +7006,10 @@
   "marburg||de": {
     "estado": "HE",
     "pais": "DE"
+  },
+  "marcy-l'etoile||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "marechal deodoro, al||br": {
     "estado": "AL",
@@ -6790,6 +7066,10 @@
   "marrakesh||ma": {
     "estado": "",
     "pais": "MA"
+  },
+  "marrazes||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "marseille||fr": {
     "estado": "",
@@ -6980,6 +7260,10 @@
     "pais": "FR"
   },
   "metz||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "meylan||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -7631,6 +7915,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "neuville-sur-oise||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "neuville-sur-saone||fr": {
     "estado": "",
     "pais": "FR"
@@ -8003,6 +8291,10 @@
     "estado": "",
     "pais": "PT"
   },
+  "ohiopyle||us": {
+    "estado": "PA",
+    "pais": "US"
+  },
   "oiso||jp": {
     "estado": "",
     "pais": "JP"
@@ -8087,6 +8379,10 @@
     "estado": "BW",
     "pais": "DE"
   },
+  "opole||pl": {
+    "estado": "",
+    "pais": "PL"
+  },
   "oppdal||no": {
     "estado": "",
     "pais": "NO"
@@ -8146,6 +8442,10 @@
   "osasco||br": {
     "estado": "",
     "pais": "IT"
+  },
+  "osijek||hr": {
+    "estado": "",
+    "pais": "HR"
   },
   "oslo||no": {
     "estado": "",
@@ -8218,6 +8518,10 @@
   "paarl||za": {
     "estado": "WC",
     "pais": "ZA"
+  },
+  "pabianice||pl": {
+    "estado": "",
+    "pais": "PL"
   },
   "pacaja pacaja||br": {
     "estado": "PA",
@@ -8491,9 +8795,17 @@
     "estado": "",
     "pais": "ES"
   },
+  "pekin||cn": {
+    "estado": "",
+    "pais": "CN"
+  },
   "pekin||us": {
     "estado": "IL",
     "pais": "US"
+  },
+  "pella||gr": {
+    "estado": "",
+    "pais": "IT"
   },
   "pelotas pelotas||br": {
     "estado": "RS",
@@ -8526,6 +8838,10 @@
   "peoria||us": {
     "estado": "IL",
     "pais": "US"
+  },
+  "perchtoldsdorf||at": {
+    "estado": "3",
+    "pais": "AT"
   },
   "permet||al": {
     "estado": "",
@@ -8574,6 +8890,10 @@
   "petrolandia petrolandia||br": {
     "estado": "PE",
     "pais": "BR"
+  },
+  "pezenas||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "philadelphia||us": {
     "estado": "PA",
@@ -8691,6 +9011,10 @@
     "estado": "",
     "pais": "ES"
   },
+  "plauzat||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "pleumeur-bodou||fr": {
     "estado": "",
     "pais": "FR"
@@ -8698,6 +9022,10 @@
   "plitvicka jezera||hr": {
     "estado": "",
     "pais": "HR"
+  },
+  "ploemeur||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "ploermel||fr": {
     "estado": "",
@@ -8743,6 +9071,14 @@
     "estado": "HI",
     "pais": "US"
   },
+  "poissy||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "poitiers||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "pojuca||br": {
     "estado": "BA",
     "pais": "BR"
@@ -8779,6 +9115,10 @@
     "estado": "02",
     "pais": "BG"
   },
+  "pont-du-chateau||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "pont-du-fosse||fr": {
     "estado": "",
     "pais": "FR"
@@ -8794,6 +9134,10 @@
   "ponta grossa ponta grossa||br": {
     "estado": "PR",
     "pais": "BR"
+  },
+  "pontailler-sur-saone||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "ponte nova ponte nova||br": {
     "estado": "",
@@ -8814,6 +9158,10 @@
   "pori||fi": {
     "estado": "04",
     "pais": "FI"
+  },
+  "porrentruy||ch": {
+    "estado": "JU",
+    "pais": "CH"
   },
   "port angeles||us": {
     "estado": "WA",
@@ -8858,6 +9206,10 @@
   "porticcio||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "portimao||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "portland||au": {
     "estado": "OR",
@@ -8959,6 +9311,10 @@
     "estado": "",
     "pais": "TH"
   },
+  "prades-le-lez||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "pradollano||es": {
     "estado": "AN",
     "pais": "ES"
@@ -8971,6 +9327,10 @@
     "estado": "",
     "pais": "CZ"
   },
+  "praia do ribatejo||pt": {
+    "estado": "",
+    "pais": "PT"
+  },
   "praia grande praia grande||br": {
     "estado": "ES",
     "pais": "BR"
@@ -8978,6 +9338,10 @@
   "praia grande||br": {
     "estado": "SP",
     "pais": "BR"
+  },
+  "prato||it": {
+    "estado": "",
+    "pais": "IT"
   },
   "premanon||fr": {
     "estado": "",
@@ -9102,6 +9466,10 @@
   "putrajaya||my": {
     "estado": "",
     "pais": "MY"
+  },
+  "pyla sur mer||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "pymble||au": {
     "estado": "NSW",
@@ -9479,6 +9847,10 @@
     "estado": "",
     "pais": "SA"
   },
+  "rnkun||mm": {
+    "estado": "",
+    "pais": "MM"
+  },
   "roanoke||us": {
     "estado": "VA",
     "pais": "US"
@@ -9487,9 +9859,17 @@
     "estado": "",
     "pais": "FR"
   },
+  "rochefort||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "rochester||us": {
     "estado": "NY",
     "pais": "US"
+  },
+  "roche||ch": {
+    "estado": "",
+    "pais": "FR"
   },
   "rockford||us": {
     "estado": "IL",
@@ -9511,6 +9891,10 @@
     "estado": "",
     "pais": "BG"
   },
+  "roissy-en-france||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "rokeby||au": {
     "estado": "ENG",
     "pais": "GB"
@@ -9526,6 +9910,10 @@
   "rome||it": {
     "estado": "",
     "pais": "IT"
+  },
+  "roncq||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "rondonopolis rondonopolis||br": {
     "estado": "MT",
@@ -9634,6 +10022,10 @@
   "russas russas||br": {
     "estado": "CE",
     "pais": "BR"
+  },
+  "russi||it": {
+    "estado": "",
+    "pais": "RU"
   },
   "ryde||gb": {
     "estado": "ENG",
@@ -9799,6 +10191,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "saint-ouen||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "saint-paer||fr": {
     "estado": "",
     "pais": "FR"
@@ -9806,6 +10202,10 @@
   "saint-pierre-d'albigny||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "saint-pierre-port||gg": {
+    "estado": "",
+    "pais": "GG"
   },
   "saint-priest||fr": {
     "estado": "",
@@ -9815,7 +10215,15 @@
     "estado": "QC",
     "pais": "CA"
   },
+  "saint-quentin||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "saint-raphael||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "saint-remy||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -9828,6 +10236,10 @@
     "pais": "FR"
   },
   "saint-saturnin||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "saint-savinien||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -10391,6 +10803,10 @@
     "estado": "",
     "pais": "IT"
   },
+  "sarge-les-le-mans||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "sarnico||it": {
     "estado": "",
     "pais": "IT"
@@ -10847,6 +11263,10 @@
     "estado": "WA",
     "pais": "US"
   },
+  "spotorno||it": {
+    "estado": "",
+    "pais": "IT"
+  },
   "springbank park, london||ca": {
     "estado": "ON",
     "pais": "CA"
@@ -11082,6 +11502,10 @@
   "sutton coldfield||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "suwalki||pl": {
+    "estado": "",
+    "pais": "PL"
   },
   "swale||gb": {
     "estado": "ENG",
@@ -11423,7 +11847,15 @@
     "estado": "",
     "pais": "IS"
   },
+  "thionville||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "thones||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "thonon-les-bains||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -11503,6 +11935,10 @@
     "estado": "",
     "pais": "SI"
   },
+  "tomblaine||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "tonbridge||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -11534,6 +11970,10 @@
   "torquay||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "torralba||it": {
+    "estado": "CM",
+    "pais": "ES"
   },
   "torremolinos||es": {
     "estado": "AN",
@@ -11575,11 +12015,19 @@
     "estado": "",
     "pais": "ES"
   },
+  "toulon||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "toulouges||fr": {
     "estado": "",
     "pais": "FR"
   },
   "toulouse||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "tournehem-sur-la-hem||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -11779,6 +12227,10 @@
     "estado": "WKO",
     "pais": "NZ"
   },
+  "turin||it": {
+    "estado": "",
+    "pais": "IT"
+  },
   "turkistan||kz": {
     "estado": "",
     "pais": "UZ"
@@ -11907,6 +12359,10 @@
     "estado": "",
     "pais": "CH"
   },
+  "valay||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "valence||es": {
     "estado": "",
     "pais": "ES"
@@ -11918,6 +12374,10 @@
   "valencia||us": {
     "estado": "",
     "pais": "ES"
+  },
+  "valenciennes||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "valente||br": {
     "estado": "BA",
@@ -12051,6 +12511,10 @@
     "estado": "",
     "pais": "CH"
   },
+  "verneuil-sur-seine||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "vernon||fr": {
     "estado": "",
     "pais": "FR"
@@ -12074,6 +12538,10 @@
   "vetroz||ch": {
     "estado": "",
     "pais": "CH"
+  },
+  "veynes||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "veytaux||ch": {
     "estado": "VD",
@@ -12200,6 +12668,14 @@
     "pais": "FR"
   },
   "villefranche-sur-saone||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "villeneuve-d'ascq||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "villeneuve-les-maguelonne||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -12599,6 +13075,10 @@
     "estado": "HE",
     "pais": "DE"
   },
+  "wloszakowice||pl": {
+    "estado": "",
+    "pais": "PL"
+  },
   "wokingham||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -12707,6 +13187,10 @@
     "estado": "OR",
     "pais": "US"
   },
+  "yancheng||cn": {
+    "estado": "",
+    "pais": "CN"
+  },
   "yanqing district, china||cn": {
     "estado": "",
     "pais": "CN"
@@ -12762,6 +13246,10 @@
   "zaragoza||es": {
     "estado": "AR",
     "pais": "ES"
+  },
+  "zatec||cz": {
+    "estado": "",
+    "pais": "CZ"
   },
   "zeil am main||de": {
     "estado": "",
