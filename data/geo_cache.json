@@ -2071,6 +2071,10 @@
     "estado": "",
     "pais": "ES"
   },
+  "campbeltown||gb": {
+    "estado": "",
+    "pais": "GB"
+  },
   "camphin-en-pevele||fr": {
     "estado": "",
     "pais": "FR"
@@ -6299,6 +6303,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "leshan||cn": {
+    "estado": "",
+    "pais": "CN"
+  },
   "lestrem||fr": {
     "estado": "",
     "pais": "FR"
@@ -10371,6 +10379,10 @@
     "estado": "",
     "pais": "UZ"
   },
+  "sammamish||us": {
+    "estado": "WA",
+    "pais": "US"
+  },
   "samois-sur-seine||fr": {
     "estado": "",
     "pais": "FR"
@@ -12936,6 +12948,10 @@
     "pais": "US"
   },
   "west bridgford||gb": {
+    "estado": "ENG",
+    "pais": "GB"
+  },
+  "west lulworth||gb": {
     "estado": "ENG",
     "pais": "GB"
   },
