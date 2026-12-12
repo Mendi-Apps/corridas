@@ -15,12 +15,22 @@ time on the linked external inscription platform (Ticket Sports, Atletis, etc.)
 or on the race's own website.  We follow those links to find the time.
 Events within the next 3 months without a published start time are skipped;
 further-out events are kept (horário is filled in as they approach).
+
+Fallback (2026-12-12): from 2026-12-08 the homepage stopped answering GitHub's
+runners at all — httpx raised "timed out" on every run, while the same page
+loaded normally from other networks. A timeout is not a WAF status, so
+``http_client.get`` never handed it to Playwright and the source returned 0
+events three runs in a row. Now any network failure on a runnerbrasil.com.br
+page (timeout, connection error, WAF status, 5xx) falls back to Playwright, and
+once the homepage needed it the detail pages go straight to Playwright, one at a
+time (the sync Playwright API is not shared across threads).
 """
 from __future__ import annotations
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 
+import httpx
 from bs4 import BeautifulSoup
 
 from ..http_client import get
@@ -46,29 +56,68 @@ _INSC_DOMAINS = (
 )
 
 
+# Failures that say nothing about the page itself — the request never got a
+# usable answer — and so are worth one more try through a real browser.
+_RETRY_IN_BROWSER = (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError)
+
+
+def _get_html_direct(url: str) -> str:
+    resp = get(url)
+    resp.raise_for_status()
+    return resp.text
+
+
+def _get_html_browser(url: str) -> str | None:
+    from ..playwright_client import get_page_html
+    return get_page_html(url, timeout=45_000, wait="domcontentloaded")
+
+
 def scrape() -> list[Corrida]:
+    use_browser = False
     try:
-        resp = get(URL)
-        resp.raise_for_status()
+        html = _get_html_direct(URL)
+    except _RETRY_IN_BROWSER as e:
+        print(f"[{SOURCE_NAME}] requisição direta falhou ({type(e).__name__}: {e}); tentando Playwright...")
+        html = _get_html_browser(URL)
+        if not html:
+            print(f"[{SOURCE_NAME}] erro: Playwright também falhou para {URL}")
+            return []
+        use_browser = True
     except Exception as e:
         print(f"[{SOURCE_NAME}] erro: {e}")
         return []
 
-    soup = BeautifulSoup(resp.text, "lxml")
+    soup = BeautifulSoup(html, "lxml")
     detail_urls = _find_detail_urls(soup)
-    print(f"[{SOURCE_NAME}] {len(detail_urls)} eventos no calendário")
+    print(f"[{SOURCE_NAME}] {len(detail_urls)} eventos no calendário"
+          + (" (via Playwright)" if use_browser else ""))
 
     corridas: list[Corrida] = []
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        futures = {ex.submit(_scrape_detail, url): url for url in detail_urls}
-        for fut in as_completed(futures):
-            url = futures[fut]
+    if use_browser:
+        # The host does not answer httpx from here, so the detail pages would
+        # time out the same way. Fetch them through the browser, serially.
+        for url in detail_urls:
             try:
-                corrida = fut.result()
+                page_html = _get_html_browser(url)
+                if not page_html:
+                    print(f"[{SOURCE_NAME}] erro em {url}: Playwright sem resposta")
+                    continue
+                corrida = _scrape_detail(url, page_html)
                 if corrida:
                     corridas.append(corrida)
             except Exception as e:
                 print(f"[{SOURCE_NAME}] erro em {url}: {e}")
+    else:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            futures = {ex.submit(_scrape_detail, url): url for url in detail_urls}
+            for fut in as_completed(futures):
+                url = futures[fut]
+                try:
+                    corrida = fut.result()
+                    if corrida:
+                        corridas.append(corrida)
+                except Exception as e:
+                    print(f"[{SOURCE_NAME}] erro em {url}: {e}")
 
     print(f"[{SOURCE_NAME}] {len(corridas)} corridas encontradas")
     return corridas
@@ -115,10 +164,16 @@ def _fetch_horario_from_url(url: str) -> str | None:
         return None
 
 
-def _scrape_detail(url: str) -> Corrida | None:
-    resp = get(url)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "lxml")
+def _scrape_detail(url: str, html: str | None = None) -> Corrida | None:
+    if html is None:
+        try:
+            html = _get_html_direct(url)
+        except _RETRY_IN_BROWSER as e:
+            print(f"[{SOURCE_NAME}] detalhe direto falhou ({type(e).__name__}); tentando Playwright: {url}")
+            html = _get_html_browser(url)
+            if not html:
+                return None
+    soup = BeautifulSoup(html, "lxml")
 
     titulo_raw = _label_text(soup, "Main_label_Nome")
     titulo = normalize_titulo(titulo_raw)
