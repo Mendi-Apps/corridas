@@ -58,7 +58,7 @@ _INSC_DOMAINS = (
 
 # Failures that say nothing about the page itself — the request never got a
 # usable answer — and so are worth one more try through a real browser.
-_FALLBACK_ERRORS = (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError)
+_RETRY_IN_BROWSER = (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError)
 
 
 def _get_html_direct(url: str) -> str:
@@ -76,7 +76,7 @@ def scrape() -> list[Corrida]:
     use_browser = False
     try:
         html = _get_html_direct(URL)
-    except _FALLBACK_ERRORS as e:
+    except _RETRY_IN_BROWSER as e:
         print(f"[{SOURCE_NAME}] requisição direta falhou ({type(e).__name__}: {e}); tentando Playwright...")
         html = _get_html_browser(URL)
         if not html:
@@ -168,7 +168,7 @@ def _scrape_detail(url: str, html: str | None = None) -> Corrida | None:
     if html is None:
         try:
             html = _get_html_direct(url)
-        except _FALLBACK_ERRORS as e:
+        except _RETRY_IN_BROWSER as e:
             print(f"[{SOURCE_NAME}] detalhe direto falhou ({type(e).__name__}); tentando Playwright: {url}")
             html = _get_html_browser(url)
             if not html:

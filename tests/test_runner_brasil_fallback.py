@@ -6,9 +6,10 @@ WAF status, so the source returned 0 events instead of trying the browser.
 """
 from __future__ import annotations
 
-import httpx
 import pytest
 
+# The frontend CI job runs tests/ without the scraper's requirements installed.
+httpx = pytest.importorskip("httpx")
 rb = pytest.importorskip("scraper.sources.runner_brasil")
 
 HOME = """
