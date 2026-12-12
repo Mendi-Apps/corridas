@@ -1,4 +1,9 @@
-[Runner Brasil] erro: timed out
+[Runner Brasil] requisição direta falhou (ConnectTimeout: timed out); tentando Playwright...
+[playwright] https://www.runnerbrasil.com.br/: Page.goto: Timeout 45000ms exceeded.
+Call log:
+  - navigating to "https://www.runnerbrasil.com.br/", waiting until "domcontentloaded"
+
+[Runner Brasil] erro: Playwright também falhou para https://www.runnerbrasil.com.br/
 EVENT_COUNT:0
 ⚠️   runner_brasil: 0 eventos retornados
 FAILURE_NOTE:0 eventos
