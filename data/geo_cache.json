@@ -1007,6 +1007,10 @@
     "estado": "",
     "pais": "PT"
   },
+  "barchi||it": {
+    "estado": "",
+    "pais": "IT"
+  },
   "barenton||fr": {
     "estado": "",
     "pais": "FR"
@@ -1795,6 +1799,10 @@
     "estado": "ENG",
     "pais": "GB"
   },
+  "bronnoy||no": {
+    "estado": "",
+    "pais": "NO"
+  },
   "bron||fr": {
     "estado": "",
     "pais": "FR"
@@ -2298,6 +2306,10 @@
   "carson city||us": {
     "estado": "NV",
     "pais": "US"
+  },
+  "cartago||cr": {
+    "estado": "C",
+    "pais": "CR"
   },
   "carthagene||es": {
     "estado": "",
@@ -4551,6 +4563,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "gretna||gb": {
+    "estado": "LA",
+    "pais": "US"
+  },
   "grindelwald||ch": {
     "estado": "",
     "pais": "CH"
@@ -4674,6 +4690,10 @@
   "halls gap||au": {
     "estado": "VIC",
     "pais": "AU"
+  },
+  "halstead||gb": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "hamburg||de": {
     "estado": "",
@@ -5046,6 +5066,10 @@
   "huntington beach||us": {
     "estado": "CA",
     "pais": "US"
+  },
+  "huntly||nz": {
+    "estado": "",
+    "pais": "GB"
   },
   "huntsville||us": {
     "estado": "AL",
@@ -5606,6 +5630,10 @@
   "kenosha||us": {
     "estado": "WI",
     "pais": "US"
+  },
+  "kerteminde||dk": {
+    "estado": "",
+    "pais": "DK"
   },
   "keswick||gb": {
     "estado": "ENG",
@@ -8498,6 +8526,10 @@
   "oullins||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "oulu||fi": {
+    "estado": "",
+    "pais": "FI"
   },
   "oundle||gb": {
     "estado": "ENG",
