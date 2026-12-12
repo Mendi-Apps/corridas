@@ -64,7 +64,7 @@ compartilham o mesmo código de cores**. O plano completo e as decisões estão 
 | MKS Esportes<!--mks_esportes--> | ✅ | `mksesportes.com.br` (sitemap + HTML) | HTML | 2026-12-12 02:02 | ✅ | 2026-12-12 02:02 · 2 ev |
 | Corridas Brasil<!--corridas_brasil--> | ✅ | `corridasbrasil.com.br/calendario/` | HTML | 2026-12-12 02:09 | ✅ | 2026-12-12 02:09 · 1490 ev |
 | Minhas Inscrições<!--minhas_inscricoes--> | ✅ | `minhasinscricoes.com.br/api/eventos` (calendário) + páginas de evento | JSON API + HTML | 2026-12-12 02:03 | ✅ | 2026-12-12 02:03 · 77 ev |
-| Runner Brasil<!--runner_brasil--> | ✅ | `runnerbrasil.com.br` | HTML | 2026-12-12 02:06 | ❌ 0 eventos | 2026-12-08 21:05 · 15 ev |
+| Runner Brasil<!--runner_brasil--> | ✅ | `runnerbrasil.com.br` | HTML | 2026-12-12 21:50 | ❌ 0 eventos | 2026-12-08 21:05 · 15 ev |
 | Largada Esportiva<!--largada_esportiva--> | ✅ | `largadaesportiva.com.br` | Playwright (intercepção de JSON) + HTML | 2026-12-12 02:03 | ✅ | 2026-12-12 02:03 · 0 ev |
 | Portal das Corridas<!--portal_das_corridas--> | ✅ | `portaldascorridas.com.br/event-pages-sitemap.xml` | Wix sitemap + páginas individuais (JSON-LD) | 2026-12-12 02:03 | ✅ | 2026-12-12 02:03 · 13 ev |
 
