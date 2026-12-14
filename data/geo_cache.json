@@ -1207,6 +1207,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "benasque||es": {
+    "estado": "AR",
+    "pais": "ES"
+  },
   "bendern||li": {
     "estado": "",
     "pais": "LI"
@@ -3119,6 +3123,10 @@
     "estado": "PR",
     "pais": "BR"
   },
+  "cusco||pe": {
+    "estado": "CUS",
+    "pais": "PE"
+  },
   "custer||us": {
     "estado": "CO",
     "pais": "US"
@@ -4555,6 +4563,10 @@
     "estado": "WI",
     "pais": "US"
   },
+  "green cove springs||us": {
+    "estado": "FL",
+    "pais": "US"
+  },
   "greensboro||us": {
     "estado": "NC",
     "pais": "US"
@@ -5686,6 +5698,10 @@
   "kielder||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "kilcunda||au": {
+    "estado": "VIC",
+    "pais": "AU"
   },
   "kilimanjaro region||tz": {
     "estado": "09",
@@ -12938,6 +12954,10 @@
   "wealden||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "weihai||cn": {
+    "estado": "",
+    "pais": "CN"
   },
   "weinsberg||de": {
     "estado": "BW",
