@@ -11,7 +11,9 @@ permissions:
   contents: write
 
 # Only one data-pipeline run at a time, and it is always the most recent one.
-# Commits made by the pipeline itself carry [skip ci] so they don't re-trigger.
+# Commits made by the pipeline itself carry [skip actions] so they don't
+# re-trigger. Not [skip ci]: Cloudflare Pages also honours [skip ci] and skipped
+# every data deploy, so the site only got fresh data when a code PR landed.
 concurrency:
   group: data-pipeline
   cancel-in-progress: true
@@ -78,7 +80,10 @@ jobs:
 
       # A main exige checks obrigatórios (ruleset): o pipeline entrega os dados
       # via PR com auto-merge em vez de push direto. O assunto do squash leva
-      # [skip ci] para não redisparar o pipeline (mesmo mecanismo de antes).
+      # [skip actions] para não redisparar o pipeline. NÃO usar [skip ci]: o
+      # Cloudflare Pages também respeita [skip ci] e deixava de publicar os dados
+      # (o site ficou parado nos dados de 2026-11-01). [skip actions] é ignorado
+      # pelo Cloudflare e respeitado pelo GitHub Actions.
       - name: Commit updated data via PR
         env:
           # PAT do mantenedor: PRs criadas com o github.token não disparam
@@ -121,6 +126,6 @@ jobs:
             --title "chore: atualiza corridas $STAMP" \
             --body "PR automática do pipeline de dados — merge automático quando os checks passarem. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           gh pr merge "$BRANCH" --auto --squash --delete-branch \
-            -t "chore: atualiza corridas $STAMP [skip ci]" -b "" \
+            -t "chore: atualiza corridas $STAMP [skip actions]" -b "" \
             || gh pr merge "$BRANCH" --squash --delete-branch \
-                 -t "chore: atualiza corridas $STAMP [skip ci]" -b ""
+                 -t "chore: atualiza corridas $STAMP [skip actions]" -b ""

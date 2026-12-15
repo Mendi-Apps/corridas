@@ -54,7 +54,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet -- web/gallery/races.json; then
             git add web/gallery/races.json
-            git commit -m "gallery: enrich races.json from Strava/Polar [skip ci]"
+            git commit -m "gallery: enrich races.json from Strava/Polar [skip actions]"
             git push origin HEAD:${GITHUB_REF_NAME}
           else
             echo "No changes to races.json."
