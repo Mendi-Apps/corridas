@@ -1915,51 +1915,115 @@ let allCorridas      = [];
 let filteredCorridas = [];
 let _geoApplied      = null;  // estado code applied from geolocation
 let _userChoseLocation = false;
+let _estadoTouched   = false; // user picked a location themselves this page view
+let _pendingGeo      = null;  // best known geo value, applied once it is available
 let _estadoAvailableValues = new Set(['todos']);
 const _loadedLocations = new Map(); // iso2 → { name, subdivisions }
 
 // ---------------------------------------------------------------------------
 // Geolocation pipeline
 // ---------------------------------------------------------------------------
+// Each IP service gets a short timeout: a slow, blocked or rate-limited one
+// must fall through to the next instead of hanging the location filter.
+const GEO_TIMEOUT_MS = 3500;
+// Last location that was successfully detected, kept across visits so the
+// page opens already filtered even when every IP service fails on this load.
+const GEO_LAST_KEY = 'corridas_geo_last';
+const GEO_LAST_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+function _isGeoValue(v) {
+  return typeof v === 'string' && /^[A-Z]{2}:[A-Z0-9-]*$/.test(v);
+}
+
+// 'BR:<UF>' for a Brazilian user whose state is known, 'BR:' when it isn't,
+// '<ISO2>:' for anyone else; null when the answer has no country.
+function _geoValueFrom(countryCode, regionCode) {
+  const cc = String(countryCode || '').trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(cc)) return null;
+  if (cc !== 'BR') return cc + ':';
+  const region = String(regionCode || '').trim().toUpperCase().replace(/^BR-/, '');
+  return _ESTADO_LABELS[region] ? 'BR:' + region : 'BR:';
+}
+
+function _readSessionGeo() {
+  try {
+    const v = sessionStorage.getItem('_geoCache');
+    if (_isGeoValue(v)) return v;
+    // Old builds stored the failure sentinel 'null' here, which pinned the page
+    // to "all locations" for the rest of the tab session. Drop it.
+    if (v !== null) sessionStorage.removeItem('_geoCache');
+  } catch (_) {}
+  return null;
+}
+
+function _readLastKnownGeo() {
+  try {
+    const raw = localStorage.getItem(GEO_LAST_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    if (o && _isGeoValue(o.v) && Date.now() - o.t < GEO_LAST_MAX_AGE_MS) return o.v;
+    localStorage.removeItem(GEO_LAST_KEY);
+  } catch (_) {}
+  return null;
+}
+
+function _rememberGeo(v) {
+  try {
+    sessionStorage.setItem('_geoCache', v);
+    localStorage.setItem(GEO_LAST_KEY, JSON.stringify({ v, t: Date.now() }));
+  } catch (_) {}
+}
+
+async function _fetchJsonWithTimeout(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), GEO_TIMEOUT_MS);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function detectGeoEstado({ force = false } = {}) {
   if (!force) {
-    const cached = sessionStorage.getItem('_geoCache');
-    // Evict stale values: must match new format 'XX:...' or be the sentinel 'null'
-    if (cached && cached !== 'null' && !cached.match(/^[A-Z]{2}:/)) {
-      sessionStorage.removeItem('_geoCache');
-    } else if (cached) {
-      return cached === 'null' ? null : cached;
-    }
+    const cached = _readSessionGeo();
+    if (cached) return cached;
   } else {
-    sessionStorage.removeItem('_geoCache');
+    try { sessionStorage.removeItem('_geoCache'); } catch (_) {}
   }
 
   const apis = [
-    () => fetch('https://ipwho.is/').then(r => r.json()).then(d => [d.country_code, d.region_code]),
-    () => fetch('https://freeipapi.com/api/json').then(r => r.json()).then(d => [d.countryCode, d.regionCode]),
-    () => fetch('https://api.ip.sb/geoip').then(r => r.json()).then(d => [d.country_code, d.region_code]),
+    ['https://ipwho.is/',              d => [d.country_code, d.region_code]],
+    ['https://freeipapi.com/api/json', d => [d.countryCode, d.regionCode]],
+    ['https://api.ip.sb/geoip',        d => [d.country_code, d.region_code]],
   ];
-  for (const fn of apis) {
+  let coarse = null; // 'BR:' from a service that knew the country but not the state
+  for (const [url, pick] of apis) {
     try {
-      const [countryCode, regionCode] = await fn();
-      if (countryCode === 'BR') {
-        // Brazilian user: return 'BR:<UF>' when region is known
-        const region = (regionCode || '').replace(/^BR-/, '').trim();
-        if (region && _ESTADO_LABELS[region]) {
-          const val = 'BR:' + region;
-          sessionStorage.setItem('_geoCache', val);
-          return val;
-        }
-      } else if (countryCode) {
-        // International user: return '<ISO2>:'
-        const val = countryCode.toUpperCase() + ':';
-        sessionStorage.setItem('_geoCache', val);
-        return val;
-      }
+      const v = _geoValueFrom(...pick((await _fetchJsonWithTimeout(url)) || {}));
+      if (!v) continue;
+      if (v === 'BR:') { coarse = coarse || v; continue; } // try the next one for the state
+      _rememberGeo(v);
+      return v;
     } catch (_) {}
   }
-  sessionStorage.setItem('_geoCache', 'null');
-  return null;
+  // A failed or partial lookup is NOT cached: the next page load tries again.
+  return coarse;
+}
+
+// Make `geo` the location filter, unless the user already picked a location
+// on this page view or the value has no events in the current data.
+function _tryApplyGeo(geo) {
+  if (!geo || _estadoTouched) return false;
+  if (state.estado === geo) { _geoApplied = geo; return false; }
+  if (!_estadoAvailableValues.has(geo)) return false;
+  state.estado = geo;
+  _geoApplied  = geo;
+  populateEstadoFilter({ skipGeo: true });
+  populateFontesFilter();
+  return true;
 }
 
 // ---------------------------------------------------------------------------
@@ -2009,9 +2073,12 @@ async function _applyFullData(fullPromise) {
     populateEstadoFilter({ skipGeo: true });
     populateFontesFilter();
     populateSelosFilter();
+    // The detected location may only have events beyond the boot shard.
+    _tryApplyGeo(_pendingGeo);
     applyFilters();
     renderCards();
     updateCount();
+    updateClearButton();
   } catch (e) {
     console.error('full data load error', e);
   }
@@ -2037,32 +2104,36 @@ async function initFilters() {
   populateFontesFilter();
   populateSelosFilter();
 
-  // First paint immediately — geolocation (IP lookup, up to 3 external
-  // services) must never hold the card list hostage. The geo filter is
-  // applied in a second render when (and if) it resolves.
-  const estadoAtFirstPaint = state.estado;
+  // Apply the best location we already know BEFORE the first paint: the one
+  // detected earlier in this tab, else the last one detected on a previous
+  // visit. Without this the first paint always listed every event worldwide
+  // and stayed that way whenever the IP lookup below failed or was slow.
+  const sessionGeo = _readSessionGeo();
+  _pendingGeo = sessionGeo || _readLastKnownGeo();
+  _tryApplyGeo(_pendingGeo);
+
   applyFilters();
   renderCards();
   updateCount();
+  updateClearButton();
   _anchorOpenMonth();
+
+  if (sessionGeo) return; // already detected in this tab, nothing to refresh
 
   // Geolocation must NOT hold the card list — nor the full-dataset load —
   // hostage. It runs fire-and-forget (the IP lookups can be slow or blocked by
-  // ad/privacy blockers); the estado filter is applied in a later render when
-  // (and if) it resolves. Crucially, NOT awaiting it here lets loadData proceed
-  // to _applyFullData immediately, so far-future events (beyond the boot-shard
-  // window) appear as soon as the full payload arrives instead of waiting on geo.
+  // ad/privacy blockers); a fresh answer replaces the remembered one in a later
+  // render. NOT awaiting it lets loadData proceed to _applyFullData at once.
   detectGeoEstado().then(geo => {
-    // Respect any location the user picked while geo was in flight.
-    if (geo && _estadoAvailableValues.has(geo) && state.estado === estadoAtFirstPaint) {
-      state.estado = geo;
-      _geoApplied  = geo;
-      _updateEstadoLabel();
-      populateEstadoFilter({ skipGeo: true });
-      populateFontesFilter();
+    if (!geo) return;
+    // A country-only Brazilian answer must not widen a known state.
+    if (geo === 'BR:' && (_pendingGeo || '').startsWith('BR:')) return;
+    _pendingGeo = geo;
+    if (_tryApplyGeo(geo)) {
       applyFilters();
       renderCards();
       updateCount();
+      updateClearButton();
       // The list above the current month changed — re-anchor (still load-time).
       _anchorOpenMonth();
     }
@@ -2913,6 +2984,7 @@ function populateEstadoFilter({ skipGeo = false } = {}) {
     el.textContent = text;
     el.addEventListener('click', () => {
       _userChoseLocation = (value !== 'todos');
+      _estadoTouched = true;
       state.estado = value;
       estadoFilterDropdown.querySelectorAll('.estado-option').forEach(opt => {
         const sel = opt.dataset.value === value;
@@ -3880,6 +3952,7 @@ function clearFilters() {
   }
 
   _userChoseLocation = false;
+  _estadoTouched = false;
   populateEstadoFilter({ skipGeo: true });
   populateFontesFilter();
   populateSelosFilter();
@@ -4081,7 +4154,6 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         _closeLangDropdown();
         if (code !== LANG) {
-          sessionStorage.setItem('_geoCache', sessionStorage.getItem('_geoCache') || 'null');
           window.location.href = LANG_URLS[code];
         }
       });
@@ -4104,6 +4176,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Apply location to current page
     _userChoseLocation = false;
+    _estadoTouched = true; // an in-flight load-time lookup must not override this
+    if (geo) _pendingGeo = geo;
     state.estado = geo || 'todos';
     _geoApplied  = geo || null;
     _closeEstadoDropdown();
