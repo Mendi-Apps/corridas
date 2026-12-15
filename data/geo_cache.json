@@ -363,6 +363,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "altindag||tr": {
+    "estado": "06",
+    "pais": "TR"
+  },
   "alto horizonte||br": {
     "estado": "GO",
     "pais": "BR"
@@ -4708,6 +4712,10 @@
     "pais": "VN"
   },
   "haliburton forest||ca": {
+    "estado": "ON",
+    "pais": "CA"
+  },
+  "haliburton||ca": {
     "estado": "ON",
     "pais": "CA"
   },
@@ -9351,6 +9359,10 @@
     "estado": "",
     "pais": "PT"
   },
+  "portrush||gb": {
+    "estado": "",
+    "pais": "GB"
+  },
   "portsea||au": {
     "estado": "VIC",
     "pais": "AU"
@@ -12186,6 +12198,10 @@
   "traverse city||us": {
     "estado": "MI",
     "pais": "US"
+  },
+  "trebetherick||gb": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "trebon||cz": {
     "estado": "",
