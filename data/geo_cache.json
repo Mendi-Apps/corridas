@@ -2075,6 +2075,10 @@
     "estado": "NSW",
     "pais": "AU"
   },
+  "cambridge||ca": {
+    "estado": "ENG",
+    "pais": "GB"
+  },
   "cambridge||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -2570,6 +2574,10 @@
   "chantepie||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "chanthaburi||th": {
+    "estado": "",
+    "pais": "TH"
   },
   "chapadinha chapadinha||br": {
     "estado": "SP",
@@ -3146,6 +3154,10 @@
   "da nang||vn": {
     "estado": "",
     "pais": "VN"
+  },
+  "dakar||ke": {
+    "estado": "",
+    "pais": "SN"
   },
   "dalian||cn": {
     "estado": "",
@@ -4502,6 +4514,10 @@
   "grande cache||ca": {
     "estado": "AB",
     "pais": "CA"
+  },
+  "grandola||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "granollers||es": {
     "estado": "",
@@ -8575,6 +8591,10 @@
     "estado": "ENG",
     "pais": "GB"
   },
+  "oxwich||gb": {
+    "estado": "",
+    "pais": "GB"
+  },
   "pa co||vn": {
     "estado": "VAN",
     "pais": "BE"
@@ -8874,6 +8894,10 @@
   "pelotas pelotas||br": {
     "estado": "RS",
     "pais": "BR"
+  },
+  "penacova||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "penedo penedo||br": {
     "estado": "AL",
@@ -9218,6 +9242,10 @@
   "porangatu porangatu||br": {
     "estado": "GO",
     "pais": "BR"
+  },
+  "porches||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "pori||fi": {
     "estado": "04",
@@ -12134,6 +12162,10 @@
   "traipu traipu||br": {
     "estado": "AL",
     "pais": "BR"
+  },
+  "trakai||lt": {
+    "estado": "",
+    "pais": "LT"
   },
   "tralee||ie": {
     "estado": "",
