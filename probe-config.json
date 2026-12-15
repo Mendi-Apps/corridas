@@ -1,1 +1,4 @@
-{"url": "https://tudmqbzxfbrjljpdpili.supabase.co/functions/v1/eventos-publicos?Data_evento=gte.2026-07-20", "method": "GET"}
+[
+  {"url": "https://www.ticketsports.app/api/events/detail", "method": "GET", "params": {"eventId": "88949"}},
+  {"url": "https://brasilcorrida.com.br/api/src/Site/EventoDetalhe.php", "method": "GET", "params": {"eventoToken": "15k-brasilia-2026"}}
+]
