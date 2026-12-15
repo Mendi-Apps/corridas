@@ -116,3 +116,45 @@ def test_distinct_brands_same_city_date_do_not_merge():
     b = _corrida("Corrida do Trabalhador", cidade="São Paulo", estado="SP",
                  data="2026-09-01", kms=[42.195])
     assert are_duplicates(a, b) is False
+
+
+# ---------------------------------------------------------------------------
+# Title with a stale year (merge_rodada title choice)
+# ---------------------------------------------------------------------------
+
+def test_merge_prefers_title_without_stale_year():
+    # Brasil Corrida keeps last edition's year in the name; Ticket Sports does
+    # not. The richer record still wins every field except the stale title.
+    from scraper.merger import merge_rodada
+    bc = _corrida("15K Brasília 2026", cidade="Brasília", estado="DF",
+                  data="2027-01-24", kms=[3, 5, 10, 15], source="Brasil Corrida")
+    bc.imagem_url = "https://img.test/a.jpg"
+    ts = _corrida("15K Brasília", cidade="Brasília", estado="DF",
+                  data="2027-01-24", kms=[5, 10, 15], source="Ticket Sports")
+    out = merge_rodada([bc, ts])
+    assert len(out) == 1
+    assert out[0].titulo == "15K Brasília"
+    assert out[0].imagem_url == "https://img.test/a.jpg"
+    assert {f.nome for f in out[0].fontes} == {"Brasil Corrida", "Ticket Sports"}
+
+
+def test_merge_keeps_champion_title_when_year_matches():
+    from scraper.merger import merge_rodada
+    a = _corrida("Corrida X 2027", cidade="Recife", estado="PE",
+                 data="2027-03-07", kms=[5, 10], source="A")
+    a.imagem_url = "https://img.test/a.jpg"
+    b = _corrida("Corrida X", cidade="Recife", estado="PE",
+                 data="2027-03-07", kms=[5, 10], source="B")
+    out = merge_rodada([a, b])
+    assert len(out) == 1 and out[0].titulo == "Corrida X 2027"
+
+
+def test_merge_keeps_stale_title_when_no_alternative():
+    from scraper.merger import merge_rodada
+    a = _corrida("Corrida Y 2026", cidade="Natal", estado="RN",
+                 data="2027-02-07", kms=[5], source="A")
+    a.imagem_url = "https://img.test/a.jpg"
+    b = _corrida("Corrida Y 2026", cidade="Natal", estado="RN",
+                 data="2027-02-07", kms=[5], source="B")
+    out = merge_rodada([a, b])
+    assert len(out) == 1 and out[0].titulo == "Corrida Y 2026"

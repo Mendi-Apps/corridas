@@ -288,6 +288,38 @@ def _merge_pair(champion: Corrida, extra: Corrida) -> Corrida:
     return champion
 
 
+_ANO_RE = re.compile(r"(?<!\d)(20\d\d)(?!\d)")
+
+
+def _ano_divergente(c: Corrida) -> bool:
+    """True when the title names a year and none of them is the event's year.
+
+    Some sources keep last edition's year in the name ("15K Brasília 2026" for
+    the race on 2027-01-24). The date comes from structured fields; the title
+    year is only a label, so a mismatch marks the title as stale.
+    """
+    if not c.titulo or not c.data_evento:
+        return False
+    anos = _ANO_RE.findall(c.titulo)
+    return bool(anos) and c.data_evento[:4] not in anos
+
+
+def _titulo_sem_ano_divergente(grupo: list[Corrida], champion: Corrida) -> str:
+    """Champion's title, unless it carries a stale year and another source of
+    the same event publishes a title without that contradiction. Only titles
+    that a source actually published are used."""
+    if not _ano_divergente(champion):
+        return champion.titulo
+    alternativas = [
+        c for c in grupo
+        if c is not champion and c.titulo and not _ano_divergente(c)
+        and c.data_evento and c.data_evento[:4] == champion.data_evento[:4]
+    ]
+    if not alternativas:
+        return champion.titulo
+    return max(alternativas, key=score).titulo
+
+
 # ---------------------------------------------------------------------------
 # Public: merge a single scraping round
 # ---------------------------------------------------------------------------
@@ -393,9 +425,11 @@ def merge_rodada(registros: list[Corrida]) -> list[Corrida]:
         # Elect champion by completeness score
         best = max(indices, key=lambda i: score(registros[i]))
         champion = registros[best]
+        titulo = _titulo_sem_ano_divergente([registros[i] for i in indices], champion)
         for i in indices:
             if i != best:
                 champion = _merge_pair(champion, registros[i])
+        champion.titulo = titulo
         result.append(champion)
 
     return result
