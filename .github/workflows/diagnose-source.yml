@@ -35,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
+          # O repositório apt da Microsoft (azure-cli/dotnet) que vem no runner às vezes
+          # responde 403 e derruba o apt-get update do Playwright. Não usamos nada dele.
+          sudo grep -rl 'packages.microsoft.com' /etc/apt/sources.list.d/ | xargs -r sudo rm -f || true
           playwright install chromium --with-deps
 
       - name: Run scraper (full pipeline)
