@@ -52,10 +52,10 @@ compartilham o mesmo código de cores**. O plano completo e as decisões estão 
 
 | Fonte | Em uso | URL de busca | Método | Testado em | Status | Últ. sucesso |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ticket Sports<!--ticket_sports--> | ✅ | `ticketsports.app/api/events/list` | JSON API | 2026-12-16 01:57 | ✅ | 2026-12-16 01:57 · 514 ev |
+| Ticket Sports<!--ticket_sports--> | ✅ | `ticketsports.app/api/events/list` | JSON API | 2026-12-16 02:16 | ✅ | 2026-12-16 02:16 · 514 ev |
 | Circuito das Estações<!--circuito_das_estacoes--> | ✅ | `hotsites.nortemkt.com/api/events/circuito-das-estacoes` | JSON API dedicada | 2026-12-16 01:56 | ✅ | 2026-12-16 01:56 · 6 ev |
-| Central da Corrida<!--central_da_corrida--> | ✅ | `centraldacorrida.com.br/calendario` | Supabase edge-function API | 2026-12-16 01:55 | ✅ | 2026-12-16 01:55 · 50 ev |
-| TF Sports<!--tf_sports--> | ✅ | `api-prod.tfsports.com.br/bff-athletes` (busca + detalhe) | JSON API pública | 2026-12-16 01:58 | ✅ | 2026-12-16 01:58 · 72 ev |
+| Central da Corrida<!--central_da_corrida--> | ✅ | `centraldacorrida.com.br/calendario` | Supabase edge-function API | 2026-12-16 02:15 | ✅ | 2026-12-16 02:15 · 47 ev |
+| TF Sports<!--tf_sports--> | ✅ | `api-prod.tfsports.com.br/bff-athletes` (busca + detalhe) | JSON API pública | 2026-12-16 02:15 | ✅ | 2026-12-16 02:15 · 72 ev |
 | Yescom<!--yescom--> | ✅ | `yescom.com.br` | HTML (homepage + páginas de evento) | 2026-12-16 01:57 | ✅ | 2026-12-16 01:57 · 2 ev |
 | Atletis<!--atletis--> | ✅ | `atletis.com.br/events/coordinates` | GeoJSON + JSON-LD por evento | 2026-12-16 01:56 | ✅ | 2026-12-16 01:56 · 31 ev |
 | Brasil Corrida<!--brasil_corrida--> | ✅ | `brasilcorrida.com.br/api/src/Site` | JSON API | 2026-12-16 01:57 | ⚠️  (1/3) | 2026-12-15 05:58 · 6 ev |
@@ -99,9 +99,9 @@ compartilham o mesmo código de cores**. O plano completo e as decisões estão 
 | Fonte | Em uso | URL de busca | Observação | Testado em | Status | Últ. sucesso |
 | --- | --- | --- | --- | --- | --- | --- |
 | HalfMarathons.net<!--halfmarathons--> | ✅ | `halfmarathons.net/wp-json/wp/v2/races` | WordPress REST API paginada (EUA); distâncias em milhas como string | 2026-08-07 17:49 | ❌ 0 eventos | 2026-07-29 11:19 · 1675 ev |
-| RunSignup<!--runsignup--> | ✅ | `runsignup.com/Rest/races` | REST API paginada (EUA/global); distâncias em milhas preservadas como string | 2026-12-16 01:57 | ✅ | 2026-12-16 01:57 · 853 ev |
+| RunSignup<!--runsignup--> | ✅ | `runsignup.com/Rest/races` | REST API paginada (EUA/global); distâncias em milhas preservadas como string | 2026-12-16 02:15 | ✅ | 2026-12-16 02:15 · 853 ev |
 | World Athletics<!--world_athletics--> | ✅ | `worldathletics.org/competitions/world-athletics-label-road-races` | HTML público; `__NEXT_DATA__`; provas com Label IAAF (Platinum/Gold/Silver/Bronze) | 2026-07-11 13:40 | ✅ | 2026-07-11 13:40 · 100 ev |
-| Race Roster<!--raceroster--> | ✅ | `search.raceroster.com/search` | REST API pública; paginada por termo de busca; distâncias parseadas de strings como `42km`/`3mi` | 2026-12-16 01:55 | ✅ | 2026-12-16 01:55 · 229 ev |
+| Race Roster<!--raceroster--> | ✅ | `search.raceroster.com/search` | REST API pública; paginada por termo de busca; distâncias parseadas de strings como `42km`/`3mi` | 2026-12-16 02:15 | ✅ | 2026-12-16 02:15 · 340 ev |
 | Finishers<!--finishers--> | ✅ | `*.typesense.net/multi_search` (coleção `races`) | Typesense público (chave search-only do bundle JS); `raceDiscipline:=road` global; horário enriquecido da página `/event/{slug}` com cache persistente | 2026-12-16 01:58 | ✅ | 2026-12-16 01:58 · 4792 ev |
 
 ---
