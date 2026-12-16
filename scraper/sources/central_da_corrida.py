@@ -1,10 +1,12 @@
 """Scraper for centraldacorrida.com.br — Supabase edge-function API"""
 from __future__ import annotations
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 from ..http_client import get
 from ..models import Corrida, Distancia, FonteInfo
+from ..opcoes_inscricao import distancias_das_opcoes, escolher_distancias
 from ..utils import (
     normalize_titulo, slugify, now_iso, today_iso,
     validate_image_url,
@@ -13,6 +15,11 @@ from .. import geo as _geo
 
 BASE = "https://centraldacorrida.com.br"
 API_URL = "https://tudmqbzxfbrjljpdpili.supabase.co/functions/v1/eventos-publicos"
+# The event's registration modalities ("5 km", "Caminhada 3Km", "pcd 5k",
+# "Infantil") — the same list the event page shows under "PERCURSOS/
+# DISTÂNCIAS". Authoritative over the regulamento prose.
+MODALIDADES_URL = "https://tudmqbzxfbrjljpdpili.supabase.co/functions/v1/modalidades-por-evento/{id}"
+FONTE_MODALIDADES = "central_modalidades"
 SOURCE_NAME = "Central da Corrida"
 
 BRT = timezone(timedelta(hours=-3))
@@ -32,14 +39,16 @@ def scrape() -> list[Corrida]:
         print(f"[{SOURCE_NAME}] erro ao buscar API: {e}")
         return []
 
-    corridas: list[Corrida] = []
-    for event in events:
+    def _one(event: dict) -> Corrida | None:
         try:
-            corrida = _parse_event(event, today)
-            if corrida:
-                corridas.append(corrida)
+            return _parse_event(event, today)
         except Exception as e:
             print(f"[{SOURCE_NAME}] erro ao parsear evento '{event.get('Nome_evento')}': {e}")
+            return None
+
+    # One modalities fetch per event — in parallel (CLAUDE.md: detail fetches).
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        corridas = [c for c in ex.map(_one, events) if c]
 
     print(f"[{SOURCE_NAME}] {len(corridas)} corridas encontradas")
     return corridas
@@ -49,6 +58,7 @@ _KIDS_RE = re.compile(
     r'\bkids?\b|\bpezinho\s+veloz\b|\binfantil\b|\bgraesp\s+kids\b',
     re.IGNORECASE,
 )
+_VIRTUAL_RE = re.compile(r"\bvirtua(?:l|is)\b", re.IGNORECASE)
 _URL_RE = re.compile(r'https?://[^\s\[\]"\'<>]+')
 
 
@@ -67,6 +77,10 @@ def _parse_event(event: dict, today: str) -> Corrida | None:
 
     # Drop kids events — no adult distances exist for these
     if _KIDS_RE.search(titulo):
+        return None
+
+    # Virtual challenges ("Desafio Virtual 70KM") have no race on a date/place.
+    if _VIRTUAL_RE.search(titulo):
         return None
 
     estado = event.get("Estado") or ""
@@ -112,6 +126,8 @@ def _parse_event(event: dict, today: str) -> Corrida | None:
             if distancias:
                 break
 
+    distancias, distancias_fonte = _apply_modalidades(event, distancias)
+
     if not distancias:
         print(f"[{SOURCE_NAME}] sem distâncias, pulando: {titulo!r}")
         return None
@@ -136,6 +152,7 @@ def _parse_event(event: dict, today: str) -> Corrida | None:
         estado=estado,
         pais=pais,
         distancias=distancias,
+        distancias_fonte=distancias_fonte,
         imagem_url=imagem_url,
         inscricoes_abertas=inscricoes_abertas,
         periodo_inscricao=None,
@@ -144,6 +161,43 @@ def _parse_event(event: dict, today: str) -> Corrida | None:
         first_seen_at=now,
         updated_at=now,
     )
+
+
+def _fetch_modalidades(event_id: str) -> list[str] | None:
+    """Labels of the event's registration modalities, or None when the API
+    can't be read."""
+    try:
+        resp = get(MODALIDADES_URL.format(id=event_id), source=SOURCE_NAME)
+        resp.raise_for_status()
+        rows = resp.json()
+    except Exception as e:
+        print(f"[{SOURCE_NAME}] modalidades {event_id} indisponíveis: {e}")
+        return None
+    if not isinstance(rows, list):
+        return None
+    labels = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        label = (r.get("nome_modalidade") or r.get("distancia") or "").strip()
+        if label and label.lower() != "null":
+            labels.append(label)
+    return labels
+
+
+def _apply_modalidades(
+    event: dict, texto: list[Distancia]
+) -> tuple[list[Distancia], str | None]:
+    """The registration modalities' distances when they name every running
+    option; otherwise the text distances (see escolher_distancias)."""
+    event_id = event.get("id") or event.get("UniqueID")
+    if not event_id:
+        return texto, None
+    labels = _fetch_modalidades(str(event_id))
+    if not labels:
+        return texto, None
+    kms, rep = distancias_das_opcoes([("", labels)])
+    return escolher_distancias(texto, kms, rep, FONTE_MODALIDADES)
 
 
 def _parse_datetime(raw: str) -> tuple[str, str | None]:

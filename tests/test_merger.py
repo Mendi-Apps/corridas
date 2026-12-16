@@ -198,3 +198,15 @@ def test_merge_rodada_structured_source_wins():
     out = merge_rodada([cal, ts])
     assert len(out) == 1
     assert [d.km for d in out[0].distancias] == [5, 10, 21.097]
+
+
+def test_first_hand_sources_mark_their_distances():
+    """RunSignup's registration events, Race Roster's API distances and TF's
+    "Largada" lines are first-hand: they carry a distancias_fonte."""
+    pytest.importorskip("httpx")
+    from scraper.sources import raceroster, tf_sports
+
+    assert raceroster._has_structured_distances({"distances": ["10K", "Half Marathon"]})
+    assert not raceroster._has_structured_distances({"name": "City Marathon"})
+    assert tf_sports._largadas("5h15 - Largada 15km\n6h - Largada 10km e 5km")
+    assert not tf_sports._largadas("Retirada de kit: 09/01")

@@ -256,6 +256,9 @@ def _largadas(timeline: str) -> list[tuple[float, str | None]]:
     return pairs
 
 
+FONTE_LARGADAS = "tf_largadas"
+
+
 def _merge_km(kms: list[float], km: float) -> bool:
     """True if ``km`` is already in ``kms`` (within 0.3 km)."""
     return any(abs(k - km) < 0.3 for k in kms)
@@ -375,6 +378,9 @@ def build_corrida(
         estado=estado,
         pais=pais,
         distancias=distancias,
+        # The schedule's own "Largada" lines — the organizer's actual starts —
+        # beat free-text distances from other sources in the merge.
+        distancias_fonte=FONTE_LARGADAS if _largadas(detail.get("timeline") or "") else None,
         imagem_url=imagem,
         inscricoes_abertas=inscricoes_abertas,
         periodo_inscricao=periodo,
