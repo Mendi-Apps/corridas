@@ -7927,6 +7927,10 @@
     "estado": "",
     "pais": "JP"
   },
+  "narkanda||in": {
+    "estado": "HP",
+    "pais": "IN"
+  },
   "naseby||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -9290,6 +9294,10 @@
   "port-d'espagne||tt": {
     "estado": "",
     "pais": "TT"
+  },
+  "portalegre||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "portao portao||br": {
     "estado": "RS",
