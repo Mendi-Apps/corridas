@@ -1,8 +1,50 @@
-[Minhas Inscrições] modalidade corrida-de-rua: 0 candidato(s)
-[Minhas Inscrições] modalidade trail-run: 0 candidato(s)
-[Minhas Inscrições] modalidade ultramaratona: 0 candidato(s)
-[Minhas Inscrições] 0 candidato(s); buscando páginas de detalhe...
-[Minhas Inscrições] 0 corridas encontradas
-EVENT_COUNT:0
-⚠️   minhas_inscricoes: 0 eventos retornados
-FAILURE_NOTE:0 eventos
+[Minhas Inscrições] 168 evento(s) no calendário
+[Minhas Inscrições] 77 candidato(s) de corrida; 24 fora de corrida; 66 sem página pública de detalhe (goMI/externo)
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=51f4bf3b-c311-4bbd-9f9d-4eed1a6b7f02: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=2a64e532-a4d7-4024-b084-9146b70e632c: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=c63d8e27-def5-4e62-94b7-b1113a4bf95a: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=f07848c3-f538-4267-8c41-afa7d882c03a: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=afa9ad80-09b4-4af2-9170-6c3e631494cb: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=07cd1bf0-e93f-49a9-9477-cfcf3a49d319: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=dc1a344c-e3a6-4507-a625-6a194e87665c: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=d380ac53-9da8-4ee5-a3a9-0949e48f519f: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=eb12fdef-f502-4c31-b714-e212880c1395: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=b0790a15-1cbb-46ee-9ff4-7d14b43d9c78: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=5bb26a17-b9ea-40c9-8e62-f2c3a05c2a9b: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=1092119d-65cb-4872-8aca-f02c0bf7393d: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=136cffb1-428f-45b0-a222-e81281e14f19: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=2a54ba5d-0c43-411a-90bc-551b88c7e05c: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=b3c5bae3-af3e-4413-af6a-6001d5bdced7: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=27558379-5eb4-4a07-bf63-4938c167e0cf: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=59bbdea6-b2a3-409e-8b99-c2cdf4d15d22: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=5d1777d1-8dbe-4604-8a4e-4451761a6dea: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=df0af1be-9880-42be-ae6f-ee91417f8cad: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=7b077440-8261-43f2-b389-fd5147e376a9: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=721193d4-16d7-49d0-a6b7-059ce969d5f0: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=144ae1bb-1ebe-4a8f-9c97-4c77c2a322d8: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=3454dce6-7f93-4d92-a2d6-9f0149c2c95b: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=2f73ab69-84e7-4624-9523-e4e856ec3e26: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=38a5ab27-2d4a-41fe-ae7f-74c5ff62034a: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=d683e45f-d800-4ea0-8b0a-c74a02807054: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=26e4eea2-ea33-49e0-9233-da354455204e: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=9a2459ab-8966-4e07-a29b-547e99bb4eec: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=dd87d8cd-6d8e-44e2-9bac-54e990726e75: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=e53167d4-a153-44be-ac96-06c4732b737e: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=3b307812-9f65-423c-8c23-f398e24ca56e: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=87a9e55c-6762-4f66-be57-de7846d35d4c: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=db599ab3-da78-46f6-ac5f-d40aeba69b0f: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=bf60b97e-1b5e-4dd0-8cf5-0ebc90c51820: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=0a87de68-beec-42ad-a742-234cd5250297: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=9fc02cfc-8a49-49b3-80fd-d2ea6a15a25a: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=ff5095ce-18ef-47ec-8adc-613caf9d07ba: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=ba1aec28-217c-48b8-9fd1-4fea1aed506c: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=bf47c4f8-8338-4017-8deb-2f4d83c997f7: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=d821d328-c5c9-4dd4-9f3e-1704a1fbea32: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=eecadfb5-fbbc-4ff0-b4c4-9f6ec5970c8e: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=5af2a1ef-8902-46ef-84f0-a22be7343402: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=c42f2737-7e7b-402d-bed8-70bcd36b6e9c: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=e5df9850-928a-4ca1-89db-f246f9e7bd49: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=4fdb01ea-af3b-413b-bad4-b3c848c4d3ae: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=57df7d0b-b8d6-4347-8108-d9804a99d4bf: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=c549311e-cf01-4e97-ad1a-b60ca3e300f8: timed out
+[Minhas Inscrições] erro ao buscar evento https://mi.minhasinscricoes.com.br/ClickEventos/Redirecionar?origem=1&keycode=53369e4f-41fb-47a8-942f-62eba90906ab: timed out
