@@ -210,3 +210,12 @@ def test_first_hand_sources_mark_their_distances():
     assert not raceroster._has_structured_distances({"name": "City Marathon"})
     assert tf_sports._largadas("5h15 - Largada 15km\n6h - Largada 10km e 5km")
     assert not tf_sports._largadas("Retirada de kit: 09/01")
+
+
+def test_tf_run_series_title_names_the_circuit():
+    pytest.importorskip("httpx")
+    from scraper.sources import tf_sports
+
+    assert tf_sports._com_circuito("Iguatemi Brasília", "TF Run Series") == "Track&Field Run Series Iguatemi Brasília"
+    assert tf_sports._com_circuito("Run Series Recife 2027", "TF Run Series") == "Run Series Recife 2027"
+    assert tf_sports._com_circuito("Borelli Run | Bauru", "Running Experience") == "Borelli Run | Bauru"
