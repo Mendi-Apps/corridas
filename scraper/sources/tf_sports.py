@@ -258,6 +258,18 @@ def _largadas(timeline: str) -> list[tuple[float, str | None]]:
 
 FONTE_LARGADAS = "tf_largadas"
 
+# Run Series stages are named after the venue only ("Iguatemi Brasília"): put
+# the circuit's name in front so searches for it find them, and so they match
+# other calendars' "Santander Track&Field Run Series - <venue>" in the merge.
+_CIRCUITO_RUN_SERIES = "Track&Field Run Series"
+_JA_NOMEIA_CIRCUITO = re.compile(r"run\s+series|track\s*&?\s*field", re.IGNORECASE)
+
+
+def _com_circuito(titulo: str, tf_category: str | None) -> str:
+    if tf_category == "TF Run Series" and not _JA_NOMEIA_CIRCUITO.search(titulo):
+        return f"{_CIRCUITO_RUN_SERIES} {titulo}"
+    return titulo
+
 
 def _merge_km(kms: list[float], km: float) -> bool:
     """True if ``km`` is already in ``kms`` (within 0.3 km)."""
@@ -342,6 +354,7 @@ def build_corrida(
     titulo = normalize_titulo(detail.get("name") or item.get("name") or "")
     if len(titulo) < 3:
         return None
+    titulo = _com_circuito(titulo, detail.get("tfCategory") or item.get("tfCategory"))
     today = today_iso()
     data = (detail.get("startDate") or item.get("startDate") or "")[:10]
     if not data or data < today:
