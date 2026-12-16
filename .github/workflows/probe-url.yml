@@ -52,8 +52,8 @@ on:
         default: ''
         type: string
   push:
-    branches: [probe]
-    paths: ['probe-config.json']
+    branches: [probe-distancias]
+    paths: ['probe-config.json', 'scripts/probe_ts_distancias.py']
 
 permissions:
   contents: write
@@ -101,7 +101,9 @@ jobs:
                   print(cfg['source'])
           except: pass
           ")
-          if [ -n "$SOURCE" ]; then
+          if [ -f scripts/probe_ts_distancias.py ]; then
+            python scripts/probe_ts_distancias.py 2>&1 | tee probe-output/result.md
+          elif [ -n "$SOURCE" ]; then
             echo "=== scraper test: $SOURCE ===" | tee probe-output/result.md
             python -m scraper.test_source "$SOURCE" 2>&1 | tee -a probe-output/result.md
           else
@@ -119,8 +121,8 @@ jobs:
             echo "No changes."
           else
             git commit -m "probe result: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git pull --rebase -X ours origin probe
-            git push origin probe
+            git pull --rebase -X ours origin probe-distancias
+            git push origin probe-distancias
           fi
 
       - name: Upload full response (artifact)
