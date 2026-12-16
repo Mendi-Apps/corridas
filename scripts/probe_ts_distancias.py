@@ -1,68 +1,136 @@
-"""Scratch probe (branch probe-distancias only): registration options for every
-Ticket Sports event in data/corridas.json. One consolidated run."""
-import json, re, time
+"""Scratch probe (branch probe-distancias, never merged): raw data behind the
+distances of Central da Corrida, TF Sports, Minhas Inscrições, US Road Running.
+Writes probe-output/fontes/*.json for local analysis."""
+import json, re, os, traceback
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
-import httpx
 from bs4 import BeautifulSoup
-from scraper.http_client import HEADERS
+from scraper.http_client import get
 
-OUT = Path("probe-output"); OUT.mkdir(exist_ok=True)
-BASE = "https://site.ticketsports.com.br/Inscricao/"
-data = json.load(open("data/corridas.json"))["corridas"]
-evs = []
-for c in data:
-    for f in c["fontes"]:
-        if f["nome"] == "Ticket Sports":
-            m = re.search(r"-(\d{4,6})(?:[/?#]|$)", f["link_evento"])
-            if m:
-                evs.append((int(m.group(1)), c))
-            break
-print("events", len(evs))
-raw_saved = 0
+OUT = "probe-output/fontes"
+os.makedirs(OUT, exist_ok=True)
 
-def one(item):
-    global raw_saved
-    eid, c = item
-    rec = {"eventId": eid, "id": c["id"], "titulo": c["titulo"], "estado": c["estado"],
-           "data_evento": c["data_evento"], "site_km": [d["km"] for d in c["distancias"]],
-           "fontes": [f["nome"] for f in c["fontes"]], "categorias": [], "erro": None}
+def dump(name, obj):
+    with open(f"{OUT}/{name}", "w") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1, default=str)
+    print("wrote", name)
+
+def js_endpoints(page_url, patterns):
+    """Script bundles of a page and the API-looking strings in them."""
+    out = {"scripts": [], "hits": {}}
     try:
-        with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as cl:
-            cl.get(BASE + "categoria.aspx", params={"__idEvento": eid, "lang": "pt-BR"})
-            r = cl.get(BASE + "Controller/CategoriaController.ashx",
-                       params={"eventoId": eid, "tagO": "", "action": "categoria", "lang": "pt-BR"})
-            j = r.json()
-            if j.get("erro"):
-                rec["erro"] = str(j.get("body"))[:200]; return rec
-            soup = BeautifulSoup(j.get("body") or "", "lxml")
-            for b in soup.select(".bloco-menor[data-id]"):
-                cid = b["data-id"]
-                nome = (b.select_one(".titulo-categoria-menor") or b).get_text(" ", strip=True)
-                p = cl.post(BASE + "Controller/CategoriaController.ashx", data={"__idMOD": cid, "__idEV": eid})
-                try:
-                    pj = p.json()
-                except Exception:
-                    pj = {"erro": True, "body": p.text[:300]}
-                body = pj.get("body") or ""
-                if raw_saved < 6:
-                    raw_saved += 1
-                    (OUT / f"opts_{eid}_{cid}.html").write_text(body if isinstance(body, str) else json.dumps(body))
-                ops = []
-                if not pj.get("erro"):
-                    os_ = BeautifulSoup(body, "lxml")
-                    for inp in os_.select("input[name=idCE]"):
-                        holder = inp.find_parent(attrs={"data-info": True})
-                        txt = (holder.get("data-info") if holder else inp.parent.get_text(" ", strip=True))
-                        ops.append({"info": txt, "text": inp.parent.get_text(" ", strip=True)[:200],
-                                    "attrs": {k: v for k, v in inp.attrs.items() if k != "class"}})
-                rec["categorias"].append({"id": cid, "nome": nome, "erro": pj.get("erro"), "opcoes": ops})
+        html = get(page_url).text
     except Exception as e:
-        rec["erro"] = repr(e)[:200]
-    return rec
+        return {"erro": str(e)}
+    srcs = re.findall(r'<script[^>]+src="([^"]+)"', html)
+    from urllib.parse import urljoin
+    for s in srcs[:60]:
+        u = urljoin(page_url, s)
+        out["scripts"].append(u)
+        try:
+            js = get(u).text
+        except Exception:
+            continue
+        for p in patterns:
+            for m in re.finditer(p, js):
+                ctx = js[max(0, m.start() - 150): m.end() + 150]
+                out["hits"].setdefault(p, []).append({"script": u, "ctx": ctx})
+    for p in out["hits"]:
+        out["hits"][p] = out["hits"][p][:40]
+    return out
 
-t = time.time()
-with ThreadPoolExecutor(8) as ex:
-    res = list(ex.map(one, evs))
-Path("probe-output/ts_opcoes.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
-print("done", len(res), "in", round(time.time() - t), "s; errors", sum(1 for r in res if r["erro"]))
+def section(name, fn):
+    try:
+        fn()
+    except Exception:
+        traceback.print_exc()
+        dump(f"{name}_erro.json", traceback.format_exc())
+
+# --- Central da Corrida ---------------------------------------------------
+def central():
+    from scraper.sources import central_da_corrida as cc
+    from scraper.utils import today_iso
+    evs = get(f"{cc.API_URL}?Data_evento=gte.{today_iso()}").json()
+    dump("central_api.json", evs)
+    dump("central_js.json", js_endpoints(cc.BASE + "/", [r"functions/v1/[A-Za-z0-9_-]+", r"rest/v1/[A-Za-z0-9_]+", r"[Pp]ercurso[A-Za-z_]*"]))
+    # the event page (SPA) — first 3 events' HTML, to see what it loads
+    pages = {}
+    for e in evs[:3]:
+        slug = e.get("slug")
+        if slug:
+            try:
+                pages[slug] = get(f"{cc.BASE}/evento/{slug}").text[:20000]
+            except Exception as ex:
+                pages[slug] = str(ex)
+    dump("central_pages.json", pages)
+
+# --- TF Sports ------------------------------------------------------------
+def tf():
+    from scraper.sources import tf_sports as t
+    pairs = t.fetch_catalog(lambda it: True, "TF probe")
+    dump("tf_details.json", [{"item": it, "detail": d} for it, d in pairs])
+    dump("tf_js.json", js_endpoints(t.BASE + "/", [r"bff-athletes[^\"'`]*", r"/activities/[^\"'`]{0,80}", r"[\"'`/](?:modalit|categor|pricing|ticket|kit)[A-Za-z]*[\"'`/]"]))
+    # candidate sub-resources of the activity detail
+    cand = ["pricings", "pricing", "prices", "categories", "modalities", "tickets", "kits", "distances", "products", "subscriptions/options"]
+    res = {}
+    for it, d in pairs[:3]:
+        aid = it["activityId"]
+        for c in cand:
+            u = f"{t.API}/activities/{aid}/{c}"
+            try:
+                r = get(u, extra_headers=t._API_HEADERS)
+                res[u] = {"status": r.status_code, "body": r.text[:3000]}
+            except Exception as ex:
+                res[u] = {"erro": str(ex)[:300]}
+    dump("tf_candidates.json", res)
+
+# --- Minhas Inscrições ----------------------------------------------------
+def mi():
+    from scraper.sources import minhas_inscricoes as m
+    items = m._fetch_all_items()
+    dump("mi_items.json", items)
+    metas = [x for x in (m._parse_item(i) for i in items if m._is_running(i)) if x]
+    def one(meta):
+        rec = {"meta": meta}
+        try:
+            r = get(meta["redirect_url"])
+            rec["url"] = str(r.url)
+            soup = BeautifulSoup(r.text, "lxml")
+            mods = []
+            for h in soup.find_all(re.compile("^h[1-6]$")):
+                if re.search(r"modalidade|dist[âa]ncia|percurso", h.get_text(" ", strip=True), re.I):
+                    par = h.find_parent()
+                    mods.append(par.get_text(" | ", strip=True)[:600] if par else "")
+            rec["modalidades"] = mods
+            cards = []
+            for a in soup.find_all("a", href=re.compile(r"inscricaomobile", re.I)):
+                card = a.find_parent()
+                cards.append({"href": a["href"], "card": (card.get_text(" | ", strip=True)[:600] if card else "")})
+            rec["cards"] = cards[:12]
+            insc = [c["href"] for c in cards if "chave=" in c["href"]]
+            if insc:
+                r2 = get(insc[0])
+                s2 = BeautifulSoup(r2.text, "lxml")
+                rec["insc_url"] = str(r2.url)
+                rec["insc_selects"] = [
+                    {"name": s.get("name") or s.get("id"), "opts": [o.get_text(" ", strip=True) for o in s.find_all("option")][:40]}
+                    for s in s2.find_all("select")
+                ]
+                rec["insc_text"] = s2.get_text(" | ", strip=True)[:3000]
+                rec["insc_html"] = r2.text[:15000]
+        except Exception as ex:
+            rec["erro"] = str(ex)[:300]
+        return rec
+    with ThreadPoolExecutor(8) as ex:
+        recs = list(ex.map(one, metas))
+    dump("mi_eventos.json", recs)
+
+# --- US Road Running ------------------------------------------------------
+def usrr():
+    from scraper.sources import usroadrunning as u
+    r = get(u._SEARCH, params={"event_type": "running_race", "state": "CA"}, timeout=30)
+    blocks = u._ld_blocks(r.text)
+    dump("usrr_blocks_CA.json", blocks[:40])
+
+for name, fn in [("central", central), ("tf", tf), ("mi", mi), ("usrr", usrr)]:
+    section(name, fn)
+print("done")
