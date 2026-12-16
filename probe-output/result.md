@@ -1,1 +1,210 @@
-CTX: n","us","uy","es","pt","br","ar"]);function y(e){if(!e)return null;let t=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(e.trim());if(!t)return null;let n=Number(t[1]),r=Number(t[2])-1,a=Number(t[3]),s=new Date(a,r,n);return s.getFullYear()!==a||s.getMonth()!==r||s.getDate()!==n?null:s}async function j(e){return(await fetch("/api/events/validate-draft-token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"validate",token:e})})).json()}function E(e){let{searchParams:t,locale:n,eventId:r,dataEventId:a,draftToken:s,status:o}=e,i=t.get("origem")||t.get("utm_source")||t.get("utm")||"novo-site",l=0===r?a:r.toString(),c=new URL("https://site.ticketsports.com.br/Inscricao/categoria.aspx");c.searchParams.set("__idEvento",String(l)),c.searchParams.set("origem",i),c.searchParams.set("lang",n);let d=(e,t)=>{let n=e.toLowerCase(),r=n.startsWith("utm_"),a="fbclid"===n,s="campanha"===n;(r||a||s)&&t&&c.searchParams.set(e,t)};if("function"==typeof(null==t?void 0:t.forEach))t.forEach((e,t)=
+== 88949 200 https://site.ticketsports.com.br/Inscricao/categoria.aspx?__idEvento=88949&origem=novo-site&lang=pt 77347
+
+	15K BRASÍLIA
+Modalidades
+Preview para aprovação.
+        As inscrições realizadas nesta página são exclusivamente para testes, sem validade, e serão canceladas automaticamente.
+                        Atualmente definido como Português (Brasil)
+×
+                                         Português(BR)
+                                         Português(PT)
+                                      English(US)  
+                                         Espanõl(ES)
+                                          Italiano(IT)
+Quero receber um aviso caso hajam desistências ou cancelamento de vagas por boletos não pagos e as mesmas retornem para venda em 4º. Lote pelo mesmo valor do 3º. Lote. O aviso será apenas informativo e não garantirá a reserva de vaga.
+Informe seus dados abaixo:
+Nome e sobrenome*:
+E-mail*:
+CPF:
+DDD Celular:
+Cancelar
+Enviar agora
+Português (Brasil)
+Modalidade
+Inscrição para Grupos
+Suporte 
+Meus Pedidos
+Meu Cadastro
+Termo de compra
+Política de privacidade
+                        15K BRASÍLIA (24/01/2027)
+×
+                            Baixe agora o app Ticket Sports e conecte-se com os seus eventos favoritos.
+Modalidades
+Identificação
+Ficha de Inscrição
+Pagamento
+Modalidades
+2
+3
+4
+×
+Fechar escolha de opções
+ESCOLHA UMA DAS OPÇÕES
+×
+Fechar termo de inscrição
+Role a tela e leia todos os nossos termos de compra, para dar sequência você deve estar de acordo.
+                                                   Li e concordo com o termo de responsabilidade e o regulamento 
+Continuar
+Faça as inscrições de seu evento aqui! 
+Saiba mais
+
+== 88993 200 https://site.ticketsports.com.br/Inscricao/categoria.aspx?__idEvento=88993&origem=novo-site&lang=pt 78430
+
+	MARATONA MONUMENTAL DE BRASÍLIA 2027
+Modalidades
+Preview para aprovação.
+        As inscrições realizadas nesta página são exclusivamente para testes, sem validade, e serão canceladas automaticamente.
+                        Atualmente definido como Português (Brasil)
+×
+                                         Português(BR)
+                                         Português(PT)
+                                      English(US)  
+                                         Espanõl(ES)
+                                          Italiano(IT)
+Quero receber um aviso caso hajam desistências ou cancelamento de vagas por boletos não pagos e as mesmas retornem para venda em 4º. Lote pelo mesmo valor do 3º. Lote. O aviso será apenas informativo e não garantirá a reserva de vaga.
+Informe seus dados abaixo:
+Nome e sobrenome*:
+E-mail*:
+CPF:
+DDD Celular:
+Cancelar
+Enviar agora
+Português (Brasil)
+Modalidade
+Inscrição para Grupos
+Suporte 
+Meus Pedidos
+Meu Cadastro
+Termo de compra
+Política de privacidade
+                        MARATONA MONUMENTAL DE BRASÍLIA 2027 (28/11/2027)
+×
+                            Baixe agora o app Ticket Sports e conecte-se com os seus eventos favoritos.
+Modalidades
+Identificação
+Ficha de Inscrição
+Pagamento
+Modalidades
+2
+3
+4
+                                Condições Especiais
+GRUPOS/Assessorias
+RESERVADAS
+×
+Fechar escolha de opções
+ESCOLHA UMA DAS OPÇÕES
+×
+Fechar termo de inscrição
+Role a tela e leia todos os nossos termos de compra, para dar sequência você deve estar de acordo.
+                                                   Li e concordo com o termo de responsabilidade e o regulamento 
+Continuar
+Faça as inscrições de seu evento aqui! 
+Saiba mais
+
+== 89000 200 https://site.ticketsports.com.br/Inscricao/categoria.aspx?__idEvento=89000&origem=novo-site&lang=pt 78401
+
+	MEIA MARATONA DAS CATEDRAIS 2027
+Modalidades
+Preview para aprovação.
+        As inscrições realizadas nesta página são exclusivamente para testes, sem validade, e serão canceladas automaticamente.
+                        Atualmente definido como Português (Brasil)
+×
+                                         Português(BR)
+                                         Português(PT)
+                                      English(US)  
+                                         Espanõl(ES)
+                                          Italiano(IT)
+Quero receber um aviso caso hajam desistências ou cancelamento de vagas por boletos não pagos e as mesmas retornem para venda em 4º. Lote pelo mesmo valor do 3º. Lote. O aviso será apenas informativo e não garantirá a reserva de vaga.
+Informe seus dados abaixo:
+Nome e sobrenome*:
+E-mail*:
+CPF:
+DDD Celular:
+Cancelar
+Enviar agora
+Português (Brasil)
+Modalidade
+Inscrição para Grupos
+Suporte 
+Meus Pedidos
+Meu Cadastro
+Termo de compra
+Política de privacidade
+                        MEIA MARATONA DAS CATEDRAIS 2027 (30/05/2027)
+×
+                            Baixe agora o app Ticket Sports e conecte-se com os seus eventos favoritos.
+Modalidades
+Identificação
+Ficha de Inscrição
+Pagamento
+Modalidades
+2
+3
+4
+                                Condições Especiais
+GRUPOS/Assessorias
+RESERVADAS
+×
+Fechar escolha de opções
+ESCOLHA UMA DAS OPÇÕES
+×
+Fechar termo de inscrição
+Role a tela e leia todos os nossos termos de compra, para dar sequência você deve estar de acordo.
+                                                   Li e concordo com o termo de responsabilidade e o regulamento 
+Continuar
+Faça as inscrições de seu evento aqui! 
+Saiba mais
+
+== 86407 200 https://site.ticketsports.com.br/Inscricao/categoria.aspx?__idEvento=86407&origem=novo-site&lang=pt 77558
+
+	CIRCUITO DE CORRIDAS CAIXA - ETAPA BRASILIA 2026
+Modalidades
+Preview para aprovação.
+        As inscrições realizadas nesta página são exclusivamente para testes, sem validade, e serão canceladas automaticamente.
+                        Atualmente definido como Português (Brasil)
+×
+                                         Português(BR)
+                                         Português(PT)
+                                      English(US)  
+                                         Espanõl(ES)
+                                          Italiano(IT)
+Quero receber um aviso caso hajam desistências ou cancelamento de vagas por boletos não pagos e as mesmas retornem para venda em 4º. Lote pelo mesmo valor do 3º. Lote. O aviso será apenas informativo e não garantirá a reserva de vaga.
+Informe seus dados abaixo:
+Nome e sobrenome*:
+E-mail*:
+CPF:
+DDD Celular:
+Cancelar
+Enviar agora
+Português (Brasil)
+Modalidade
+Inscrição para Grupos
+Suporte 
+Meus Pedidos
+Meu Cadastro
+Termo de compra
+Política de privacidade
+                        CIRCUITO DE CORRIDAS CAIXA - ETAPA BRASILIA 2026 (10/01/2027)
+×
+                            Baixe agora o app Ticket Sports e conecte-se com os seus eventos favoritos.
+Modalidades
+Identificação
+Ficha de Inscrição
+Pagamento
+Modalidades
+2
+3
+4
+×
+Fechar escolha de opções
+ESCOLHA UMA DAS OPÇÕES
+×
+Fechar termo de inscrição
+Role a tela e leia todos os nossos termos de compra, para dar sequência você deve estar de acordo.
+                                                   Li e concordo com o termo de responsabilidade e o regulamento 
+Continuar
+Faça as inscrições de seu evento aqui! 
+Saiba mais
+
