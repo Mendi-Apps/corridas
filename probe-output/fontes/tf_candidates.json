@@ -1,0 +1,122 @@
+{
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/pricings": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/pricing": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/prices": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/categories": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/modalities": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/tickets": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/kits": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/distances": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/products": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/61e666ee-1f61-419e-98fe-d7076fc21951/subscriptions/options": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/pricings": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/pricing": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/prices": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/categories": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/modalities": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/tickets": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/kits": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/distances": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/products": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/4610c404-fa1e-4094-8b41-2843d555eb7a/subscriptions/options": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/pricings": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/pricing": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/prices": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/categories": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/modalities": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/tickets": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/kits": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/distances": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/products": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ },
+ "https://api-prod.tfsports.com.br/bff-athletes/activities/cd95ab02-9173-4ddf-a331-e193b6dec8e2/subscriptions/options": {
+  "status": 401,
+  "body": "{\"message\":\"Unauthorized\"}"
+ }
+}

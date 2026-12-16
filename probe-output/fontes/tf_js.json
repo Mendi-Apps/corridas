@@ -1,0 +1,62 @@
+{
+ "scripts": [
+  "https://www.tfsports.com.br/_next/static/chunks/19mx3mg6lkumu.js",
+  "https://www.tfsports.com.br/_next/static/chunks/33wmmxu2kkyqh.js",
+  "https://www.tfsports.com.br/_next/static/chunks/344n2zhqbh4pn.js",
+  "https://www.tfsports.com.br/_next/static/chunks/turbopack-2kv5xaq3ug78w.js",
+  "https://www.tfsports.com.br/_next/static/chunks/3fntmmi971322.js",
+  "https://www.tfsports.com.br/_next/static/chunks/2ip9wvjzoxx20.js",
+  "https://www.tfsports.com.br/_next/static/chunks/1ul2tdkf6c2k9.js",
+  "https://www.tfsports.com.br/_next/static/chunks/1zd4b1h8g4drk.js",
+  "https://www.tfsports.com.br/_next/static/chunks/2pew7vvwwldxc.js",
+  "https://www.tfsports.com.br/_next/static/chunks/3f89gp9flc34x.js",
+  "https://www.tfsports.com.br/_next/static/chunks/0cz1d0mv5g_q7.js",
+  "https://www.tfsports.com.br/_next/static/chunks/0jvhpaew_uadu.js"
+ ],
+ "hits": {
+  "[\\\"'`/](?:modalit|categor|pricing|ticket|kit)[A-Za-z]*[\\\"'`/]": [
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/1zd4b1h8g4drk.js",
+    "ctx": "m somos\",href:\"/sobre/\"},{label:\"Seja um trainer\",href:\"/seja-um-trainer/\"},{label:\"Central de ajuda\",href:\"https://trackandfield.zendesk.com/hc/pt-br/categories/360004273234-TFSPORTS\"},{label:\"Track&Field\",href:\"https://www.tf.com.br/\"}],instagramUrl:\"https://www.instagram.com/tfsportsoficial/\",facebookUrl:\"ht"
+   },
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/2pew7vvwwldxc.js",
+    "ctx": "y)?(!(0,r.appliesContentCategories)(y)&&x.some(e=>e.categories?.length)&&(0,n.logCmsWarning)(\"cms_unapplied_feature\",{...h,id:b,contentType:y,feature:\"categories\"}),{id:b,order:s(e.order,c+1),title:d(e.title),contentType:y,status:\"inactive\"===e.status?\"inactive\":\"active\",locked:!!l(e.locked)||void 0,overlineTit"
+   },
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/2pew7vvwwldxc.js",
+    "ctx": "t),i=t.title??n;return{id:n,searchTerm:i,image:t.file??r.DEFAULT_EVENT_IMAGE,href:(0,r.toContentHref)(t.link,o.homeSlug,i,n)}})).length?{id:e.id,kind:\"categories\",order:e.order,title:e.title,overlineTitle:e.overlineTitle,items:a}:void(0,n.logCmsWarning)(\"cms_component_omitted\",{componentId:e.id,contentType:e.co"
+   },
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/3f89gp9flc34x.js",
+    "ctx": "geGrid\":return\"destaques\";case\"banner\":return\"web_cover_banner\"===e.sourceType?\"cover_banner\":\"banner_horizontal\";case\"shortcuts\":return\"atalhos\";case\"categories\":return\"categorias\";default:return}}(e);if(!r)return;let l=function(e,t){switch(e.kind){case\"hero\":return e.slides[0]?.title||t;case\"banner\":return e."
+   },
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/3f89gp9flc34x.js",
+    "ctx": "aques\";case\"banner\":return\"web_cover_banner\"===e.sourceType?\"cover_banner\":\"banner_horizontal\";case\"shortcuts\":return\"atalhos\";case\"categories\":return\"categorias\";default:return}}(e);if(!r)return;let l=function(e,t){switch(e.kind){case\"hero\":return e.slides[0]?.title||t;case\"banner\":return e.title||e.item.title"
+   },
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/3f89gp9flc34x.js",
+    "ctx": "o\":return e.slides[0]?.title||t;case\"banner\":return e.title||e.item.title||t;case\"imageGrid\":return e.title||e.items[0]?.title||t;case\"shortcuts\":case\"categories\":return e.title||t;default:return t}}(e,r);return{promotion_id:e.id,promotion_name:l,creative_name:l,creative_slot:r,cms_path:a,position:t+1}}(c,m,s):"
+   },
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/3f89gp9flc34x.js",
+    "ctx": "children:(0,a.jsx)(eG,{blockId:c.id,contentType:c.kind,children:function(e,t,r,l){switch(e.kind){case\"hero\":return(0,a.jsx)(ek,{slides:e.slides});case\"categories\":return(0,a.jsx)(eF,{items:e.items,title:e.title,overlineTitle:e.overlineTitle,checkOutLabel:t.checkOutLabel});case\"shortcuts\":return(0,a.jsx)(e7,{ite"
+   }
+  ],
+  "bff-athletes[^\\\"'`]*": [
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/2pew7vvwwldxc.js",
+    "ctx": "=0?e:void 0}async function m(e,p={}){var f;let _=l(e.term),g=(0,a.toListingQuery)(e.params),h=\"nearby\"===g.sort?e.location:void 0;return(0,r.apiGet)(\"bff-athletes/v2/search\",(f=e.params,e=>{if(!u(e)||!Array.isArray(e.data))return;let r=u(e.pagination)?e.pagination:{},l=u(e.metadata)?e.metadata:{},m=e.data.filter(u).flatM"
+   },
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/2pew7vvwwldxc.js",
+    "ctx": "t(r)}`:n}function h(e,t,n={}){let{signal:o,page:i,timeoutMs:a=4e3,location:s}=n,l=s?{...t,lat:String(s.lat),lng:String(s.lng)}:t;return(0,r.apiPost)(\"bff-athletes/catalog/route\",i?{url:e,eventQuery:{page:i,itemsPerPage:20}}:{url:e},m,{query:l,timeoutMs:a,signal:o})}async function v(e,t,r={}){let n={groupLink:e},o=await h(e,{"
+   },
+   {
+    "script": "https://www.tfsports.com.br/_next/static/chunks/2pew7vvwwldxc.js",
+    "ctx": ".page??1,f={url:`https://trainers-${(0,t.getApiEnv)()}.tfsports.com.br/${m}?order=${d}`,trainerQuery:{page:p,itemsPerPage:10}},_=await (0,r.apiPost)(\"bff-athletes/catalog/route\",f,e=>{if(!a(e)||!Array.isArray(e.trainers))return;let r=a(e.group)?e.group:{},o=s(r.subtitle)??s(r.name);if(!o)return;let u=l(e.total)??e.trainers.l"
+   }
+  ]
+ }
+}

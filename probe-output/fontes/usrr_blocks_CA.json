@@ -1,0 +1,57 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": "US Road Running",
+  "url": "https://usroadrunning.com/",
+  "logo": "https://usroadrunning.com/Images/SEO/og-image.png",
+  "description": "US Road Running hosts 5K, 10K, Half Marathon, and Marathon races for runners and walkers across the United States.",
+  "sport": "Running",
+  "sameAs": [
+   "https://www.facebook.com/USRoadRunning/",
+   "https://www.instagram.com/usroadrunning/",
+   "https://www.youtube.com/channel/UCYnDvtTyVmAph_tras9Qs4A"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://usroadrunning.com/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Races",
+    "item": "https://usroadrunning.com/Races/NearMe/RaceSearch.php?event_type=running_race"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Live Races",
+    "item": "https://usroadrunning.com/Races/NearMe/RaceSearch.php?event_type=running_race"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Find 5K, 10K & Half Marathon Races Near You",
+  "url": "https://usroadrunning.com/Races/NearMe/RaceSearch.php?event_type=running_race",
+  "description": "Find walker-friendly 5K, 10K, half marathon and marathon races near you. Browse US Road Running dates, locations, medals and registration details.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "name": "US Road Running",
+   "url": "https://usroadrunning.com/"
+  },
+  "about": {
+   "@type": "SportsOrganization",
+   "name": "US Road Running",
+   "sport": "Running"
+  }
+ }
+]
