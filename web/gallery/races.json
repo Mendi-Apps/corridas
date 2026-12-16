@@ -159,7 +159,8 @@
     "date": "2023-08-27",
     "strava": "https://strava.app.link/z3JM7Cqc03b",
     "device": "Polar",
-    "deviceUrl": "https://flow.polar.com/shared/7ea67db1e36fd34a5d1577c52b7f407d"
+    "deviceUrl": "https://flow.polar.com/shared/7ea67db1e36fd34a5d1577c52b7f407d",
+    "certificate": "certificates/flying-run-2023.pdf"
   },
   {
     "name": "Corrida de Reis",
