@@ -252,6 +252,22 @@ def _merge_distancias(base: list[Distancia], extra: list[Distancia]) -> list[Dis
     return result
 
 
+def _merge_distancias_com_fonte(champion: Corrida, extra: Corrida):
+    """Distances of the merged record.
+
+    Distances read from structured registration data (``distancias_fonte`` set)
+    are the event's actual list, so they replace free-text ones instead of
+    being united with them — a calendar's stray "3 km" (a walk) or "30 km"
+    (a route note) must not be added to what the registration page sells.
+    Two free-text lists are still united, as before.
+    """
+    if champion.distancias_fonte and champion.distancias:
+        return champion.distancias, champion.distancias_fonte
+    if extra.distancias_fonte and extra.distancias:
+        return list(extra.distancias), extra.distancias_fonte
+    return _merge_distancias(champion.distancias, extra.distancias), champion.distancias_fonte
+
+
 def _dedup_links(links: list[str]) -> list[str]:
     seen: set[str] = set()
     out = []
@@ -278,7 +294,7 @@ def _merge_pair(champion: Corrida, extra: Corrida) -> Corrida:
     # cancelled — one source may still expose the status after another drops it.
     if extra.cancelado:
         champion.cancelado = True
-    champion.distancias = _merge_distancias(champion.distancias, extra.distancias)
+    champion.distancias, champion.distancias_fonte = _merge_distancias_com_fonte(champion, extra)
     if champion.inscricoes_abertas is None and extra.inscricoes_abertas is not None:
         champion.inscricoes_abertas = extra.inscricoes_abertas
     if champion.periodo_inscricao is None and extra.periodo_inscricao is not None:

@@ -69,7 +69,7 @@ There is no test suite, no linter, and no build step. Source health is verified 
 4. **`_find_all_photos()` / `_enrich_images()`** opportunistically pull missing images via OG tags or platform-specific photo galleries (`scraper/fotos.py`). Uses `http_client.get_direct()` (no WAF-raising) for these optional fetches.
 5. **`save()`** sorts by `data_evento`, writes `data/corridas.json` (and the workflow then copies it to `web/corridas.json`).
 
-The `Corrida` dataclass (`scraper/models.py`) is the canonical shape — including `Distancia.km` which can be a `float` (kilometres) **or a `str` like `"5 mi"`** (miles preserved verbatim — the frontend's `formatKm` passes strings through). Don't normalize miles to km. `Distancia.data` and `Distancia.horario` are per-distance overrides; the frontend only renders those columns when **values differ across distances**.
+The `Corrida` dataclass (`scraper/models.py`) is the canonical shape — including `Distancia.km` which can be a `float` (kilometres) **or a `str` like `"5 mi"`** (miles preserved verbatim — the frontend's `formatKm` passes strings through). Don't normalize miles to km. `Distancia.data` and `Distancia.horario` are per-distance overrides; the frontend only renders those columns when **values differ across distances**. `Corrida.distancias_fonte` marks distances read from structured registration data (Ticket Sports' registration options: `ticket_sports_inscricao`); the merger keeps those instead of uniting them with free-text distances from other sources. Free-text regex extraction is the fallback, not the method, whenever a source exposes what it actually sells.
 
 ### HTTP fallback chain (`scraper/http_client.py`)
 
