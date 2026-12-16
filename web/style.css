@@ -1007,10 +1007,10 @@ input { font-family: inherit; }
 .selo-legend-major .selo-dot { margin-top: 3px; }
 
 /* =====================================================================
-   Loading screen — the gallery shoe stays centred (fit-to-screen, standing on
-   the ground) and ages clean → worn over ≥2s while rain falls and then the sun
-   comes out. Shown by default (no flash of changing content); loading.js
-   removes it once the data is loaded.
+   Loading screen — short: the gallery shoe stays centred (fit-to-screen,
+   standing on the ground) under the visitor's current season, at one fixed
+   wear level that follows the day of the year. Shown by default (no flash of
+   changing content); loading.js removes it once the first list is painted.
    ===================================================================== */
 #loadingScreen {
   position: fixed;
@@ -1025,9 +1025,9 @@ input { font-family: inherit; }
   /* Swallow touch gestures so they can't scroll the document behind the overlay. */
   touch-action: none;
   overscroll-behavior: contain;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.35s ease;
   /* Failsafe: if loading.js never runs, don't trap the user behind the overlay. */
-  animation: loadFailsafe 1ms linear 18s forwards;
+  animation: loadFailsafe 1ms linear 8s forwards;
 }
 /* While the loader is up, the page behind it must not scroll (wheel, keyboard,
    scrollbar). loading.js adds/removes this class on <html>; every dismiss path
@@ -1093,14 +1093,14 @@ html.load-lock body { overflow: hidden; }
   transform-origin: 50% 50%;
 }
 
-/* ---- Sky: four washes (one per season) that crossfade and sweep in from the
-   right, so the weather passes horizontally through the year. ---------------- */
+/* ---- Sky: one wash per season; loading.js shows only the visitor's current
+   one, from the first frame. ---------------------------------------------- */
 .load-sky { position: absolute; inset: 0; z-index: 0; }
 /* Each season's sky is a full-cover layer that simply CROSSFADES — no transform
    sweep (a translated layer would expose a bare strip of the dark overlay on
    the side, reading as a black bar). */
 .load-sky > div {
-  position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease;
+  position: absolute; inset: 0; opacity: 0;
 }
 .sky-spring { background: linear-gradient(180deg, #3a6b49 0%, #20302a 46%, var(--color-bg) 82%); }
 .sky-summer { background: linear-gradient(180deg, #3a78ad 0%, #214064 42%, var(--color-bg) 82%); }
@@ -1111,10 +1111,10 @@ html.load-lock body { overflow: hidden; }
 #loadingScreen.s-autumn .sky-autumn,
 #loadingScreen.s-winter .sky-winter { opacity: 1; }
 
-/* Each season's particles show only during that season (crossfaded). --------- */
+/* Each season's particles show only in that season. --------------------------- */
 .load-rain, .load-petals, .load-leaves, .load-snow {
   position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-  opacity: 0; transition: opacity .55s ease;
+  opacity: 0;
 }
 .load-rain   { z-index: 4; }
 .load-petals { z-index: 4; }
@@ -1176,7 +1176,6 @@ html.load-lock body { overflow: hidden; }
   position: absolute; right: 9%; top: 8%;
   width: clamp(66px, 11vw, 122px); aspect-ratio: 1 / 1;
   transform: translateY(40px) scale(.65); opacity: 0;
-  transition: opacity .8s ease, transform 1s cubic-bezier(.2,.7,.3,1);
   pointer-events: none; z-index: 1;
 }
 #loadingScreen.s-summer .load-sun { opacity: 1; transform: translateY(0) scale(1); }

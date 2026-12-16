@@ -1,19 +1,92 @@
 /*!
- * loading.js — Tela de carregamento: o tênis da galeria fica centrado (no zoom,
- * pisando no chão) e envelhece de novo → desgastado enquanto o clima passa pelas
- * estação do local do usuário (fuso horário → hemisfério + data):
+ * loading.js — Tela de carregamento curta: o tênis da galeria fica centrado (no
+ * zoom, pisando no chão) sob o clima da estação ATUAL de quem acessa:
  *   primavera (céu verde, chuva leve + pétalas, respingos no tênis)
- *   → verão  (céu azul, sol forte)
- *   → outono (céu âmbar, folhas ao vento)
- *   → inverno(céu frio, neve caindo)
- * Só a animação da estação atual é exibida (as outras não aparecem).
- * Quando os dados estão prontos e o ciclo terminou (≥~2s, uma estação), revela o site.
+ *   verão     (céu azul, sol forte)
+ *   outono    (céu âmbar, folhas ao vento)
+ *   inverno   (céu frio, neve caindo)
+ * Só essa estação aparece, e o tênis fica PARADO num só nível de desgaste, que
+ * acompanha o dia do ano: novo em 1º de janeiro, gasto em 31 de dezembro.
+ *
+ * Duração: no mínimo MIN_MS (sem piscar), some assim que a primeira lista de
+ * provas está na tela (app.js chama window.Loading.done() depois do primeiro
+ * render) e nunca passa de MAX_MS — por baixo já há os cards pré-renderizados.
  *
  * Depende de ShoeWear (gallery/shoe-wear.js) e do overlay #loadingScreen.
- * app.js chama window.Loading.done() quando body.dataset.fullDataReady = '1'.
+ * As regras de estação/desgaste ficam em window.LoadingScene (testadas em
+ * tests/test_loading_scene.py).
  */
 (function () {
   'use strict';
+
+  // ---- pure rules: hemisphere, season, wear (no DOM; unit-tested) -----------
+  // Countries wholly or mostly south of the equator (ISO 3166-1 alpha-2).
+  var SOUTH_CC = ('AR AU BO BR CL PY PE UY EC NZ ZA NA BW ZW ZM MZ MW MG AO LS SZ '
+    + 'MU RE YT KM SC TZ BI RW CD CG GA ID TL PG SB VU FJ TO WS NC PF CK NU TV AS '
+    + 'NF FK GS SH').split(' ');
+  var SOUTH_TZ = /^(Australia|Antarctica)\/|^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Noronha|Boa_Vista|Santarem|Eirunepe|La_Paz|Lima|Guayaquil|Santiago|Punta_Arenas|Asuncion|Montevideo|Argentina\/)|^Africa\/(Johannesburg|Maputo|Harare|Lusaka|Windhoek|Luanda|Lubumbashi|Blantyre|Gaborone|Maseru|Mbabane|Kinshasa|Brazzaville|Libreville|Dar_es_Salaam|Bujumbura|Kigali)|^Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Apia|Noumea|Port_Moresby|Tahiti|Pago_Pago|Norfolk|Guadalcanal|Efate|Rarotonga|Niue|Funafuti|Easter|Galapagos)|^Indian\/(Antananarivo|Mauritius|Reunion|Comoro|Mayotte|Mahe)|^Asia\/(Jakarta|Makassar|Jayapura|Dili)|^Atlantic\/(Stanley|South_Georgia|St_Helena)/;
+  var NAMED_TZ = /^(Europe|Asia|America|Africa|Atlantic|Pacific|Indian|Arctic)\//;
+
+  // true = southern hemisphere. Order: the location the site already detected
+  // ('BR:DF', 'US:' …), else the time zone (DST direction, then the zone name);
+  // unknown (UTC, Etc/*, nothing) → southern, the site's home default.
+  function isSouthern(o) {
+    o = o || {};
+    var cc = /^([A-Z]{2}):/.exec(o.geo || '');
+    if (cc) return SOUTH_CC.indexOf(cc[1]) >= 0;
+    if (typeof o.janOffset === 'number' && typeof o.julOffset === 'number' && o.janOffset !== o.julOffset) {
+      return o.janOffset < o.julOffset;           // clocks go forward in January → southern
+    }
+    var tz = o.tz || '';
+    if (SOUTH_TZ.test(tz)) return true;
+    if (NAMED_TZ.test(tz)) return false;
+    return true;
+  }
+
+  var SEASONS = ['spring', 'summer', 'autumn', 'winter'];
+  // Meteorological seasons by month, flipped for the southern hemisphere.
+  function seasonFor(date, southern) {
+    var m = date.getMonth();                       // 0 = Jan
+    if (southern) m = (m + 6) % 12;
+    if (m === 11 || m <= 1) return 'winter';       // Dec–Feb (north)
+    if (m <= 4) return 'spring';                   // Mar–May
+    if (m <= 7) return 'summer';                   // Jun–Aug
+    return 'autumn';                               // Sep–Nov
+  }
+
+  // Shoe wear 0 (new) → 1 (worn) by day of the year: 0 on 1 Jan, 1 on 31 Dec.
+  function wearFor(date) {
+    var y = date.getFullYear();
+    var doy = Math.round((Date.UTC(y, date.getMonth(), date.getDate()) - Date.UTC(y, 0, 1)) / 86400000);
+    var last = ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 365 : 364;
+    return Math.max(0, Math.min(1, doy / last));
+  }
+
+  // What the visitor's browser tells us right now (no network: the loader can't
+  // wait for the IP lookup, so it uses the location remembered from it).
+  function knownGeo() {
+    try {
+      var s = sessionStorage.getItem('_geoCache');
+      if (/^[A-Z]{2}:/.test(s || '')) return s;
+    } catch (e) {}
+    try {
+      var o = JSON.parse(localStorage.getItem('corridas_geo_last') || 'null');
+      if (o && /^[A-Z]{2}:/.test(o.v || '')) return o.v;
+    } catch (e) {}
+    return null;
+  }
+  function visitorSouthern(date) {
+    var o = { geo: knownGeo() };
+    try {
+      var y = date.getFullYear();
+      o.janOffset = new Date(y, 0, 1).getTimezoneOffset();
+      o.julOffset = new Date(y, 6, 1).getTimezoneOffset();
+      o.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    } catch (e) {}
+    return isSouthern(o);
+  }
+
+  window.LoadingScene = { isSouthern: isSouthern, seasonFor: seasonFor, wearFor: wearFor, SEASONS: SEASONS };
 
   var overlay = document.getElementById('loadingScreen');
   if (!overlay) return;
@@ -69,6 +142,10 @@
     setShoe((vw() - W() * s) / 2, groundY() - soleFrac * H() * s + 6, s);
   }
 
+  // ---- the visitor's season and the day's wear, fixed for the whole loader ----
+  var today = new Date();
+  var SEASON = seasonFor(today, visitorSouthern(today));
+
   // ---- build the weather layers (no markup change in the shells) -----------
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function layer(cls) { var d = document.createElement('div'); d.className = cls; scene.appendChild(d); return d; }
@@ -78,19 +155,19 @@
     var h = ''; for (var i = 0; i < n; i++) h += gen(i); c.innerHTML = h; return c;
   }
 
-  // Four crossfading sky washes (sweep in from the right) — one per season.
+  // Sky washes, one per season; only the current one is shown (.s-<season>).
   var sky = layer('load-sky');
   sky.innerHTML = '<div class="sky-spring"></div><div class="sky-summer"></div>'
                 + '<div class="sky-autumn"></div><div class="sky-winter"></div>';
 
   // Spring: light slanted rain + drifting blossom petals.
-  field('load-rain', Math.max(28, Math.min(70, Math.round(vw() / 22))), function () {
+  if (SEASON === 'spring') field('load-rain', Math.max(28, Math.min(70, Math.round(vw() / 22))), function () {
     return '<span class="load-drop" style="left:' + rnd(0, 100).toFixed(2) + '%;height:' + rnd(6, 13).toFixed(1)
       + 'vh;animation-duration:' + rnd(0.55, 1.0).toFixed(2) + 's;animation-delay:' + (-rnd(0, 1.2)).toFixed(2)
       + 's;opacity:' + rnd(0.3, 0.65).toFixed(2) + '"></span>';
   });
   var PETALS = ['#f3b6cf', '#f7c9d8', '#eaa6c6', '#f4a9c4'];
-  field('load-petals', 28, function (i) {
+  if (SEASON === 'spring') field('load-petals', 28, function (i) {
     return '<span class="load-petal" style="left:' + rnd(-4, 100).toFixed(2) + '%;--c:' + PETALS[i % PETALS.length]
       + ';width:' + rnd(11, 19).toFixed(0) + 'px;animation-duration:' + rnd(3.0, 5.0).toFixed(2)
       + 's;animation-delay:' + (-rnd(0, 4)).toFixed(2) + 's"></span>';
@@ -100,20 +177,20 @@
   // Summer: the sun.
   layer('load-sun');
 
-  // Autumn: leaves blown across by the wind.
+  // Autumn: leaves blown across by the wind (only built in autumn).
   var LEAF = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">'
     + '<path d="M12 1 C19 6 21 15 12 23 C3 15 5 6 12 1 Z" fill="currentColor"/>'
     + '<path d="M12 3 L12 21" stroke="rgba(0,0,0,.28)" stroke-width="1" fill="none"/>'
     + '<path d="M12 9 L8 7 M12 9 L16 7 M12 13 L8 11 M12 13 L16 11" stroke="rgba(0,0,0,.18)" stroke-width="0.8" fill="none"/></svg>';
   var LCOL = ['#c0612a', '#d98b3a', '#8a9a3b', '#b5482a', '#caa24a', '#9c5a25'];
-  field('load-leaves', 14, function (i) {
+  if (SEASON === 'autumn') field('load-leaves', 14, function (i) {
     return '<span class="load-leaf" style="--y0:' + rnd(4, 50).toFixed(1) + 'vh;color:' + LCOL[i % LCOL.length]
       + ';width:' + rnd(13, 28).toFixed(0) + 'px;animation-duration:' + rnd(2.2, 4.0).toFixed(2)
-      + 's;animation-delay:' + rnd(0, 2.4).toFixed(2) + 's">' + LEAF + '</span>';
+      + 's;animation-delay:' + (-rnd(0, 4)).toFixed(2) + 's">' + LEAF + '</span>';
   });
 
   // Winter: snow.
-  field('load-snow', Math.max(34, Math.min(80, Math.round(vw() / 18))), function () {
+  if (SEASON === 'winter') field('load-snow', Math.max(34, Math.min(80, Math.round(vw() / 18))), function () {
     var sz = rnd(3, 7).toFixed(1);
     return '<span class="load-flake" style="left:' + rnd(0, 100).toFixed(2) + '%;width:' + sz + 'px;height:' + sz
       + 'px;animation-duration:' + rnd(2.6, 5.0).toFixed(2) + 's;animation-delay:' + (-rnd(0, 5)).toFixed(2)
@@ -121,46 +198,12 @@
   });
   layer('load-frost');   // snow settled on the ground (winter only)
 
-  // ---- run: age the shoe + march through the four seasons ------------------
+  // ---- run: one season, one fixed wear level, short ----------------------
   function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
-  function smooth(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
 
-  var SEASONS = ['s-spring', 's-summer', 's-autumn', 's-winter'];
-
-  // The season the visitor is in right now. The loader can't wait for the async
-  // IP geolocation, so the hemisphere comes from the browser's time zone: DST
-  // direction when the zone has DST, otherwise a list of southern-hemisphere zones.
-  function southern() {
-    try {
-      var y = new Date().getFullYear();
-      var jan = new Date(y, 0, 1).getTimezoneOffset(), jul = new Date(y, 6, 1).getTimezoneOffset();
-      if (jan !== jul) return jan < jul;
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      return /^(Australia|Antarctica)\/|^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Noronha|Boa_Vista|Santarem|Eirunepe|La_Paz|Lima|Santiago|Asuncion|Montevideo|Argentina\/)|^Africa\/(Johannesburg|Maputo|Harare|Lusaka|Windhoek|Luanda|Lubumbashi|Blantyre|Gaborone|Maseru|Mbabane|Kinshasa|Dar_es_Salaam)|^Pacific\/(Auckland|Fiji|Tongatapu|Apia|Noumea|Port_Moresby|Tahiti|Pago_Pago|Norfolk|Guadalcanal)|^Indian\/(Antananarivo|Mauritius|Reunion|Comoro|Mayotte)|^Asia\/Jakarta|^Asia\/Makassar/.test(tz);
-    } catch (e) { return false; }
-  }
-  function currentSeason() {
-    var m = new Date().getMonth();                 // 0 = Jan
-    if (southern()) m = (m + 6) % 12;
-    if (m === 11 || m <= 1) return 3;              // Dec–Feb  → winter
-    if (m <= 4) return 0;                          // Mar–May  → spring
-    if (m <= 7) return 1;                          // Jun–Aug  → summer
-    return 2;                                      // Sep–Nov  → autumn
-  }
-  var MY_SEASON = currentSeason();
-
-  var DURATION = 2000;            // one season (was 4 × 2s); also the shoe-wear arc length
-  // Debug aid (e.g. ?loaderMs=16000) to slow the arc down for inspection/QA;
-  // no effect in normal use.
-  try { var _m = +(new URLSearchParams(location.search).get('loaderMs')); if (_m > 0) DURATION = _m; } catch (e) {}
-  var MIN_MS = DURATION;          // loader stays for the whole cycle
-  var startT = now(), done = false, finished = false, season = -1, raf = null, lastSplash = 0;
-
-  function setSeason(i) {
-    if (i === season) return;
-    season = i;
-    for (var j = 0; j < SEASONS.length; j++) overlay.classList.toggle(SEASONS[j], j === i);
-  }
+  var MIN_MS = 600;      // long enough not to flash
+  var MAX_MS = 2500;     // never longer than this (prerendered cards sit underneath)
+  var startT = now(), done = false, finished = false, raf = null, lastSplash = 0;
 
   function spawnSplash() {
     var shoe = stage.getBoundingClientRect(), onShoe = Math.random() < 0.5, s = document.createElement('span');
@@ -179,15 +222,14 @@
     s.addEventListener('animationend', function () { if (s.parentNode) s.parentNode.removeChild(s); });
   }
 
-  ctl.setProgress(0);
+  ctl.setProgress(wearFor(today));   // fixed for the whole loader
   applyHero();
-  setSeason(MY_SEASON);
+  overlay.classList.add('s-' + SEASON);
 
   function tick() {
     var t = now() - startT;
-    ctl.setProgress(smooth(t / DURATION));                 // progressive wear → final
-    if (!reduce && season === 0 && t - lastSplash >= 90) { lastSplash = t; spawnSplash(); spawnSplash(); }
-    if (t >= MIN_MS && done) { finish(); return; }
+    if (!reduce && SEASON === 'spring' && t - lastSplash >= 90) { lastSplash = t; spawnSplash(); spawnSplash(); }
+    if ((done && t >= MIN_MS) || t >= MAX_MS) { finish(); return; }
     raf = requestAnimationFrame(tick);
   }
   raf = requestAnimationFrame(tick);
@@ -196,10 +238,9 @@
     if (finished) return;
     finished = true;
     if (raf) cancelAnimationFrame(raf);
-    ctl.setProgress(1);
     unlock();                        // scroll back as soon as the fade-out starts
     overlay.classList.add('hidden');
-    setTimeout(dismissNow, 600);
+    setTimeout(dismissNow, 350);
   }
 
   function dismissNow() {
@@ -209,6 +250,6 @@
 
   window.addEventListener('resize', function () { if (!finished) applyHero(); });
   window.Loading = { done: function () { done = true; } };
-  setTimeout(function () { done = true; }, 14000);   // safety net
-  setTimeout(unlock, 18500);   // mirrors the CSS loadFailsafe: never trap scroll
+  setTimeout(finish, MAX_MS + 500);   // safety net if rAF is throttled (background tab)
+  setTimeout(unlock, 8500);   // mirrors the CSS loadFailsafe: never trap scroll
 })();

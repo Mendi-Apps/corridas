@@ -2047,6 +2047,9 @@ async function loadData() {
     const paisSet = new Set(allCorridas.map(c => c.pais || 'BR').filter(Boolean));
     await loadLocationsData(paisSet);
     await initFilters();
+    // The first list is on screen: lift the loading screen now instead of
+    // after the full dataset (the rest is applied in the background).
+    if (window.Loading) window.Loading.done();
     if (fullPromise) await _applyFullData(fullPromise);
     // Automation/test hook: the dataset is as complete as it will get and no
     // further background re-render will replace the card list.
@@ -2055,8 +2058,7 @@ async function loadData() {
     resultCount.textContent = T.loadError;
     console.error('loadData error', e);
   } finally {
-    // Data is fully loaded (or failed) — lift the loading screen. It runs its
-    // zoom-in-on-the-worn-shoe transition and reveals the now-stable card list.
+    // Error path (or no first paint): never leave the loading screen up.
     if (window.Loading) window.Loading.done();
   }
 }
