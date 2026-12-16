@@ -1,9 +1,18 @@
-"""Scratch probe (branch probe-distancias only): categoria.aspx."""
+"""Scratch probe (branch probe-distancias only): categoria.aspx pages."""
 import re
 from pathlib import Path
+from bs4 import BeautifulSoup
 from scraper.http_client import get
 
 OUT = Path("probe-output"); OUT.mkdir(exist_ok=True)
-js = get("https://www.ticketsports.com.br/_next/static/chunks/3868-a92d3e99b83f0157.js").text
-for m in re.finditer(r"categoria\.aspx", js):
-    print("CTX:", js[max(0, m.start()-700): m.end()+300].replace("\n", " "))
+for i in (88949, 88993, 89000, 86407):
+    try:
+        r = get("https://site.ticketsports.com.br/Inscricao/categoria.aspx",
+                params={"__idEvento": i, "origem": "novo-site", "lang": "pt"})
+    except Exception as e:
+        print(i, "ERR", e); continue
+    (OUT / f"cat_{i}.html").write_text(r.text)
+    print("==", i, r.status_code, r.url, len(r.text))
+    soup = BeautifulSoup(r.text, "lxml")
+    txt = re.sub(r"\n\s*\n+", "\n", soup.get_text("\n"))
+    print(txt[:2500])
