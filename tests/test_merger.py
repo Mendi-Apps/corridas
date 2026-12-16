@@ -158,3 +158,43 @@ def test_merge_keeps_stale_title_when_no_alternative():
                  data="2027-02-07", kms=[5], source="B")
     out = merge_rodada([a, b])
     assert len(out) == 1 and out[0].titulo == "Corrida Y 2026"
+
+
+# ---------------------------------------------------------------------------
+# Distances read from structured registration data win over free text
+# ---------------------------------------------------------------------------
+
+def test_structured_distances_replace_free_text_union():
+    from scraper.merger import _merge_pair
+    ts = _corrida("15K Brasília", cidade="Brasília", estado="DF", data="2027-03-07", kms=[5, 10, 15], source="TS")
+    ts.distancias_fonte = "ticket_sports_inscricao"
+    cal = _corrida("15K Brasília", cidade="Brasília", estado="DF", data="2027-03-07", kms=[3, 5, 10, 15, 30], source="Cal")
+    merged = _merge_pair(cal, ts)
+    assert [d.km for d in merged.distancias] == [5, 10, 15]
+    assert merged.distancias_fonte == "ticket_sports_inscricao"
+    ts2 = _corrida("15K Brasília", cidade="Brasília", estado="DF", data="2027-03-07", kms=[5, 10, 15], source="TS")
+    ts2.distancias_fonte = "ticket_sports_inscricao"
+    cal2 = _corrida("15K Brasília", cidade="Brasília", estado="DF", data="2027-03-07", kms=[3, 30], source="Cal")
+    merged = _merge_pair(ts2, cal2)
+    assert [d.km for d in merged.distancias] == [5, 10, 15]
+
+
+def test_free_text_distances_still_united():
+    from scraper.merger import _merge_pair
+    a = _corrida("Corrida X", cidade="Recife", estado="PE", data="2027-03-07", kms=[5], source="A")
+    b = _corrida("Corrida X", cidade="Recife", estado="PE", data="2027-03-07", kms=[10], source="B")
+    merged = _merge_pair(a, b)
+    assert sorted(d.km for d in merged.distancias) == [5, 10]
+    assert merged.distancias_fonte is None
+
+
+def test_merge_rodada_structured_source_wins():
+    ts = _corrida("Meia Maratona Alpha Run", cidade="Barueri", estado="SP", data="2027-04-11",
+                  kms=[5, 10, 21.097], source="TS")
+    ts.distancias_fonte = "ticket_sports_inscricao"
+    cal = _corrida("Meia Maratona Alpha Run", cidade="Barueri", estado="SP", data="2027-04-11",
+                   kms=[5, 10, 21.097, 30, 40], source="Cal")
+    from scraper.merger import merge_rodada
+    out = merge_rodada([cal, ts])
+    assert len(out) == 1
+    assert [d.km for d in out[0].distancias] == [5, 10, 21.097]

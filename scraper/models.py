@@ -61,3 +61,8 @@ class Corrida:
     # the calendar (already-announced editions people still look up); the frontend
     # tags the card. See scraper.utils.is_cancelled().
     cancelado: bool = False
+    # Where the distances came from when a source read them from structured
+    # registration data (e.g. "ticket_sports_inscricao"); None for free-text
+    # extraction. The merger lets structured distances replace free-text ones
+    # instead of uniting them.
+    distancias_fonte: str | None = None

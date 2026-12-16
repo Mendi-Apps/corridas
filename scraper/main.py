@@ -274,6 +274,7 @@ def _dict_to_corrida(d: dict) -> Corrida:
         updated_at=d.get("updated_at", now_iso()),
         fotos=d.get("fotos", []),
         cancelado=d.get("cancelado", False),
+        distancias_fonte=d.get("distancias_fonte"),
     )
 
 
@@ -489,6 +490,7 @@ def _update_from(existing: Corrida, incoming: Corrida) -> Corrida:
     existing.localizacao = incoming.localizacao or existing.localizacao
     if incoming.distancias:
         existing.distancias = incoming.distancias
+        existing.distancias_fonte = incoming.distancias_fonte
     if incoming.imagem_url:
         existing.imagem_url = incoming.imagem_url
     if incoming.inscricoes_abertas is not None:
