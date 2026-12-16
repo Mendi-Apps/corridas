@@ -102,7 +102,7 @@ jobs:
           except: pass
           ")
           if [ -f scripts/probe_ts_distancias.py ]; then
-            python scripts/probe_ts_distancias.py 2>&1 | tee probe-output/result.md
+            PYTHONPATH=. python scripts/probe_ts_distancias.py 2>&1 | tee probe-output/result.md
           elif [ -n "$SOURCE" ]; then
             echo "=== scraper test: $SOURCE ===" | tee probe-output/result.md
             python -m scraper.test_source "$SOURCE" 2>&1 | tee -a probe-output/result.md
