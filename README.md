@@ -55,7 +55,7 @@ compartilham o mesmo código de cores**. O plano completo e as decisões estão 
 | Ticket Sports<!--ticket_sports--> | ✅ | `ticketsports.app/api/events/list` | JSON API | 2026-12-16 02:16 | ✅ | 2026-12-16 02:16 · 514 ev |
 | Circuito das Estações<!--circuito_das_estacoes--> | ✅ | `hotsites.nortemkt.com/api/events/circuito-das-estacoes` | JSON API dedicada | 2026-12-16 01:56 | ✅ | 2026-12-16 01:56 · 6 ev |
 | Central da Corrida<!--central_da_corrida--> | ✅ | `centraldacorrida.com.br/calendario` | Supabase edge-function API | 2026-12-16 02:15 | ✅ | 2026-12-16 02:15 · 47 ev |
-| TF Sports<!--tf_sports--> | ✅ | `api-prod.tfsports.com.br/bff-athletes` (busca + detalhe) | JSON API pública | 2026-12-16 02:15 | ✅ | 2026-12-16 02:15 · 72 ev |
+| TF Sports<!--tf_sports--> | ✅ | `api-prod.tfsports.com.br/bff-athletes` (busca + detalhe) | JSON API pública | 2026-12-16 02:27 | ⚠️  (1/3) | 2026-12-16 02:15 · 72 ev |
 | Yescom<!--yescom--> | ✅ | `yescom.com.br` | HTML (homepage + páginas de evento) | 2026-12-16 01:57 | ✅ | 2026-12-16 01:57 · 2 ev |
 | Atletis<!--atletis--> | ✅ | `atletis.com.br/events/coordinates` | GeoJSON + JSON-LD por evento | 2026-12-16 01:56 | ✅ | 2026-12-16 01:56 · 31 ev |
 | Brasil Corrida<!--brasil_corrida--> | ✅ | `brasilcorrida.com.br/api/src/Site` | JSON API | 2026-12-16 01:57 | ⚠️  (1/3) | 2026-12-15 05:58 · 6 ev |
