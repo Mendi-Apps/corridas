@@ -291,7 +291,8 @@
     "date": "2025-08-02",
     "strava": "https://strava.app.link/8Sk8ssEo03b",
     "device": "Garmin",
-    "deviceUrl": "https://connect.garmin.com/app/activity/19930502594"
+    "deviceUrl": "https://connect.garmin.com/app/activity/19930502594",
+    "certificate": "certificates/flying-run-sunset-brasilia-2025.pdf"
   },
   {
     "name": "Meia da Polícia Federal",
