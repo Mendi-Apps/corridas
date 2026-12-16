@@ -1,105 +1,366 @@
 [main] iniciando scraping...
-[main] 11158 corridas no estado anterior
+[main] 11161 corridas no estado anterior
 [main] priorizando 1 fonte(s) com falha anterior: evento_unico/venice
 [Atletis] 51 candidatos de 54 eventos
 [MKS Esportes] pulando 'Meia De Búzios' (sem distâncias publicadas)
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Rs)'
-[Minhas Inscrições] 167 evento(s) no calendário
-[Minhas Inscrições] 77 candidato(s) de corrida; 24 fora de corrida; 65 sem página pública de detalhe (goMI/externo)
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Df)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Pa)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Ma)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Go)'
-[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Ba)'
-[Central da Corrida] sem distâncias, pulando: 'Rota61 Aquathlon Brasília 2027 - 1 Etapa'
-[TF Sports App] catálogo: 120 atividade(s) de corrida
-[TF Sports App] 47 candidato(s); buscando detalhes...
-[MKS Esportes] erro ao parsear https://www.mksesportes.com.br/copabrasiliadetriathlon: 0
-[TF Sports] catálogo: 120 atividade(s) de corrida
-[TF Sports] 73 candidato(s); buscando detalhes...
-[MKS Esportes] 2 corridas encontradas
-[Runner Brasil] 11 eventos no calendário
-[Central da Corrida] 47 corridas encontradas
+[Ticket Sports] inscrição 88857 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88253 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88710 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88190 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88613 indisponível: Expecting value: line 1 column 1 (char 0)
 [Iguana Sports] 6 corridas encontradas
+[Ticket Sports] inscrição 87837 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88655 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89072 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88258 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88069 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88635 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88894 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88522 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89108 indisponível: Expecting value: line 1 column 1 (char 0)
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Rs)'
+[Ticket Sports] inscrição 88303 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88274 indisponível: Expecting value: line 1 column 1 (char 0)
+[TF Sports App] catálogo: 120 atividade(s) de corrida[TF Sports] catálogo: 120 atividade(s) de corrida
+[TF Sports] 73 candidato(s); buscando detalhes...
+
+[TF Sports App] 47 candidato(s); buscando detalhes...
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Go)'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Ma)'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Pa)'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Df)'
+[Central da Corrida] sem distâncias, pulando: 'Movalt - Desafio 50K Dezembro (Ba)'
+[MKS Esportes] erro ao parsear https://www.mksesportes.com.br/copabrasiliadetriathlon: 0
+[MKS Esportes] 2 corridas encontradas
+[Ticket Sports] inscrição 88595 indisponível: Expecting value: line 1 column 1 (char 0)
+[Minhas Inscrições] 167 evento(s) no calendário
+[Ticket Sports] inscrição 89016 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88574 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88030 indisponível: Expecting value: line 1 column 1 (char 0)
+[Minhas Inscrições] 77 candidato(s) de corrida; 24 fora de corrida; 65 sem página pública de detalhe (goMI/externo)
+[Ticket Sports] inscrição 87590 indisponível: Expecting value: line 1 column 1 (char 0)[Runner Brasil] 11 eventos no calendário
+
+[Ticket Sports] inscrição 88902 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88565 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89169 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89245 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88706 indisponível: Expecting value: line 1 column 1 (char 0)
+[Central da Corrida] sem distâncias, pulando: 'Rota61 Aquathlon Brasília 2027 - 1 Etapa'
+[Ticket Sports] inscrição 88096 indisponível: Expecting value: line 1 column 1 (char 0)
+[Corridas Brasil] 1245 eventos na listagem, buscando detalhes...
+[Ticket Sports] inscrição 88715 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88826 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88827 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88198 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88994 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88260 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88846 indisponível: Expecting value: line 1 column 1 (char 0)
+[Central da Corrida] 47 corridas encontradas
 [Yescom] 2 corridas encontradas
-[Portal das Corridas] 191 páginas para inspecionar
-[Conta Passos] 3 corridas encontradas
+[Ticket Sports] inscrição 87500 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89357 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89041 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89283 indisponível: Expecting value: line 1 column 1 (char 0)
 [Brasil Corrida] 6 corridas encontradas
 [TF Sports App] pulando 'Woman Run&Dance Londrina' (sem distâncias publicadas)
 [TF Sports App] pulando 'Woman Run&Dance Iguatemi Brasília' (sem distâncias publicadas)
 [TF Sports App] 45 corridas encontradas
+[Ticket Sports] inscrição 87655 indisponível: Expecting value: line 1 column 1 (char 0)
+[Conta Passos] 3 corridas encontradas
+[Ticket Sports] inscrição 88917 indisponível: Expecting value: line 1 column 1 (char 0)[Ticket Sports] inscrição 89206 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89061 indisponível: Expecting value: line 1 column 1 (char 0)[Ticket Sports] inscrição 85280 indisponível: Expecting value: line 1 column 1 (char 0)
+
+
+[Ticket Sports] inscrição 89163 indisponível: Expecting value: line 1 column 1 (char 0)
 [TF Sports] pulando 'Pace Livre - Pré Carnaval' (sem distâncias publicadas)
 [TF Sports] 72 corridas encontradas
-[Portal das Corridas] sem distâncias, pulando: 'Pousão Nigth Run'
-[Portal das Corridas] sem distâncias, pulando: 'Corrida Com Proposito 2027'
-[Portal das Corridas] sem distâncias, pulando: '2ª Night Run Camanducaia'
-[Portal das Corridas] sem distâncias, pulando: 'Desafio Da Torre 2027'
+[Ticket Sports] inscrição 89252 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87784 indisponível: Expecting value: line 1 column 1 (char 0)
+[Portal das Corridas] 191 páginas para inspecionar
+[Ticket Sports] inscrição 87972 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86184 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88597 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88958 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88121 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87912 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89096 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88959 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88962 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87790 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88815 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87669 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86407 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88925 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88652 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88965 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89034 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88988 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89050 indisponível: Expecting value: line 1 column 1 (char 0)
 [Circuito das Estações] 6 corridas encontradas
-[Corridas Brasil] 1245 eventos na listagem, buscando detalhes...
-[Maratona do Rio] 1 corrida: 2027-05-30 dist=[5.0, 10.0, 21.097, 42.195]
-[Maratona de Porto Alegre] 1 corrida encontrada (TS 86759): 42ª Maratona Internacional De Porto Alegre - 2027
-[SP City Marathon] artigo SP City não encontrado no calendário
-[São Silvestre] sem horário publicado no site oficial — evento incluído sem horário
-[BMW Berlin Marathon] nenhuma ediÃ§Ã£o futura identificada
-[TCS New York City Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Ticket Sports] inscrição 89068 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89189 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89140 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89042 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89098 indisponível: Expecting value: line 1 column 1 (char 0)
 [Ticket Sports] distâncias de 'Trilheiros Trail Run' obtidas do regulamento
+[Ticket Sports] inscrição 88331 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88778 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89223 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89162 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88399 indisponível: Expecting value: line 1 column 1 (char 0)
+[Maratona do Rio] 1 corrida: 2027-05-30 dist=[5.0, 10.0, 21.097, 42.195]
+[Ticket Sports] inscrição 88713 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86901 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88869 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87528 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88711 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87974 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88491 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88864 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89005 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89118 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89337 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88770 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89104 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89310 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88286 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88330 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89204 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89222 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88593 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89232 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88743 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87640 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88650 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89196 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87270 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88013 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89099 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88432 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89334 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] distâncias de 'Vikings Run 2027' obtidas do regulamento
+[Ticket Sports] inscrição 88175 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86619 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88548 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88749 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88975 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88912 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88377 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88427 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88559 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86684 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88027 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87984 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88420 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89020 indisponível: Expecting value: line 1 column 1 (char 0)
+[Maratona de Porto Alegre] 1 corrida encontrada (TS 86759): 42ª Maratona Internacional De Porto Alegre - 2027
+[Ticket Sports] inscrição 87927 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89131 indisponível: Expecting value: line 1 column 1 (char 0)
+[SP City Marathon] artigo SP City não encontrado no calendário
+[Ticket Sports] inscrição 87693 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88447 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88141 indisponível: Expecting value: line 1 column 1 (char 0)
+[São Silvestre] sem horário publicado no site oficial — evento incluído sem horário
+[Ticket Sports] inscrição 89148 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89058 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89257 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89362 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87260 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88536 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88755 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88949 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89277 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89095 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89053 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89330 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89133 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89227 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88273 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89214 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89056 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89208 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87541 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89090 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88928 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88974 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88555 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88502 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88777 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88877 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89046 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88923 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88858 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89158 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 74440 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88945 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] distâncias de 'Videira Wine Run 2027' obtidas do regulamento
+[BMW Berlin Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Portal das Corridas] sem distâncias, pulando: 'Corrida Com Proposito 2027'
+[Ticket Sports] inscrição 86061 indisponível: Expecting value: line 1 column 1 (char 0)
+[Portal das Corridas] sem distâncias, pulando: 'Pousão Nigth Run'
+[Ticket Sports] inscrição 89116 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89103 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89216 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88255 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88665 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89267 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88776 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89063 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89154 indisponível: Expecting value: line 1 column 1 (char 0)
+[Portal das Corridas] sem distâncias, pulando: '2ª Night Run Camanducaia'
+[TCS New York City Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Ticket Sports] inscrição 89226 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89160 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89230 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88970 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 85428 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 85812 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86631 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88113 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] distâncias de 'Happy Birthday Run' obtidas do regulamento
+[Ticket Sports] inscrição 89233 indisponível: Expecting value: line 1 column 1 (char 0)
+[Portal das Corridas] sem distâncias, pulando: 'Desafio Da Torre 2027'
+[Ticket Sports] inscrição 89171 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89217 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89035 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88991 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89013 indisponível: Expecting value: line 1 column 1 (char 0)
 [TCS Sydney Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Ticket Sports] distâncias de 'Corrida De Carnaval 2027' obtidas do regulamento
+[Ticket Sports] inscrição 89228 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88607 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89110 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88744 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88539 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89059 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88415 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88986 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88999 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88889 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88341 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88736 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88569 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88639 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89008 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88933 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89082 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89332 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89093 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87586 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88734 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88645 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89038 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89303 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88750 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88277 indisponível: Expecting value: line 1 column 1 (char 0)[Ticket Sports] inscrição 89266 indisponível: Expecting value: line 1 column 1 (char 0)
+
+[Ticket Sports] inscrição 88823 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88508 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88804 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89292 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87971 indisponível: Expecting value: line 1 column 1 (char 0)
 [Prague Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Ticket Sports] inscrição 88692 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87981 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87805 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88934 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88107 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88347 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88506 indisponível: Expecting value: line 1 column 1 (char 0)
+[Portal das Corridas] 20 corridas encontradas
+[Ticket Sports] inscrição 88546 indisponível: Expecting value: line 1 column 1 (char 0)
 [Stockholm Marathon] erro ao buscar pÃ¡gina: www.stockholmmarathon.se bloqueado (403)
 [Stockholm Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Ticket Sports] inscrição 88922 indisponível: Expecting value: line 1 column 1 (char 0)
 [Dublin City Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Ticket Sports] inscrição 89031 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89244 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88793 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89302 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89006 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89340 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89253 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88615 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89243 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88996 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89282 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89197 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89117 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88887 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88708 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89055 indisponível: Expecting value: line 1 column 1 (char 0)
 [Athens Classic Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Ticket Sports] distâncias de 'Vikings Run 2027' obtidas do regulamento
-[Portal das Corridas] 25 corridas encontradas
+[Ticket Sports] inscrição 88275 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88828 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89323 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89224 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88854 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89120 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88788 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88725 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88081 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89219 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88898 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89205 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89067 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89218 indisponível: Expecting value: line 1 column 1 (char 0)
 [Valencia Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Ticket Sports] distâncias de 'Treinão Coração Em Movimento' obtidas do regulamento
+[Ticket Sports] inscrição 88638 indisponível: Expecting value: line 1 column 1 (char 0)
 [Comrades Marathon] não foi possível extrair data/distância/chegada da página
+[Ticket Sports] inscrição 88995 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88891 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88978 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89076 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88943 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87289 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89150 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89286 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88578 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88485 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88897 indisponível: Expecting value: line 1 column 1 (char 0)
+[Paris Marathon] erro ao buscar pÃ¡gina: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.schneiderelectricparismarathon.com'. (_ssl.c:1011)
+[Ticket Sports] inscrição 88989 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89234 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89203 indisponível: Expecting value: line 1 column 1 (char 0)
 [Great North Run] nenhuma ediÃ§Ã£o futura identificada
+[Ticket Sports] inscrição 89084 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88514 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88880 indisponível: Expecting value: line 1 column 1 (char 0)[Ticket Sports] inscrição 88981 indisponível: Expecting value: line 1 column 1 (char 0)
+
 [Cardiff Half Marathon] erro ao buscar pÃ¡gina: www.cardiffhalfmarathon.co.uk bloqueado (403)
 [Cardiff Half Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Paris Marathon] erro ao buscar pÃ¡gina: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.schneiderelectricparismarathon.com'. (_ssl.c:1011)
-[RunSignup] API response keys: ['races']
-[RunSignup] total_results: ?
-[RunSignup] página 1: 250 corridas
+[Ticket Sports] inscrição 88598 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88883 indisponível: Expecting value: line 1 column 1 (char 0)
 [Ativo] erro ao buscar API: The read operation timed out
-[Minhas Inscrições] 69 corridas encontradas
-[RunSignup] página 2: 250 corridas
-[Ticket Sports] distâncias de 'Videira Wine Run 2027' obtidas do regulamento
-[Race Roster] 'running': 205 upcoming de 2000
-[RunSignup] página 3: 250 corridas
-[Ticket Sports] distâncias de 'Happy Birthday Run' obtidas do regulamento
-[RunSignup] página 4: 250 corridas
-[RunSignup] 1000 corridas brutas no total
-[RunSignup] 853 corridas válidas (147 ignoradas)
-[Race Roster] 'marathon': 161 upcoming de 2000
-[World's Marathons] 7270 eventos no sitemap; buscando todos
-[Ticket Sports] distâncias de 'Corrida De Carnaval 2027' obtidas do regulamento
-[Race Roster] '5k': 156 upcoming de 2000
-[Runner Brasil] 11 corridas encontradas
-[Race Roster] '10k': 114 upcoming de 1000
-[Race Roster] 'half marathon': 49 upcoming de 300
-[Race Roster] 'trail run': 117 upcoming de 2000
-[Race Roster] 6710 eventos únicos após dedup
-[Race Roster] 343 corridas válidas (6367 ignoradas)
-[Asdeporte] sem distâncias de corrida, pulando: 'Iztaccíhuatl : Refugio De Los 100 - 19 De Diciembre 2026'
-[Asdeporte] sem distâncias de corrida, pulando: 'Hibryd Race Challenge 2026'
-[Asdeporte] sem distâncias de corrida, pulando: 'Iztaccíhuatl: Sendero Alpino - 9 De Enero 2027'
-[Asdeporte] sem distâncias de corrida, pulando: 'Hike Mariposa Monarca - 10-Enero-2027'
-[Asdeporte] página 1/5: 16 evento(s)
-[Asdeporte] sem distâncias de corrida, pulando: 'Cumbre Volcán La Malinche - 16-Enero-2027'
-[Asdeporte] sem distâncias de corrida, pulando: 'Iztaccíhuatl : Refugio De Los 100 - 23 De Enero 2027'
-[Asdeporte] sem distâncias de corrida, pulando: 'Érase Una Vez - Carrera Virtual 5K & 10K'
-[Asdeporte] página 2/5: 16 evento(s)
-[Asdeporte] sem distâncias de corrida, pulando: 'Carrera Kid’S Del Golfo 2027'
-[Asdeporte] página 3/5: 16 evento(s)
-[Asdeporte] sem distâncias de corrida, pulando: 'The Humanland Run 12Hrs 2027'
-[Asdeporte] página 4/5: 16 evento(s)
-[Asdeporte] página 5/5: 9 evento(s)
-[Asdeporte] 73 evento(s) no catálogo → 38 corrida(s)
-[Carreras México] 14 evento(s) no calendário, 12 de corrida
-[Ticket Sports] distâncias de 'Treinão Coração Em Movimento' obtidas do regulamento
-[Carreras México] 12 corridas encontradas
+[Ticket Sports] inscrição 89125 indisponível: Expecting value: line 1 column 1 (char 0)
 [Ticket Sports] distâncias de 'Corrida Turística De Lindóia' obtidas do regulamento
-[Atletis] 31 corridas encontradas
+[Ticket Sports] inscrição 89054 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89307 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89151 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89289 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88679 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89138 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88375 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89321 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89201 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89358 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88847 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88584 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88976 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87269 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88090 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88693 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88397 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88892 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89074 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86883 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89248 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89225 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89284 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88532 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88795 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89312 indisponível: Expecting value: line 1 column 1 (char 0)
 Ignoring wrong pointing object 6 0 (offset 0)
 Ignoring wrong pointing object 10 0 (offset 0)
 Ignoring wrong pointing object 12 0 (offset 0)
@@ -110,45 +371,351 @@ Ignoring wrong pointing object 21 0 (offset 0)
 Ignoring wrong pointing object 27 0 (offset 0)
 Ignoring wrong pointing object 38 0 (offset 0)
 Ignoring wrong pointing object 40 0 (offset 0)
+[Ticket Sports] inscrição 88856 indisponível: Expecting value: line 1 column 1 (char 0)
+[Race Roster] 'running': 19 upcoming de 500
 [Ticket Sports] distâncias de '2ª Invictas Run' obtidas do regulamento
-[Largada Esportiva] HTTP https://largadaesportiva.com.br/eventos: timed out
-[Finishers] 4826 eventos road (de 11897 provas) no Typesense
-[Finishers] buscando horário de 4476 eventos novos ou sem horário em cache (buildId=vwIWF9T6gaJEdl_6yJitq)
+[Ticket Sports] inscrição 89353 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88318 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87146 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88798 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89333 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88814 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89088 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89022 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89048 indisponível: Expecting value: line 1 column 1 (char 0)
+[RunSignup] API response keys: ['races']
+[RunSignup] total_results: ?
+[RunSignup] página 1: 250 corridas
+[Ticket Sports] inscrição 88594 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89202 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89139 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88936 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86866 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89349 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89213 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86461 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88944 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89155 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88400 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88901 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87550 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89348 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88616 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89052 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89200 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88774 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87544 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89279 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89070 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86458 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87344 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89258 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88188 indisponível: Expecting value: line 1 column 1 (char 0)
+[RunSignup] página 2: 250 corridas
+[Ticket Sports] inscrição 88967 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89247 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88990 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88585 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89077 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88249 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89262 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88992 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88899 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89146 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89102 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87054 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87707 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88566 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87776 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88319 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88861 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87035 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88742 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88969 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88053 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89078 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86852 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88460 indisponível: Expecting value: line 1 column 1 (char 0)
+[Race Roster] 'marathon': 142 upcoming de 2000
+[Ticket Sports] inscrição 88835 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88657 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89112 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89181 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89281 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88907 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88148 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88786 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89212 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88819 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88842 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88724 indisponível: Expecting value: line 1 column 1 (char 0)
+[Race Roster] '5k': 16 upcoming de 400
 [Ticket Sports] distâncias de 'Corrida Do Chaves 2027 - Etapa SP' obtidas do regulamento
-[Correr Brasília] proxy chain falhou: [Errno -9] Address family for hostname not supported; tentando Playwright...
-[Largada Esportiva] HTTP https://largadaesportiva.com.br/corridas: timed out
+[Ticket Sports] inscrição 88946 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88801 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89293 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89354 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86808 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89341 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89161 indisponível: Expecting value: line 1 column 1 (char 0)
+[RunSignup] página 3: 250 corridas
+[Ticket Sports] inscrição 89010 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89306 indisponível: Expecting value: line 1 column 1 (char 0)
+[Race Roster] '10k': 11 upcoming de 300
+[Ticket Sports] inscrição 89011 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88637 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88905 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87706 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89336 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87212 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88810 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88862 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89347 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89045 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88868 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89026 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88199 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88564 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87392 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88848 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88997 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88213 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87178 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86973 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87181 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89276 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89030 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88458 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89318 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89023 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88646 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89237 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89344 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88884 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88723 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89280 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88557 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87119 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89319 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87396 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88057 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89064 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88340 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88731 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89037 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88599 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88204 indisponível: Expecting value: line 1 column 1 (char 0)
+[RunSignup] página 4: 250 corridas
+[Ticket Sports] inscrição 89291 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88983 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88123 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88464 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 86759 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89000 indisponível: Expecting value: line 1 column 1 (char 0)
+[RunSignup] 1000 corridas brutas no total
+[RunSignup] 853 corridas válidas (147 ignoradas)
+[Ticket Sports] inscrição 89028 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88972 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87293 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87603 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89275 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89091 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89209 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88799 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88859 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88927 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87264 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89355 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89009 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88732 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89159 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89149 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87485 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89092 indisponível: Expecting value: line 1 column 1 (char 0)
+[Race Roster] 'half marathon': 142 upcoming de 2000
+[Ticket Sports] inscrição 87973 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88966 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88878 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88549 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88328 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87531 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88879 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88740 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89075 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87617 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88885 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89193 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88478 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87777 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88256 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88543 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88151 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88916 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89083 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89065 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88870 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88389 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87895 indisponível: Expecting value: line 1 column 1 (char 0)
+[Minhas Inscrições] 69 corridas encontradas
+[Ticket Sports] inscrição 88586 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89313 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89239 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89335 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89322 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88312 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89231 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87893 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89049 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89285 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88915 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87879 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89339 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89278 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88060 indisponível: Expecting value: line 1 column 1 (char 0)
+[World's Marathons] 7270 eventos no sitemap; buscando todos
+[Ticket Sports] inscrição 87938 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89260 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88960 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88129 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88738 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88530 indisponível: Expecting value: line 1 column 1 (char 0)[Ticket Sports] inscrição 89145 indisponível: Expecting value: line 1 column 1 (char 0)
+
+[Ticket Sports] inscrição 87987 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88602 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88853 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89144 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89142 indisponível: Expecting value: line 1 column 1 (char 0)
+[Runner Brasil] 11 corridas encontradas
+[Ticket Sports] inscrição 89025 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88251 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88278 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89003 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89001 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89115 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89047 indisponível: Expecting value: line 1 column 1 (char 0)
+[Race Roster] 'trail run': 105 upcoming de 2000
+[Race Roster] 4853 eventos únicos após dedup
+[Race Roster] 225 corridas válidas (4628 ignoradas)
+[Ticket Sports] inscrição 88676 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89015 indisponível: Expecting value: line 1 column 1 (char 0)[Ticket Sports] inscrição 88850 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88783 indisponível: Expecting value: line 1 column 1 (char 0)
+
+[Ticket Sports] inscrição 89288 indisponível: Expecting value: line 1 column 1 (char 0)
+[Asdeporte] sem distâncias de corrida, pulando: 'Iztaccíhuatl : Refugio De Los 100 - 19 De Diciembre 2026'
+[Asdeporte] sem distâncias de corrida, pulando: 'Hibryd Race Challenge 2026'
+[Asdeporte] sem distâncias de corrida, pulando: 'Iztaccíhuatl: Sendero Alpino - 9 De Enero 2027'
+[Asdeporte] sem distâncias de corrida, pulando: 'Hike Mariposa Monarca - 10-Enero-2027'
+[Asdeporte] página 1/5: 16 evento(s)
+[Ticket Sports] inscrição 88324 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 87489 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89299 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88909 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88611 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89100 indisponível: Expecting value: line 1 column 1 (char 0)
+[Asdeporte] sem distâncias de corrida, pulando: 'Cumbre Volcán La Malinche - 16-Enero-2027'
+[Asdeporte] sem distâncias de corrida, pulando: 'Iztaccíhuatl : Refugio De Los 100 - 23 De Enero 2027'
+[Asdeporte] sem distâncias de corrida, pulando: 'Érase Una Vez - Carrera Virtual 5K & 10K'
+[Asdeporte] página 2/5: 16 evento(s)
+[Ticket Sports] inscrição 88820 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89210 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89066 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88561 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89132 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89036 indisponível: Expecting value: line 1 column 1 (char 0)
+[Asdeporte] sem distâncias de corrida, pulando: 'Carrera Kid’S Del Golfo 2027'
+[Asdeporte] página 3/5: 16 evento(s)
+[Ticket Sports] inscrição 89081 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88792 indisponível: Expecting value: line 1 column 1 (char 0)[Ticket Sports] inscrição 89269 indisponível: Expecting value: line 1 column 1 (char 0)
+
+[Asdeporte] sem distâncias de corrida, pulando: 'The Humanland Run 12Hrs 2027'
+[Asdeporte] página 4/5: 16 evento(s)
+[Ticket Sports] inscrição 88920 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88126 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89069 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88980 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88851 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88758 indisponível: Expecting value: line 1 column 1 (char 0)
+[Asdeporte] página 5/5: 9 evento(s)
+[Asdeporte] 73 evento(s) no catálogo → 38 corrida(s)
+[Ticket Sports] inscrição 88935 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88918 indisponível: Expecting value: line 1 column 1 (char 0)
+[Carreras México] 14 evento(s) no calendário, 12 de corrida
+[Ticket Sports] inscrição 89241 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89143 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88982 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88896 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89270 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89186 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 88993 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] inscrição 89211 indisponível: Expecting value: line 1 column 1 (char 0)
+[Ticket Sports] pulando 'Night Run Tietê' (sem distâncias)
+[Ticket Sports] pulando '3ª Circuito Alpha Barueri' (sem distâncias)
+[Ticket Sports] pulando '3ª Circuito Alpha Barueri Edição Especial' (sem distâncias)
+[Ticket Sports] pulando '1ª Natal Run' (sem distâncias)
+[Ticket Sports] pulando 'Corrida Celebra Réveillon' (sem distâncias)
+[Ticket Sports] pulando 'Alphaville Run' (sem distâncias)
 [Ticket Sports] pulando 'Turbo Kids Run' (sem distâncias)
 [Ticket Sports] pulando '101ª Corrida Internacional De São Silvestre' (sem distâncias)
 [Ticket Sports] pulando 'Registro De Treinadores De Santa Catarina 2026' (sem distâncias)
+[Ticket Sports] pulando '1ª Corrida Do Verde' (sem distâncias)
+[Ticket Sports] pulando '1ª Corrida Celebra 2027' (sem distâncias)
 [Ticket Sports] pulando 'Sun Ultra' (sem distâncias)
 [Ticket Sports] pulando 'Corridinha Kids Rock Running - Obstacle Race 2027' (sem distâncias)
 [Ticket Sports] pulando 'Festa Dos Premiados - 2027' (sem distâncias)
+[Ticket Sports] pulando 'Eu Estive Aqui Run' (sem distâncias)
+[Ticket Sports] pulando 'Heroes Race Extrabom - Praia Da Costa-Es' (sem distâncias)
+[Ticket Sports] pulando 'Eco Run Club' (sem distâncias)
 [Ticket Sports] pulando 'Andar Com Fé, Eu Vou!' (sem distâncias)
 [Ticket Sports] pulando 'Brasil Kids Run - Shopping Plaza Rio Das Ostras' (sem distâncias)
+[Ticket Sports] pulando 'Corrida E Samba - Parque De Madureira - Carnaval' (sem distâncias)
 [Ticket Sports] pulando 'Corredor Conceito 2027' (sem distâncias)
 [Ticket Sports] pulando 'Caranguejoman - 1ª Etapa - Season 2027' (sem distâncias)
+[Ticket Sports] pulando 'Super Action 2027 Combo 5 Etapas' (sem distâncias)
+[Ticket Sports] pulando 'Super Action Indaiatuba 2027' (sem distâncias)
+[Ticket Sports] pulando 'Super Run Indaiatuba 2027 - Nova York' (sem distâncias)
+[Ticket Sports] pulando 'Corrida De Carnaval Beira-Mar De São José - 5 Km' (sem distâncias)
 [Ticket Sports] pulando 'Circuito De Corridas Pague Menos 2027 - Combo Todas As Etapas' (sem distâncias)
+[Ticket Sports] pulando 'Intimistas Run Fest By Rio Open' (sem distâncias)
 [Ticket Sports] pulando 'Connect 2027' (sem distâncias)
 [Ticket Sports] pulando 'Spinnation 3ª Edição' (sem distâncias)
+[Ticket Sports] pulando 'Kr Chopp Run' (sem distâncias)
 [Ticket Sports] pulando 'Blue Series 2027 Combo 4 Etapas' (sem distâncias)
 [Ticket Sports] pulando 'Ôxe Triatlo Long Distance Maceió' (sem distâncias)
 [Ticket Sports] pulando 'Ôxe Triatlo 10ª Temporada Pacotes De Inscrições 2027' (sem distâncias)
 [Ticket Sports] pulando 'Brasil Kids Run - Botafogo Praia Shopping' (sem distâncias)
+[Ticket Sports] pulando 'Corrida Granado Pink São Paulo 2027' (sem distâncias)
 [Ticket Sports] pulando 'Sun Ultra - Saquarema 2027' (sem distâncias)
+[Ticket Sports] pulando '10 Milhas Alagoas 2027' (sem distâncias)
 [Ticket Sports] pulando 'Copa Nordeste E Circuito Brasileiro Longa Distância 2027 - Etapa Salvador' (sem distâncias)
+[Ticket Sports] pulando 'Megarace - Corrida Com Obstáculos 2027 - 1ª Etapa Estrela' (sem distâncias)
+[Ticket Sports] pulando 'Hoka Speed Run 2027 - Brasilia' (sem distâncias)
 [Ticket Sports] pulando 'Blue Long Distance Abril 2027' (sem distâncias)
+[Ticket Sports] pulando '2ª Corrida Ômega Run 5Km E Canicross Santos 2027' (sem distâncias)
 [Ticket Sports] pulando 'Tri-Versão' (sem distâncias)
 [Ticket Sports] pulando 'Ôxe Triatlo Aracaju' (sem distâncias)
 [Ticket Sports] pulando 'Corrida Kids Caça Às Medalhas' (sem distâncias)
+[Ticket Sports] pulando 'Cani X' (sem distâncias)
 [Ticket Sports] pulando 'Desafio Da Floresta Kids' (sem distâncias)
 [Ticket Sports] pulando 'Ôxe Triatlo João Pessoa' (sem distâncias)
 [Ticket Sports] pulando '12ª Corridinha Turistica De Piracicaba' (sem distâncias)
-[Ticket Sports] pulando 'Srb Paraty 2027' (sem distâncias)
+[Ticket Sports] pulando 'Nuts Trail Run' (sem distâncias)
+[Ticket Sports] pulando 'Hoka Speed Run 2027 - São Paulo' (sem distâncias)
+[Ticket Sports] pulando 'Hoka Speed Run 2027 - Salvador' (sem distâncias)
+[Ticket Sports] pulando 'Trun Pass 2027' (sem distâncias)
 [Ticket Sports] pulando 'Ôxe Triatlo Natal' (sem distâncias)
 [Ticket Sports] pulando 'Iron Biker Kids 2027' (sem distâncias)
+[Ticket Sports] pulando 'Hoka Speed Run 2027 - Rio De Janeiro' (sem distâncias)
+[Ticket Sports] pulando 'Corrida Meia Da Conceição 2027' (sem distâncias)
 [Ticket Sports] pulando 'Ôxe Triatlo Maceió' (sem distâncias)
 [Ticket Sports] pulando 'AP - Federação Amapaense De Triahtlon - Featri - Registro Federativo - 2027' (sem distâncias)
-[Ticket Sports] 507 corridas encontradas
+[Ticket Sports] 478 corridas encontradas
+[Carreras México] 12 corridas encontradas
+[Atletis] 31 corridas encontradas
+[Largada Esportiva] HTTP https://largadaesportiva.com.br/eventos: timed out
+[Finishers] 4826 eventos road (de 11897 provas) no Typesense
+[Finishers] buscando horário de 4476 eventos novos ou sem horário em cache (buildId=vwIWF9T6gaJEdl_6yJitq)
+[Correr Brasília] proxy chain falhou: [Errno -9] Address family for hostname not supported; tentando Playwright...
+[Largada Esportiva] HTTP https://largadaesportiva.com.br/corridas: timed out
 [Bora Correr] 11 corridas encontradas
 [Volta do Lago] Correr Brasília proxy chain falhou: [Errno -9] Address family for hostname not supported; tentando Playwright...
 [playwright] https://correrbrasilia.com.br/calendario/: Page.goto: Timeout 30000ms exceeded.
@@ -161,19 +728,19 @@ Call log:
   - navigating to "https://correrbrasilia.com.br/calendario/", waiting until "domcontentloaded"
 
 [Volta do Lago] Correr Brasília erro: todos os métodos falharam para https://correrbrasilia.com.br/calendario/
-[US Road Running] 670 corridas encontradas
 [Largada Esportiva] HTTP https://largadaesportiva.com.br/calendario: timed out
-[Volta do Lago] Largada Esportiva proxy chain falhou: timed out; tentando Playwright...
 [Finishers] 4797 corridas encontradas
+[Volta do Lago] Largada Esportiva proxy chain falhou: timed out; tentando Playwright...
+[US Road Running] 670 corridas encontradas
 [playwright] https://largadaesportiva.com.br/api/Events: Page.goto: Timeout 30000ms exceeded.
 Call log:
   - navigating to "https://largadaesportiva.com.br/api/Events", waiting until "domcontentloaded"
 
 [Volta do Lago] evento não encontrado em nenhuma plataforma
-[World's Marathons] 1217 corridas encontradas
 [Largada Esportiva] HTTP https://largadaesportiva.com.br/corridas-de-rua: timed out
-[Tênis Certo] 171 corrida(s) encontrada(s)
+[World's Marathons] 1221 corridas encontradas
 [Largada Esportiva] HTTP https://largadaesportiva.com.br: timed out
+[Tênis Certo] 171 corrida(s) encontrada(s)
 [Largada Esportiva] Playwright https://largadaesportiva.com.br/eventos: Page.goto: Timeout 30000ms exceeded.
 Call log:
   - navigating to "https://largadaesportiva.com.br/eventos", waiting until "domcontentloaded"
@@ -182,6 +749,7 @@ Call log:
 Call log:
   - navigating to "https://largadaesportiva.com.br/corridas", waiting until "domcontentloaded"
 
+[Corridas Brasil] 1245 corridas encontradas
 [Largada Esportiva] Playwright https://largadaesportiva.com.br/calendario: Page.goto: Timeout 30000ms exceeded.
 Call log:
   - navigating to "https://largadaesportiva.com.br/calendario", waiting until "domcontentloaded"
@@ -190,28 +758,27 @@ Call log:
 Call log:
   - navigating to "https://largadaesportiva.com.br/corridas-de-rua", waiting until "domcontentloaded"
 
-[Corridas Brasil] 1245 corridas encontradas
 [Largada Esportiva] Playwright https://largadaesportiva.com.br: Page.goto: Timeout 30000ms exceeded.
 Call log:
   - navigating to "https://largadaesportiva.com.br/", waiting until "domcontentloaded"
 
 [Largada Esportiva] 0 corridas encontradas
-[main] 10203 registros coletados (antes do merge)
-[main] 10097 registros após validação
+[main] 10055 registros coletados (antes do merge)
+[main] 9950 registros após validação
 [merger] 4 URL(s) detected as overused inscription links (treating as generic): ['https://tenis.cc/47kvapy', 'https://tenis.cc/4cw9ssp', 'https://tenis.cc/4rl2bqc', 'https://tenis.cc/villalobosiii']
-[main] 9374 corridas após merge
-[main] verificando links de 2583 evento(s) não encontrado(s) no scrape (limite 900.0s)...
-[main] recheck de links: 2571 resgatado(s), 0 removido(s), 0 adiado(s) para a próxima execução
-[main] 13532 corridas após reconciliação
-[main] 13532 corridas após dedup final
+[main] 9251 corridas após merge
+[main] verificando links de 2716 evento(s) não encontrado(s) no scrape (limite 900.0s)...
+[main] recheck de links: 2714 resgatado(s), 0 removido(s), 0 adiado(s) para a próxima execução
+[main] 13540 corridas após reconciliação
+[main] 13540 corridas após dedup final
 [geo] limite de tempo (Nominatim/execução) atingido — adiando resoluções restantes para a próxima execução
 [main] 68 estado(s) resolvido(s) pelo geo cache
 [main] AVISO: 2371 evento(s) removido(s) por localização inválida:
   • tokyo-marathon_jp_2027 (pais=JP, estado vazio)
   • copenhagen-marathon_dk_2027 (pais=DK, estado vazio)
   • tcs-amsterdam-marathon_nl_2027 (pais=NL, estado vazio)
-  • edinburgh-marathon-festival_gb_2027 (pais=GB, estado vazio)
   • schneider-electric-paris-marathon_fr_2027 (pais=FR, estado vazio)
+  • edinburgh-marathon-festival_gb_2027 (pais=GB, estado vazio)
   • ts_89132 (pais=FR, estado vazio)
   • finishers_f52701df-0335-49b0-90c3-9c16d81a63d0 (pais='RE' sem locations JSON)
   • finishers_7a56d9d1-7365-45a1-8be2-4a0e9b39c2fa (pais=FR, estado vazio)
@@ -231,4 +798,4 @@ Call log:
 [selos] Wikidata indisponível — usando cache de majors: query.wikidata.org bloqueado (403)
 [selos] 7 Majors do Wikidata: ['Berlin Marathon', 'Boston Marathon', 'Chicago Marathon', 'London Marathon', 'New York City Marathon', 'Sydney Marathon', 'Tokyo Marathon']
 [selos] World Athletics indisponível — selos preservados do run anterior: __NEXT_DATA__ não encontrado
-[main] 11161 corridas salvas em /home/runner/work/corridas/corridas/data/corridas.json
+[main] 11169 corridas salvas em /home/runner/work/corridas/corridas/data/corridas.json
