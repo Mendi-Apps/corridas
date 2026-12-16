@@ -6,8 +6,14 @@ a label becomes a running distance — or doesn't (walks, kids races, swims,
 kit/athlete-group labels) — and when the options are complete enough to
 replace the distances read from the event's free-text description.
 """
+import pytest
+
 from scraper.models import Distancia
-from scraper.sources.ticket_sports import (
+
+# The scraper's own deps (httpx, bs4) are only installed in the scraper env.
+pytest.importorskip("httpx")
+pytest.importorskip("bs4")
+from scraper.sources.ticket_sports import (  # noqa: E402
     FONTE_INSCRICAO,
     _choose_distances,
     _distancias_das_opcoes,
