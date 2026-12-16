@@ -149,6 +149,17 @@ def _parse_dist_str(s: str) -> "float | str | None":
     return None
 
 
+FONTE_API = "raceroster_api"
+
+
+def _has_structured_distances(ev: dict) -> bool:
+    """True when the API's own ``distances``/sub-event fields gave a distance
+    (not the name-based marathon/half guess)."""
+    raws = [r for r in (ev.get("distances") or []) if isinstance(r, str)]
+    raws += [sub.get("distance") or "" for sub in (ev.get("subEvents") or []) if isinstance(sub, dict)]
+    return any(_parse_dist_str(r) is not None for r in raws if r)
+
+
 def _parse_distances(ev: dict) -> list[Distancia]:
     seen: set = set()
     result: list[Distancia] = []
@@ -283,6 +294,7 @@ def _parse_event(ev: dict, today: str, end_date: str) -> "Corrida | None":
         estado=estado,
         pais=pais,
         distancias=distancias,
+        distancias_fonte=FONTE_API if _has_structured_distances(ev) else None,
         imagem_url=image,
         inscricoes_abertas=None,
         periodo_inscricao=None,

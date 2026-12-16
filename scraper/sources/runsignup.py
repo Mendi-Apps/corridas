@@ -77,6 +77,9 @@ _NON_RUNNING = re.compile(
 # ---------------------------------------------------------------------------
 # HTML fallback — parses /Races listing when the REST API is WAF-blocked
 # ---------------------------------------------------------------------------
+FONTE_EVENTOS = "runsignup_eventos"
+
+
 def _parse_html_date(raw: str) -> str | None:
     """Parse RunSignup HTML card date: 'Sat 5/16/26' → '2026-05-16'."""
     m = _HTML_DATE_RE.search(raw)
@@ -533,6 +536,9 @@ def _parse_race(race: dict, today: str) -> Corrida | None:
         estado=estado,
         pais=pais,
         distancias=distancias,
+        # The race's registration events (API) — authoritative; the merger
+        # lets them replace free-text distances from other sources.
+        distancias_fonte=FONTE_EVENTOS,
         imagem_url=image,
         inscricoes_abertas=None,
         periodo_inscricao=None,
