@@ -1,0 +1,81 @@
+{
+ "signUpDeadLine": "06/01/2027",
+ "regulationDocument": "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/86407/abab8f0f85a34d02932915e6d5b9e850639208050415746173.pdf",
+ "hasKitInfo": false,
+ "hasPlacing": false,
+ "idOrganizer": 0,
+ "modalities": null,
+ "moreEvents": [],
+ "contactOrganizerIsEnabled": false,
+ "eventContents": [
+  {
+   "title": "SOBRE O EVENTO",
+   "description": "<div>📅 Data: 10 de Janeiro de 2027<br />📍 Cidade: Brasília/DF<br />🗺️ Local (largada/chegada e percurso): Esplanada dos Ministérios<br />👥 Evento aberto a pessoas de ambos os sexos<br />🌦️ Realização em qualquer condição climática<br />🏁 Modalidades e distâncias:<br />- 10 km (corrida)<br />- 5 km (corrida)<br />- 5 km (caminhada)<br />⏱️ Tempo máximo do evento: 2h30<br />🚑 Haverá ambulância e atendimento emergencial; continuidade do atendimento pela rede pública após remoção<br />🎒 Guarda-volumes: disponível como cortesia (não recomendado deixar objetos de valor)</div>"
+  },
+  {
+   "title": "PERCURSO",
+   "description": "<div>🗺️ Percurso: a divulgar em www.circuitocaixa.com<br />⏰ Horários de largada (sujeitos a ajustes via sistema de som no local):<br />- 06:50 – Paratletas (5 km e 10 km) – pelotão único<br />- 06:55 – Elite (10 km feminino e masculino) – pelotão único<br />- 07:00 – Demais categorias (10 km, 5 km e caminhada) – pelotão único<br /><br />🏷️ Categorias:<br />- 🥇 Elite (somente 10 km): para atletas com índices técnicos mínimos em provas oficiais, com comprovação dos últimos 12 meses em no mínimo 2 eventos, além de registro CBAt ou federação estadual.<br />  📌 Índices referenciais:<br />  • Masculino: 10 km 33 min | Meia 1h10 | Maratona 2h18<br />  • Feminino: 10 km 37 min | Meia 1h20 | Maratona 2h50<br />  ✉️ Solicitação de elite (isenção): enviar documentação para contato@circuitocaixa.com até 10 dias corridos antes do evento.<br />- 🎽 Faixa Etária (10 km e 5 km): para atletas que não se enquadram na Elite. Idade considerada em 31/12/2026.<br />- 🏦 Economiário (10 km e 5 km): colaboradores CAIXA, com regras e premiação próprias.<br />- 🚶 Caminhada (5 km): sem aferição de tempo e sem premiação (apenas medalha de participação). Idade mínima 12 anos.<br />- ♿ Paratletas (PCD): conforme regras do CPB (Norma 07 – Anexo II). Premiação específica para 3 primeiros (masc/fem) nos 5 km e 10 km, sem subdivisão por classe. Solicitação via contato@circuitocaixa.com com laudo e dados do atleta.</div>"
+  },
+  {
+   "title": "INSCRIÇÕES",
+   "description": "<div>📝 Inscrições: exclusivamente em www.circuitocaixa.com<br />⛔ A organização pode encerrar inscrições sem aviso ao atingir o limite.<br /><br />💰 Valores:<br />- 🎽 Kit CAIXA – R$ 99,00 (até o encerramento das inscrições da etapa)<br />- 🎟️ Kit Popular – R$ 59,00 (até o encerramento das inscrições da etapa)<br /><br />🏷️ Descontos:<br />- 👵👴 60+ (idosos): 50% (garantido por lei; não cumulativo)<br />- 💳 Cliente CAIXA pagando com Cartão de Crédito CAIXA: 20% de desconto<br />- 🏦 Economiários (colaboradores CAIXA): 50% de desconto com código funcional e comprovação na retirada do kit (carteira funcional). Sem comprovação, paga a diferença no local.<br />- ♿ Paratletas (PCD): 20 cortesias (isenção). Após isso, 50% de desconto conforme lote vigente (mediante solicitação e envio de laudo/dados para contato@circuitocaixa.com).</div>"
+  },
+  {
+   "title": "ENTREGA DE KITS",
+   "description": "<div>🎒 Kits do atleta (inclusos):<br />- 🎽 Kit CAIXA: número de peito (obrigatório e intransferível), chip de cronometragem, camiseta do evento, sacola, medalha de participação (pós-prova)<br />- 🎟️ Kit Popular: número de peito (obrigatório e intransferível), chip de cronometragem, medalha de participação (não inclui camiseta e sacola)<br />👕 Camiseta: tamanho escolhido na inscrição, sem troca.<br /><br />📦 Retirada de kits:<br />📅 08/01 - Sexta das 10h às 20h<br />📅 09/01 - Sábado das 10h às 18h<br />📍 Local: Centauro Shopping Pátio Brasil - Q SCS, Quadra 07, Bloco A, S/N – Lojas 2P Parte Loja P201<br />🚫 Não haverá entrega no dia da prova e nem após.<br /><br />🪪 Documentos necessários:<br />- Retirada pelo atleta: documento original com foto + protocolo/QR Code recebido por e-mail após confirmação<br />- Retirada por terceiros: documento original com foto do terceiro + cópia simples do documento do atleta + protocolo/QR Code do atleta<br />⛔ Sem documentação: não retira e não participa.</div>"
+  },
+  {
+   "title": "PREMIAÇÃO",
+   "description": "<div>🏅 Medalha de participação: todos que concluírem dentro do tempo máximo recebem. <br /> <br />🥇 7.1 Premiação Elite (somente 10 km) – Troféu + dinheiro (M/F): <br />• 1º lugar: R$ 2.000,00 🏆 <br />• 2º lugar: R$ 1.500,00 🏆 <br />• 3º lugar: R$ 1.000,00 🏆 <br />📌 Pagamento após homologação oficial (Federação/CBAt). Tributos e encargos são de responsabilidade do atleta premiado. <br /> <br />🎯 7.2 Premiação Faixa Etária (5 km e 10 km): Top 3 (1º, 2º, 3º) por faixa etária – masculino e feminino – recebem Medalha TOP 3 🥉🥈🥇 <br />• 5 km (14+): 14–19, 20–24, 25–29, 30–34, 35–39, 40–44, 45–49, 50–54, 55–59, 60–64, 65–69, 70+ <br />• 10 km (18+): 16–19, 20–24, 25–29, 30–34, 35–39, 40–44, 45–49, 50–54, 55–59, 60–64, 65–69, 70+ <br /> <br />🏁 7.3 Premiação Geral 5 km: <br />• 3 primeiros geral (M/F): troféus 🏆 <br />• Sem premiação em dinheiro 💰🚫 <br /> <br />🏦 7.4 Economiário: <br />• Classificação geral (3 primeiros M/F) no 5 km e 10 km recebem Medalha TOP 3 🥉🥈🥇 <br /> <br />🎯 7.5 PCD: <br />• Classificação sem divisão por qualquer tipo de categoria (3 primeiros M/F) no 5 km e 10 km recebem Medalha TOP 3 🥉🥈🥇<br /></div>"
+  },
+  {
+   "title": "PROGRAMAÇÃO",
+   "description": "<div>📌 Idade mínima (regras CBAt):<br />- 10 km: mínimo 16 anos (completos até 31/12/2026)<br />- 5 km: mínimo 14 anos (completos até 31/12/2026)<br />- Caminhada 5 km: mínimo 12 anos<br /><br />🔁 Se o atleta não tiver a idade mínima:<br />- Inscrito no 10 km e menor de 16: pode migrar para 5 km ou retirar kit sem número<br />- Inscrito no 5 km e menor de 14: pode participar da caminhada ou retirar kit sem número<br />- 🚫 Não há devolução do valor pago<br /><br />🎽 Número de peito: obrigatório na parte frontal da camiseta; é intransferível<br />🧠 Chip acoplado ao número: não dobrar, recortar ou descolar (risco de não registrar tempo)<br />⏱️ Tempo máximo do evento: 2h30<br />🌦️ Prova realizada em qualquer condição climática<br />♿ Paratletas: participação conforme CPB (Norma 07 – Anexo II)</div>"
+  },
+  {
+   "title": "REGULAMENTO BRASILIA 2026",
+   "description": "<div><a href=\"https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/86407/abab8f0f85a34d02932915e6d5b9e850639208050415746173.pdf\" target=\"_blank\">REGULAMENTO BRASILIA 2026.pdf</a><br /></div>"
+  },
+  {
+   "title": "CURIOSIDADES",
+   "description": "<div>🌐 Site oficial: www.circuitocaixa.com<br />✉️ Contato oficial (dúvidas e solicitações): contato@circuitocaixa.com<br />📌 Informações a divulgar no site: local de largada/chegada, percurso e local de retirada de kits<br />🔊 Avisos no dia: atenção às chamadas do sistema de som para possíveis ajustes de largada</div>"
+  }
+ ],
+ "description": "Confira o evento CIRCUITO DE CORRIDAS CAIXA - ETAPA BRASILIA 2026, organizado por HT Sports Marketing e Consultoria no dia 10/01/2027.",
+ "activityType": "fitness.course",
+ "sharingText": "Dá um olhada neste evento que encontrei no Ticket Sports: CIRCUITO DE CORRIDAS CAIXA - ETAPA BRASILIA 2026 - https://www.ticketsports.com.br/e/CIRCUITO+DE+CORRIDAS+CAIXA+-+ETAPA+BRASILIA+2026-86407",
+ "showRelatedEvents": true,
+ "showEventStore": false,
+ "isSportsWeekParticipant": false,
+ "registrationButtonText": "INSCREVA-SE",
+ "isAcceptingRegistration": true,
+ "paymentMethods": {
+  "cardInstallments": 2,
+  "pI": true,
+  "bankSlip": true
+ },
+ "linkLP": null,
+ "gooleCode": "",
+ "googleCode": "",
+ "pixelFacebook": "",
+ "aPIConversion": null,
+ "hasPlugin": false,
+ "organizer": "HT Sports Marketing e Consultoria",
+ "organizerDocumentNumber": "67563767000108",
+ "organizerEmail": "htsports@htsports.com.br",
+ "date": "10/01/2027",
+ "realDate": "2027-01-10 06:00",
+ "isFavorite": false,
+ "isInCart": false,
+ "address": "Brasília, DF, Brasil",
+ "isVirtualEvent": false,
+ "uri": "https://www.ticketsports.com.br/e/CIRCUITO+DE+CORRIDAS+CAIXA+-+ETAPA+BRASILIA+2026-86407",
+ "hasStay22": true,
+ "hasRavenn": true,
+ "eventId": 86407,
+ "logoImageSource": "https://cdn.ticketsports.com.br/ticketagora/images/thumb/TPWGHOKV4J81W7ARRB7H3PUBJJQFDO7AB1ZQHIMAAM2OPW4BJW.png",
+ "headerImageSource": "https://cdn.ticketsports.com.br/ticketagora/images/JY1QJ3O7XXLEJRD6FJALPPFQ74DBGJOUXKU0LI1PMZXXTTDPKL.png",
+ "title": "CIRCUITO DE CORRIDAS CAIXA - ETAPA BRASILIA 2026",
+ "isSoldOut": false,
+ "status": "Aberto"
+}

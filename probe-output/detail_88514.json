@@ -1,0 +1,98 @@
+{
+ "signUpDeadLine": "21/02/2027",
+ "regulationDocument": "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88514/9c586f4b039a48bc9bb335f87ae33310639280221199326148.pdf",
+ "hasKitInfo": true,
+ "hasPlacing": false,
+ "idOrganizer": 0,
+ "modalities": null,
+ "moreEvents": [
+  {
+   "organizer": "MKS ESPORTES",
+   "organizerDocumentNumber": "04439539000100",
+   "organizerEmail": "atendimento@mksesportes.com.br",
+   "date": "21/03/2027",
+   "realDate": null,
+   "isFavorite": false,
+   "isInCart": false,
+   "address": "Brasília, DF",
+   "isVirtualEvent": false,
+   "uri": "https://www.ticketsports.com.br/e/COPA+BRAS%C3%8DLIA+DE+TRIATHLON++2027+-+ETAPA+1-88527",
+   "hasStay22": false,
+   "hasRavenn": false,
+   "eventId": 88527,
+   "logoImageSource": "https://cdn.ticketsports.com.br/ticketagora/images/thumb/D9BJANPEG5GQB0VEHPSUMJAA76L66LRRNEBL6KWZTBWQNTAB7G.png",
+   "headerImageSource": null,
+   "title": "COPA BRASÍLIA DE TRIATHLON  2027 - ETAPA 1",
+   "isSoldOut": false,
+   "status": "Aberto"
+  }
+ ],
+ "contactOrganizerIsEnabled": false,
+ "eventContents": [
+  {
+   "title": "INFORMAÇÕES GERAIS",
+   "description": "<div><b>MEIA MARATONA DAS PONTES 2027<br /></b>Edição Especial — 20 Anos<br /><br />📍 Informações Gerais<br />Data: 07 de março de 2027<br />Largada: 6h30<br />Local: Orla da Ponte JK — Brasília/DF<br />Distância: 21 km<br /><br />📦 Entrega de Kits<br />04/03 (Quinta): 12h às 19h<br />05/03 (Sexta): 10h às 19h<br />06/03 (Sábado): 10h às 15h<br />Local: A definir.<br /><br /><b>Categoria\tRegras de Retirada<br /></b><br />Próprio atleta apresentar documento oficial de identificação com foto.<br /><br /><b>Terceiros\t</b><br />• Documento oficial com foto da pessoa autorizada.<br />• Cópia do documento do atleta (pode ser foto no celular).<br />• Termo de Autorização preenchido e assinado (ficará retido).<br />Atletas 60+ exclusivamente presenciais pelo próprio atleta. Não será entregue a terceiros.<br /><br />⚠️ Aviso Importante: NÃO haverá entrega de kits, números de peito ou chips no dia da prova, em nenhuma hipótese.<br /></div><hr /><div><br /><b>🏆 Premiação &amp; Medalhas<br /></b>Medalha de Participação: entregue na Tenda de Pós-Prova para quem completar o percurso utilizando corretamente o número de peito e chip.<br />Medalha TOP 100: para as 100 primeiras mulheres e 100 primeiros homens a cruzarem a linha de chegada (por ordem de chegada / tempo bruto).<br />Troféus: para os 5 primeiros colocados gerais (masculino e feminino).<br />Camisa Finisher: para quem adquiriu o Kit FINISHER. A retirada será feita exclusivamente no domingo, na arena do evento (Tenda da Camisa FINISHER), após a prova.<br /></div><div><br /></div><div><br /><b>🔄 Troca de Titularidade &amp; Cancelamento<br /><i>Transferência de Titularidade<br /></i></b>Onde: Exclusivamente pelo site Ticket Sports (Área do Atleta).<br />Prazo: Até 14/02/2027 | Taxa: R$ 30,00.<br />Transferências sem autorização geram desclassificação e impedimento na edição de 2028.<br /><br /><b><i>Cancelamento &amp; Reembolso<br /></i></b>Regra: Reembolso integral se solicitado em até 7 dias úteis após a compra (CDC) e com no mínimo 20 dias de antecedência da prova.<br />Onde: Solicitado diretamente na Área do Atleta no Ticket Sports.<br /><br /><b>👵 Atletas 60+<br /></b>Desconto: 50% de desconto sobre o valor integral (último lote) do kit econômico.<br />Restrição: O desconto não incide sobre produtos adicionais e a retirada do kit é estritamente pessoal.<br /></div>"
+  },
+  {
+   "title": "PROGRAMAÇÃO",
+   "description": "<div><b>📦 Entrega de Kits &amp; Cronograma da Prova<br /></b><br /><i><b>🗓️ Datas e Horários de Retirada<br /></b></i>A entrega dos kits será realizada nos seguintes dias e horários:<br />04/03/2027 (Quinta-feira): 12h às 19h<br />05/03/2027 (Sexta-feira): 10h às 19h<br />06/03/2027 (Sábado): 10h às 15h<br />Local: A definir pela organização.<br /><br /><b>🏃 Dia da Prova<br /></b>Data: 07 de março de 2027 (Domingo)<br />Horário da Largada: 6h30<br />Local de Encontro: Ponte JK — Brasília/DF<br /></div>"
+  },
+  {
+   "title": "REGULAMENTO",
+   "description": "<div><a href=\"https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88514/9c586f4b039a48bc9bb335f87ae33310639280221199326148.pdf\" target=\"_blank\">REGULAMENTO_MEIA_DAS_PONTES_2027.pdf</a><br /></div>"
+  },
+  {
+   "title": "KITS",
+   "description": "\r\n\r\n\r\n  \r\n  \r\n  \r\n  <style>\r\n    :root {\r\n      --primary: #1e3a8a;\r\n      --secondary: #2563eb;\r\n      --accent: #f59e0b;\r\n      --text-dark: #1f2937;\r\n      --bg-light: #f8fafc;\r\n      --border-color: #e2e8f0;\r\n    }\r\n\r\n    body {\r\n      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;\r\n      line-height: 1.6;\r\n      color: var(--text-dark);\r\n      background-color: var(--bg-light);\r\n      margin: 0;\r\n      padding: 20px;\r\n    }\r\n\r\n    .container {\r\n      max-width: 900px;\r\n      margin: 0 auto;\r\n      background: #ffffff;\r\n      padding: 32px;\r\n      border-radius: 12px;\r\n      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);\r\n    }\r\n\r\n    h2 {\r\n      color: var(--primary);\r\n      font-size: 1.5rem;\r\n      border-bottom: 2px solid var(--border-color);\r\n      padding-bottom: 8px;\r\n      margin-top: 32px;\r\n      margin-bottom: 20px;\r\n      display: flex;\r\n      align-items: center;\r\n      gap: 8px;\r\n    }\r\n\r\n    h2:first-of-type {\r\n      margin-top: 0;\r\n    }\r\n\r\n    /* Cards de Kits */\r\n    .kits-grid {\r\n      display: grid;\r\n      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\r\n      gap: 20px;\r\n      margin-bottom: 32px;\r\n    }\r\n\r\n    .kit-card {\r\n      border: 1px solid var(--border-color);\r\n      border-radius: 8px;\r\n      padding: 20px;\r\n      background-color: #fff;\r\n      transition: transform 0.2s ease, box-shadow 0.2s ease;\r\n    }\r\n\r\n    .kit-card:hover {\r\n      transform: translateY(-2px);\r\n      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);\r\n    }\r\n\r\n    .kit-title {\r\n      font-size: 1.2rem;\r\n      font-weight: 700;\r\n      color: var(--secondary);\r\n      margin-top: 0;\r\n      margin-bottom: 12px;\r\n      text-transform: uppercase;\r\n    }\r\n\r\n    .kit-items {\r\n      list-style-type: none;\r\n      padding: 0;\r\n      margin: 0;\r\n    }\r\n\r\n    .kit-items li {\r\n      margin-bottom: 8px;\r\n      padding-left: 20px;\r\n      position: relative;\r\n    }\r\n\r\n    .kit-items li::before {\r\n      content: \"✓\";\r\n      position: absolute;\r\n      left: 0;\r\n      color: #10b981;\r\n      font-weight: bold;\r\n    }\r\n\r\n    /* Tabela de Lotes */\r\n    .table-container {\r\n      overflow-x: auto;\r\n      margin-bottom: 20px;\r\n    }\r\n\r\n    .lotes-table {\r\n      width: 100%;\r\n      border-collapse: collapse;\r\n      text-align: left;\r\n    }\r\n\r\n    .lotes-table th, \r\n    .lotes-table td {\r\n      padding: 12px 16px;\r\n      border-bottom: 1px solid var(--border-color);\r\n    }\r\n\r\n    .lotes-table th {\r\n      background-color: #f1f5f9;\r\n      color: var(--primary);\r\n      font-weight: 600;\r\n    }\r\n\r\n    .lotes-table tr:hover {\r\n      background-color: #f8fafc;\r\n    }\r\n\r\n    .price {\r\n      font-weight: 600;\r\n      color: var(--text-dark);\r\n      white-space: nowrap;\r\n    }\r\n\r\n    /* Alerta */\r\n    .alert-box {\r\n      background-color: #fffbeeb;\r\n      border-left: 4px solid var(--accent);\r\n      padding: 12px 16px;\r\n      border-radius: 4px;\r\n      font-size: 0.9rem;\r\n      color: #78350f;\r\n    }\r\n  </style>\r\n\r\n\r\n\r\n  <div class=\"container\">\r\n    \r\n    \r\n    <h2>🎽 Opções de Kits</h2>\r\n    <div class=\"kits-grid\">\r\n      \r\n      <div class=\"kit-card\">\r\n        <h3 class=\"kit-title\">Kit Econômico</h3>\r\n        <ul class=\"kit-items\">\r\n          <li>Número de peito</li>\r\n          <li>Chip de cronometragem</li>\r\n          <li>Medalha de participação pós-prova (para quem concluir o percurso)   </li><li>           <img alt=\"\" src=\"https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88514/ee2e6ab1735e412e896cc2d80462dc19639281123604119563.png\" style=\"width:100%\" /></li>\r\n        </ul>\r\n      </div>\r\n\r\n      <div class=\"kit-card\">\r\n        <h3 class=\"kit-title\">Kit Básico</h3>\r\n        <ul class=\"kit-items\">\r\n          <li>Número de peito</li>\r\n          <li>Chip de cronometragem</li>\r\n          <li>Medalha de participação pós-prova</li>\r\n          <li>Camisa oficial em poliamida</li>\r\n          <li>Ecobag</li><li><img alt=\"\" src=\"https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88514/dc04dde2b0db47b5b6a665c58c45ac10639281185395333486.jpg\" style=\"width:100%\" /><br /></li>\r\n        </ul>\r\n      </div>\r\n\r\n      <div class=\"kit-card\">\r\n        <h3 class=\"kit-title\">Kit Finisher</h3>\r\n        <ul class=\"kit-items\">\r\n          <li>Número de peito</li>\r\n          <li>Chip de cronometragem</li>\r\n          <li>Medalha de participação pós-prova</li>\r\n          <li>Camisa oficial em poliamida</li>\r\n          <li>Ecobag</li>\r\n          <li>Camisa Finisher em poliamida</li><li><img alt=\"\" src=\"https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88514/fe8919014fa4454f965544ac6bc975cb639281184526855385.jpg\" style=\"width:100%\" /><br /></li>\r\n        </ul>\r\n      </div>\r\n\r\n    </div>\r\n\r\n    \r\n    <h2><br /></h2>\r\n    <div class=\"table-container\"><br /></div>\r\n\r\n  </div>\r\n\r\n\r\n"
+  },
+  {
+   "title": "TERMO DE AUTORIZAÇÃO RETIRADA DE KIT TERCEIROS",
+   "description": "<div>📑 Termos para Retirada do Kit<br /><br />Para a retirada de kits (especialmente por terceiros), é obrigatória a apresentação dos documentos abaixo preenchidos e assinados:<br /><br /><a href=\"https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/73165/8441136eda70465cba4bef80bf0df0e8638871538265500468.pdf\" target=\"_blank\">TERMO DE AUTORIZAÇÃO PARA RETIRADA DE KIT.pdf</a><br /></div>"
+  },
+  {
+   "title": "TERMO DE RESPONSABILIDADE E MÉDICO",
+   "description": "<div>📄 Termo de Responsabilidade e Atestado Médico (PDF) <br /><br /><i>Obrigatório entregar no momento da retirada do kit<br /></i><br /><a href=\"https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/73165/10ef22e0fc8d4671bab33834619e619d638871537288113517.pdf\" target=\"_blank\">TERMO DE RESPONSABILIDADE E MÉDICO.pdf</a><br /></div>"
+  },
+  {
+   "title": "HOTEL PARCEIRO",
+   "description": "<div><b>🏨 Hotel Parceiro Oficial<br /></b><i style=\"background-color:rgb(255, 255, 0)\">Brasília Imperial Hotel<br /></i>Aproveite benefícios exclusivos garantidos para atletas do evento ao realizar sua reserva diretamente com o hotel:<br />⏰ Check-in antecipado: A partir das 11h<br />⏰ Late Check-out: Até as 16h<br />🍳 Café da manhã especial: Servido a partir das 4h no dia da prova<br /><br />📱 Como Reservar:<br />WhatsApp: (61) 3425-0012<br />E-mail: reservas@brasiliaimperialhotel.com.br<br />💡 Informe que é cliente MKS Esportes no ato da reserva para garantir os descontos e benefícios.<br /></div>"
+  }
+ ],
+ "description": "Confira o evento MEIA DAS PONTES 2027 - EDIÇÃO ESPECIAL 20 ANOS, organizado por MKS ESPORTES no dia 07/03/2027.",
+ "activityType": "fitness.course",
+ "sharingText": "Dá um olhada neste evento que encontrei no Ticket Sports: MEIA DAS PONTES 2027 - EDIÇÃO ESPECIAL 20 ANOS - https://www.ticketsports.com.br/e/MEIA+DAS+PONTES+2027+-+EDIÇÃO+ESPECIAL+20+ANOS-88514",
+ "showRelatedEvents": true,
+ "showEventStore": false,
+ "isSportsWeekParticipant": false,
+ "registrationButtonText": "INSCREVA-SE",
+ "isAcceptingRegistration": true,
+ "paymentMethods": {
+  "cardInstallments": 2,
+  "pI": true,
+  "bankSlip": true
+ },
+ "linkLP": null,
+ "gooleCode": "",
+ "googleCode": "",
+ "pixelFacebook": "",
+ "aPIConversion": null,
+ "hasPlugin": false,
+ "organizer": "MKS ESPORTES",
+ "organizerDocumentNumber": "04439539000100",
+ "organizerEmail": "atendimento@mksesportes.com.br",
+ "date": "07/03/2027",
+ "realDate": "2027-03-07 06:30",
+ "isFavorite": false,
+ "isInCart": false,
+ "address": "PONTE JK: Brasília, DF, Brasil",
+ "isVirtualEvent": false,
+ "uri": "https://www.ticketsports.com.br/e/MEIA+DAS+PONTES+2027+-+EDI%C3%87%C3%83O+ESPECIAL+20+ANOS-88514",
+ "hasStay22": false,
+ "hasRavenn": false,
+ "eventId": 88514,
+ "logoImageSource": "https://cdn.ticketsports.com.br/ticketagora/images/thumb/LXN1HYI9YJMVXDK5I5HV4IFKI0SDQW10ZUSU17LE4F8PUDI2AD.png",
+ "headerImageSource": "https://cdn.ticketsports.com.br/ticketagora/images/NKBDFI1JHO24PJ21RT9DIIR74EDMR0PMIBVI0Z5US33VGRKFFY.png",
+ "title": "MEIA DAS PONTES 2027 - EDIÇÃO ESPECIAL 20 ANOS",
+ "isSoldOut": false,
+ "status": "Aberto"
+}
