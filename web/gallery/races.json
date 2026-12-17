@@ -1,5 +1,44 @@
 [
   {
+    "name": "Circuito das Estações – Outono",
+    "km": 5,
+    "milestone": "firstRace",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2014-03-23",
+    "certificate": "certificates/circuito-das-estacoes-outono-2014.pdf"
+  },
+  {
+    "name": "Circuito das Estações – Inverno",
+    "km": 5,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2014-05-25"
+  },
+  {
+    "name": "Circuito das Estações – Primavera",
+    "km": 5,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2014-09-14",
+    "certificate": "certificates/circuito-das-estacoes-primavera-2014.pdf"
+  },
+  {
+    "name": "Circuito das Estações – Verão",
+    "km": 5,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2014-12-07",
+    "certificate": "certificates/circuito-das-estacoes-verao-2014.pdf"
+  },
+  {
     "name": "Cross Urbano da Caixa",
     "km": 6,
     "milestone": "",
@@ -7,7 +46,9 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2016-04-30",
-    "strava": "https://www.strava.com/activities/561133409"
+    "strava": "https://www.strava.com/activities/561133409",
+    "device": "Polar",
+    "deviceUrl": "https://flow.polar.com/shared/7eac88b8ec5947d900fe0cd78724144f"
   },
   {
     "name": "Wings for Life",
@@ -18,6 +59,8 @@
     "estado": "DF",
     "date": "2016-05-08",
     "strava": "https://www.strava.com/activities/569506944",
+    "device": "Polar",
+    "deviceUrl": "https://flow.polar.com/shared/7eac88bb1956245c512c157339a8c98b",
     "certificate": "certificates/wings-for-life-2016.pdf"
   },
   {
@@ -28,7 +71,9 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2017-04-01",
-    "strava": "https://www.strava.com/activities/924055705"
+    "strava": "https://www.strava.com/activities/924055705",
+    "device": "Polar",
+    "deviceUrl": "https://flow.polar.com/shared/7eac88bbee8013af7fc6410a4fd60df9"
   },
   {
     "name": "Meia das Torres",
@@ -143,12 +188,16 @@
       {
         "id": "Trecho 8",
         "km": 8.59,
-        "strava": "https://www.strava.com/activities/1021226517"
+        "strava": "https://www.strava.com/activities/1021226517",
+        "device": "Polar",
+        "deviceUrl": "https://flow.polar.com/shared/7eac88bb612fa1c86bd19fb58b120eda"
       },
       {
         "id": "Trecho 11",
         "km": 7.16,
-        "strava": "https://www.strava.com/activities/1021287003"
+        "strava": "https://www.strava.com/activities/1021287003",
+        "device": "Polar",
+        "deviceUrl": "https://flow.polar.com/shared/7eac88c0f96c7b6a4a4b303fe3db7892"
       }
     ]
   },
@@ -438,7 +487,9 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2018-04-14",
-    "strava": "https://www.strava.com/activities/1508952821"
+    "strava": "https://www.strava.com/activities/1508952821",
+    "device": "Polar",
+    "deviceUrl": "https://flow.polar.com/shared/7eac88c03c78f07686e3f99daa26652b"
   },
   {
     "name": "Night Run",
@@ -484,7 +535,9 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2020-07-31",
-    "strava": "https://www.strava.com/activities/3844012794"
+    "strava": "https://www.strava.com/activities/3844012794",
+    "device": "Polar",
+    "deviceUrl": "https://flow.polar.com/shared/7eac88c0e8d556f099d76ef94528e70d"
   },
   {
     "name": "Volta ao Lago - Trecho 12",
