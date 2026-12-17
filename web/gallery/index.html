@@ -112,11 +112,12 @@
        centres the whole stage in the viewport via this transform. */
     .stage { transition: transform .7s cubic-bezier(.22,.61,.36,1); }
     .scroller { position: relative; z-index: 1; overflow-x: auto; overflow-y: hidden; border-top: 1px solid #20242c; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
-    /* Progress scrubber below the timeline (oldest → today). The shoe stays
-       fixed at the horizontal centre and the year ribbon slides under it with
-       the timeline's scroll, so every year keeps a fixed minimum width and its
-       label never collides with its neighbours, however many years there are.
-       The shoe still wears toward today, doubling as the scroll indicator. */
+    /* Progress scrubber below the timeline (oldest → today). The shoe walks
+       along the year ribbon with the timeline's scroll; the ribbon's ends stay
+       pinned to the track's ends and it only slides to reveal the years in
+       between, so every year keeps a fixed minimum width and its label never
+       collides with its neighbours, however many years there are. The shoe
+       still wears toward today, doubling as the scroll indicator. */
     .shoe-track { position: relative; margin: 14px var(--gutter) 0; height: 58px; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease; }
     .shoe-track.shown { opacity: 1; }
     /* The ground the shoe walks on — a real dirt running surface that footprints
@@ -136,9 +137,9 @@
     .puff { position: absolute; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(206,176,128,.82), rgba(206,176,128,0) 72%); animation: puff var(--d,1s) ease-out forwards; }
     @keyframes puff { 0%{ transform: translate(0,4px) scale(.3); opacity: 0; } 18%{ opacity: var(--o,.6); } 100%{ transform: translate(var(--dx,0), var(--dy,-34px)) scale(var(--s,2.6)); opacity: 0; } }
     /* The sliding layer. The window is taller than the track (dust rises above
-       it) and fades the ribbon out at both edges, so years glide in and out and
-       the ends (oldest year, TODAY) only show up when the scroll reaches them. */
-    .shoe-window { position: absolute; left: 0; right: 0; top: -44px; bottom: 0; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+       it) and fades an edge only while more ribbon lies beyond it (--fl/--fr,
+       set in applyShoe), so years glide in and out but a pinned end never fades. */
+    .shoe-window { position: absolute; left: 0; right: 0; top: -44px; bottom: 0; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); }
     .shoe-ribbon { position: absolute; left: 0; top: 44px; height: 58px; width: 0; will-change: transform; }
     /* Year marks on the ribbon — a tick + year at the start of each year with
        races, a dotted stretch for collapsed empty years, TODAY at the end. */
@@ -974,19 +975,34 @@
         spawnFootprint(m); spawnDust(m);
       });
     })();
-    // A single progress value drives BOTH where the ribbon sits under the shoe
-    // and the shoe's wear, so they always move together. pv is the fraction of
-    // the ribbon from the oldest year's tick (0) to TODAY's tick (1); the shoe
-    // stays at the track's centre and the ribbon (plus the dirt texture) slides
-    // so that point is under it.
-    var shoeRibbonEl=document.getElementById("shoeRibbon"), _ribbonLen=0;
+    // A single progress value drives the shoe's wear AND where it stands on the
+    // ribbon. pv is the fraction of the ribbon from the oldest year's tick (0) to
+    // TODAY's tick (1). The shoe WALKS along the track; the ribbon is a clamped
+    // camera with a dead zone: it never slides past its ends (the oldest year
+    // stays pinned at the left edge and TODAY at the right edge whenever the
+    // view is at that end), and it only scrolls — just enough — when the shoe
+    // would leave the central zone, to reveal the years in between. A ribbon
+    // that fits the track is stretched to it (buildShoeYears) and never moves.
+    var shoeRibbonEl=document.getElementById("shoeRibbon"), _ribbonLen=0, _padL=0, _padR=0, _camOff=0;
+    var SHOE_ZONE=0.32; // dead zone: the middle of the track, from 32% to 68%
     function applyShoe(pv){
       if(!shoeCtl) return;
       shoeCtl.setProgress(pv);
-      if(!shoeRibbonEl || !shoeTrackEl) return;
-      var off=shoeTrackEl.clientWidth/2 - pv*_ribbonLen;
-      shoeRibbonEl.style.transform="translate3d("+off.toFixed(1)+"px,0,0)";
+      if(!shoeRibbonEl || !shoeTrackEl || !shoeEl) return;
+      var W=shoeTrackEl.clientWidth, C=_padL+_ribbonLen+_padR;
+      var sx=_padL+pv*_ribbonLen;                 // the shoe's x on the ribbon content
+      var off=_camOff, zl=W*SHOE_ZONE, zr=W*(1-SHOE_ZONE);
+      if(sx+off<zl) off=zl-sx; else if(sx+off>zr) off=zr-sx;
+      var lo=Math.min(0, W-C);                    // TODAY's end pinned to the right edge
+      off=off<lo?lo:(off>0?0:off);                // the oldest year's end pinned to the left edge
+      _camOff=off;
+      shoeRibbonEl.style.transform="translate3d("+(off+_padL).toFixed(1)+"px,0,0)";
       shoeTrackEl.style.setProperty("--tx", off.toFixed(1)+"px");
+      // Fade an edge only while there is more ribbon beyond it, so a pinned end
+      // (the oldest year / TODAY) is never faded out.
+      shoeTrackEl.style.setProperty("--fl", Math.min(28, -off).toFixed(1)+"px");
+      shoeTrackEl.style.setProperty("--fr", Math.min(28, off-lo).toFixed(1)+"px");
+      shoeEl.style.left=(sx+off).toFixed(1)+"px";
     }
     function showShoe(){ if(shoeTrackEl) shoeTrackEl.classList.add("shown"); }
     // Press a footprint into the dirt — the sole shape, full shoe width, mirrored
@@ -1030,10 +1046,12 @@
       setTimeout(function(){ if(cloud.parentNode) cloud.parentNode.removeChild(cloud); }, 1700);
     }
     function updateShoe(){
-      if(!shoeCtl || _introActive) return; // intro camera drives the shoe; otherwise scrollLeft does (zoom included)
+      if(!shoeCtl || !_camDone) return; // intro camera drives the shoe; otherwise scrollLeft does (zoom included) — also during a view switch, so the shoe never lags behind it
       var sl=scroller.scrollLeft;
       // Face the scroll direction (deadband avoids jitter); smooth turn via CSS.
-      if(_lastSL!=null){ var d=sl-_lastSL; if(d>0.5) setFace(1); else if(d<-0.5) setFace(-1); }
+      // Not during a view switch: its re-anchoring scroll jump is not motion.
+      if(_introActive) _lastSL=null;
+      else if(_lastSL!=null){ var d=sl-_lastSL; if(d>0.5) setFace(1); else if(d<-0.5) setFace(-1); }
       _lastSL=sl;
       // Position the thumb by which YEAR is in view (even year axis), not raw
       // scroll — so it stays in sync with the main timeline and the year ticks.
@@ -1526,15 +1544,27 @@
         end=Math.max(prev.rs+(prev.kind==="year"?SHOE_YW:prev.rw), prevAnchor+(prevLw+tw)/2+SHOE_PAD);
         prev.rw=end-prev.rs;
       }
+      // Room at each end for the end label and half the shoe, so the shoe stands
+      // right on the oldest year's tick / TODAY's tick with both ends in view.
+      var sh=(shoeEl && shoeEl.offsetWidth ? shoeEl.offsetWidth/2 : 30);
+      _padL=Math.max((lw[0]||0)/2, sh)+6; _padR=Math.max(tw/2, sh)+6;
+      // A ribbon shorter than the track is stretched to fill it, so its ends sit
+      // on the track's ends and only the shoe moves.
+      var avail=(shoeTrackEl ? shoeTrackEl.clientWidth : 0) - _padL - _padR;
+      if(end>0 && avail>end){
+        var k=avail/end;
+        segs.forEach(function(g){ g.rs*=k; g.rw*=k; g.anchor*=k; });
+        end=avail;
+      }
       segs.forEach(function(g,i){
         labs[i].style.left=g.anchor+"px";
         if(g.kind==="gap") host.insertAdjacentHTML("afterbegin", '<span class="shoe-gapline" style="left:'+g.rs+'px;width:'+g.rw+'px"></span>');
       });
       labs[segs.length].style.left=end+"px";
       _ribbonLen=end;
-      if(shoeRibbonEl) shoeRibbonEl.style.width=(end+tw)+"px";
+      if(shoeRibbonEl) shoeRibbonEl.style.width=(end+_padR)+"px";
       _yearAxis=segs;
-      if(shoeCtl) applyShoe(shoeCur); // re-centre the current position on the new ribbon
+      if(shoeCtl) applyShoe(shoeCur); // re-place the shoe (and re-clamp the camera) on the new ribbon
     }
     // Map a 1× content-x on the main timeline to the ribbon fraction (0 = the
     // oldest year's tick, 1 = TODAY): find the column the x falls in and place
