@@ -46,7 +46,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2016-04-30",
-    "strava": "https://www.strava.com/activities/561133409",
+    "strava": "https://www.strava.com/activities/561133409/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7eac88b8ec5947d900fe0cd78724144f"
   },
@@ -58,7 +58,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2016-05-08",
-    "strava": "https://www.strava.com/activities/569506944",
+    "strava": "https://www.strava.com/activities/569506944/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7eac88bb1956245c512c157339a8c98b",
     "certificate": "certificates/wings-for-life-2016.pdf"
@@ -71,7 +71,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2017-04-01",
-    "strava": "https://www.strava.com/activities/924055705",
+    "strava": "https://www.strava.com/activities/924055705/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7eac88bbee8013af7fc6410a4fd60df9"
   },
@@ -86,7 +86,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2021-02-07",
-    "strava": "https://strava.app.link/w4jOPLMHY3b",
+    "strava": "https://www.strava.com/activities/4749221848/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea678c378bc9fabbf999bd1eaa4b9b5"
   },
@@ -98,7 +98,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2021-10-10",
-    "strava": "https://strava.app.link/JjUDDOdiW3b",
+    "strava": "https://www.strava.com/activities/6095074853/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7e5a542a0ce582f18569aee920145059",
     "certificate": "certificates/maratona-monumental-brasilia-2021.pdf"
@@ -111,7 +111,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2026-01-18",
-    "strava": "https://strava.app.link/TX5oGV1TX3b",
+    "strava": "https://www.strava.com/activities/17091591848/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/modern/activity/21585752947",
     "certificate": "certificates/fast-run-10k-2026.pdf"
@@ -124,7 +124,7 @@
     "pais": "BR",
     "estado": "RJ",
     "date": "2026-06-07",
-    "strava": "https://strava.app.link/33AyvX7hW3b",
+    "strava": "https://www.strava.com/activities/18826793708/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/modern/activity/23166275648",
     "certificate": "certificates/maratona-do-rio-2026.pdf"
@@ -137,7 +137,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2023-10-01",
-    "strava": "https://strava.app.link/7FpmSG1f03b",
+    "strava": "https://www.strava.com/activities/9955256319/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea67de9790664716768a3ea0ffbb83d"
   },
@@ -149,7 +149,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2023-10-28",
-    "strava": "https://strava.app.link/00phoAcg03b",
+    "strava": "https://www.strava.com/activities/10121968731/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea67dea8ddd3ae3a41ac3c1cad16238"
   },
@@ -161,7 +161,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2023-11-05",
-    "strava": "https://strava.app.link/O0SWCyhg03b",
+    "strava": "https://www.strava.com/activities/10164919328/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7e7b2b9466ca6dfc05b6982a09b00d07"
   },
@@ -173,7 +173,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2017-05-07",
-    "strava": "https://strava.app.link/O2ESusKb03b",
+    "strava": "https://www.strava.com/activities/975039566/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea67da91019ebf7ddfd4e9895e2bae5"
   },
@@ -188,14 +188,14 @@
       {
         "id": "Trecho 8",
         "km": 8.59,
-        "strava": "https://www.strava.com/activities/1021226517",
+        "strava": "https://www.strava.com/activities/1021226517/flyover?origin=shared",
         "device": "Polar",
         "deviceUrl": "https://flow.polar.com/shared/7eac88bb612fa1c86bd19fb58b120eda"
       },
       {
         "id": "Trecho 11",
         "km": 7.16,
-        "strava": "https://www.strava.com/activities/1021287003",
+        "strava": "https://www.strava.com/activities/1021287003/flyover?origin=shared",
         "device": "Polar",
         "deviceUrl": "https://flow.polar.com/shared/7eac88c0f96c7b6a4a4b303fe3db7892"
       }
@@ -209,7 +209,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2020-12-27",
-    "strava": "https://strava.app.link/Zzp70uVb03b",
+    "strava": "https://www.strava.com/activities/4523587696/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea67daa430368d74316e574f4146c70"
   },
@@ -221,7 +221,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2021-07-25",
-    "strava": "https://strava.app.link/dMcYnz3b03b",
+    "strava": "https://www.strava.com/activities/5684412825/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea670e2612352f2bc488669849a64e8"
   },
@@ -233,7 +233,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2022-03-19",
-    "strava": "https://strava.app.link/KRTJhP8b03b",
+    "strava": "https://www.strava.com/activities/6850814862/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea67dad912525386c33344d2803c507"
   },
@@ -245,7 +245,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2023-03-12",
-    "strava": "https://strava.app.link/g5qvnrgc03b",
+    "strava": "https://www.strava.com/activities/8702169466/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea67daf9350e7cf99be6f0111c8bb20"
   },
@@ -257,7 +257,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2023-08-27",
-    "strava": "https://strava.app.link/z3JM7Cqc03b",
+    "strava": "https://www.strava.com/activities/9730850045/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea67db1e36fd34a5d1577c52b7f407d",
     "certificate": "certificates/flying-run-2023.pdf"
@@ -270,7 +270,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2024-01-27",
-    "strava": "https://strava.app.link/cS0dJUjm03b",
+    "strava": "https://www.strava.com/activities/10642877794/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea680482e218c914047bc94dbfb8361"
   },
@@ -282,7 +282,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2024-06-09",
-    "strava": "https://strava.app.link/gX9uGkrm03b",
+    "strava": "https://www.strava.com/activities/11610802557/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/15822114380"
   },
@@ -294,7 +294,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2024-06-23",
-    "strava": "https://strava.app.link/IvwUrv7m03b",
+    "strava": "https://www.strava.com/activities/11718946395/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/16054006729"
   },
@@ -306,7 +306,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2024-09-21",
-    "strava": "https://strava.app.link/zm248von03b",
+    "strava": "https://www.strava.com/activities/12470717773/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/17096426895"
   },
@@ -318,7 +318,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2024-10-12",
-    "strava": "https://strava.app.link/XsIFIVBn03b",
+    "strava": "https://www.strava.com/activities/12640796334/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/17270114041"
   },
@@ -330,7 +330,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2024-11-03",
-    "strava": "https://strava.app.link/NZXNTsKn03b",
+    "strava": "https://www.strava.com/activities/12812846605/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/17447338956"
   },
@@ -342,7 +342,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2025-01-19",
-    "strava": "https://strava.app.link/1Ejv9F2n03b",
+    "strava": "https://www.strava.com/activities/13396094938/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/18044586996"
   },
@@ -354,7 +354,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2025-02-01",
-    "strava": "https://strava.app.link/MFdf0ydo03b",
+    "strava": "https://www.strava.com/activities/13513619107/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/18163007112"
   },
@@ -366,7 +366,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2025-03-30",
-    "strava": "https://strava.app.link/aadDT2ko03b",
+    "strava": "https://www.strava.com/activities/14029387047/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/18679999516"
   },
@@ -378,7 +378,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2025-07-27",
-    "strava": "https://strava.app.link/UJjkwxyo03b",
+    "strava": "https://www.strava.com/activities/15248450006/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/19859832577"
   },
@@ -390,7 +390,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2025-08-02",
-    "strava": "https://strava.app.link/8Sk8ssEo03b",
+    "strava": "https://www.strava.com/activities/15323677785/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/19930502594",
     "certificate": "certificates/flying-run-sunset-brasilia-2025.pdf"
@@ -403,7 +403,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2025-11-30",
-    "strava": "https://strava.app.link/OnjzBUKo03b",
+    "strava": "https://www.strava.com/activities/16609049662/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/21130390152"
   },
@@ -415,7 +415,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2026-01-31",
-    "strava": "https://strava.app.link/fM9byX4o03b",
+    "strava": "https://www.strava.com/activities/17243526718/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/21725100725"
   },
@@ -427,7 +427,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2026-02-08",
-    "strava": "https://strava.app.link/KzcvNDfp03b",
+    "strava": "https://www.strava.com/activities/17327778690/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/21802448452"
   },
@@ -439,7 +439,7 @@
     "pais": "BR",
     "estado": "GO",
     "date": "2026-05-16",
-    "strava": "https://strava.app.link/LPALJjmp03b",
+    "strava": "https://www.strava.com/activities/18534702824/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/22905781811"
   },
@@ -451,7 +451,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2026-05-23",
-    "strava": "https://strava.app.link/p5TvaSsp03b",
+    "strava": "https://www.strava.com/activities/18627455723/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/22988673242"
   },
@@ -463,7 +463,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2017-12-09",
-    "strava": "https://strava.app.link/BDpye4fG13b",
+    "strava": "https://www.strava.com/activities/1308626397/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea6850e98a660e8d2858e03118484e8"
   },
@@ -475,7 +475,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2018-03-03",
-    "strava": "https://strava.app.link/jvcFLj3F13b",
+    "strava": "https://www.strava.com/activities/1434848564/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea6850c255110bca30eb6ecaee8b49c"
   },
@@ -487,7 +487,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2018-04-14",
-    "strava": "https://www.strava.com/activities/1508952821",
+    "strava": "https://www.strava.com/activities/1508952821/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7eac88c03c78f07686e3f99daa26652b"
   },
@@ -499,7 +499,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2018-05-15",
-    "strava": "https://strava.app.link/fDzEetVF13b",
+    "strava": "https://www.strava.com/activities/1568214077/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea6850919b5f713602dfedf6d75bb9a"
   },
@@ -511,7 +511,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2019-02-17",
-    "strava": "https://strava.app.link/gAQEwzvW13b",
+    "strava": "https://www.strava.com/activities/2155441596/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea6880228a64fee6aa7ead6fe49ea19"
   },
@@ -523,7 +523,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2019-08-03",
-    "strava": "https://strava.app.link/A8E9Jq9W13b",
+    "strava": "https://www.strava.com/activities/2588171839/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea6880b40faa3826289107387bbea05"
   },
@@ -535,7 +535,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2020-07-31",
-    "strava": "https://www.strava.com/activities/3844012794",
+    "strava": "https://www.strava.com/activities/3844012794/flyover?origin=shared",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7eac88c0e8d556f099d76ef94528e70d"
   },
@@ -547,7 +547,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2025-07-06",
-    "strava": "https://strava.app.link/u2oeU8Erk4b",
+    "strava": "https://www.strava.com/activities/15027505262/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/app/activity/19651659524"
   },
@@ -562,14 +562,14 @@
       {
         "id": "Trecho 2",
         "km": 7.02,
-        "strava": "https://strava.app.link/ule5Do1rk4b",
+        "strava": "https://www.strava.com/activities/13118607764/flyover?origin=shared",
         "device": "Garmin",
         "deviceUrl": "https://connect.garmin.com/app/activity/17763153195"
       },
       {
         "id": "Trecho 10",
         "km": 10.56,
-        "strava": "https://strava.app.link/rTpF3hmsk4b",
+        "strava": "https://www.strava.com/activities/13121927325/flyover?origin=shared",
         "device": "Garmin",
         "deviceUrl": "https://connect.garmin.com/app/activity/17766446967"
       }
@@ -583,7 +583,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2026-07-26",
-    "strava": "https://strava.app.link/vKgln5Wy54b",
+    "strava": "https://www.strava.com/activities/19471370899/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/modern/activity/23737789663?share_unique_id=55",
     "certificate": "certificates/asics-run-challenge-brasilia-2026.pdf"
@@ -596,7 +596,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2026-09-05",
-    "strava": "https://strava.app.link/bVuInDxAc6b",
+    "strava": "https://www.strava.com/activities/20052446509/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/modern/activity/24251990503?share_unique_id=63"
   },
@@ -608,7 +608,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2026-09-26",
-    "strava": "https://strava.app.link/4NioV7w1M6b",
+    "strava": "https://www.strava.com/activities/20342593557/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/modern/activity/24510083415?share_unique_id=65"
   },
@@ -620,7 +620,7 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2026-09-27",
-    "strava": "https://strava.app.link/qQgSNwS1M6b",
+    "strava": "https://www.strava.com/activities/20348992974/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/modern/activity/24515525947?share_unique_id=67"
   },
@@ -632,9 +632,64 @@
     "pais": "BR",
     "estado": "DF",
     "date": "2026-11-01",
-    "strava": "https://strava.app.link/gvGrmhNgI7b",
+    "strava": "https://www.strava.com/activities/20815746351/flyover?origin=shared",
     "device": "Garmin",
     "deviceUrl": "https://connect.garmin.com/modern/activity/24927281307?share_unique_id=69",
     "certificate": "certificates/new-balance-15k-brasilia-2026.pdf"
+  },
+  {
+    "name": "CBR Lago Sul",
+    "km": 10.15,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2015-06-28",
+    "strava": "https://www.strava.com/activities/385799423/flyover?origin=shared",
+    "device": "Polar",
+    "deviceUrl": "https://flow.polar.com/shared/7eac8ae185869fb2f5484e743240637c"
+  },
+  {
+    "name": "1ª Corrida do Engenheiro",
+    "km": 5.05,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2016-12-11",
+    "strava": "https://www.strava.com/activities/799377950/flyover?origin=shared",
+    "device": "Polar",
+    "deviceUrl": "https://flow.polar.com/shared/7eac8ae1db4f15a919c83512aa8c51cf"
+  },
+  {
+    "name": "Brasília 40k de Revezamento",
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2023-03-05",
+    "legs": [
+      {
+        "id": "Bloco 1",
+        "km": 10.24,
+        "strava": "https://www.strava.com/activities/8667567330/flyover?origin=shared",
+        "device": "Polar",
+        "deviceUrl": "https://flow.polar.com/shared/7eac8ae23d07bcb389402ed79b592e1e"
+      },
+      {
+        "id": "Bloco 2",
+        "km": 5.02,
+        "strava": "https://www.strava.com/activities/8667579327/flyover?origin=shared",
+        "device": "Polar",
+        "deviceUrl": "https://flow.polar.com/shared/7eac8ae2536c436ec6c2ed1a19adddfb"
+      },
+      {
+        "id": "Bloco 3",
+        "km": 5.1,
+        "strava": "https://www.strava.com/activities/8667583407/flyover?origin=shared",
+        "device": "Polar",
+        "deviceUrl": "https://flow.polar.com/shared/7eac8ae2e4e665be11536c35002ed4d2"
+      }
+    ]
   }
 ]
