@@ -107,6 +107,10 @@
     "estado": "",
     "pais": "DK"
   },
+  "aarau||ch": {
+    "estado": "AG",
+    "pais": "CH"
+  },
   "aarhus||dk": {
     "estado": "",
     "pais": "DK"
@@ -119,6 +123,10 @@
     "estado": "ENG",
     "pais": "GB"
   },
+  "abenra||dk": {
+    "estado": "",
+    "pais": "DK"
+  },
   "abersoch||gb": {
     "estado": "",
     "pais": "GB"
@@ -126,6 +134,10 @@
   "abingdon||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "abondant||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "abruzzo||it": {
     "estado": "",
@@ -1063,6 +1075,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "bar-sur-aube||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "barbacena barbacena||br": {
     "estado": "",
     "pais": "PT"
@@ -1178,6 +1194,10 @@
   "beaconsfield||ca": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "beauchamp||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "beaulieu-sur-layon||fr": {
     "estado": "",
@@ -1703,6 +1723,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "boudreville||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "bouillargues||fr": {
     "estado": "",
     "pais": "FR"
@@ -1991,6 +2015,10 @@
     "estado": "ENG",
     "pais": "GB"
   },
+  "bruges||fr": {
+    "estado": "",
+    "pais": "BE"
+  },
   "bruksvallarna||se": {
     "estado": "",
     "pais": "SE"
@@ -2278,6 +2306,10 @@
   "cambrils||es": {
     "estado": "",
     "pais": "ES"
+  },
+  "camoel||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "campbeltown||gb": {
     "estado": "",
@@ -2875,6 +2907,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "chateaubourg||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "chateauroux||fr": {
     "estado": "",
     "pais": "FR"
@@ -3254,6 +3290,10 @@
   "copenhague||dk": {
     "estado": "",
     "pais": "DK"
+  },
+  "coray||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "cordoba||es": {
     "estado": "AN",
@@ -3695,6 +3735,10 @@
     "estado": "ENG",
     "pais": "GB"
   },
+  "douains||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "douai||fr": {
     "estado": "",
     "pais": "FR"
@@ -4067,6 +4111,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "epfig||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "epidavros||gr": {
     "estado": "",
     "pais": "DE"
@@ -4142,6 +4190,10 @@
   "estrada de arace | arace, domingos martins | brasil||br": {
     "estado": "ES",
     "pais": "BR"
+  },
+  "esvres-sur-indre||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "etampes||fr": {
     "estado": "",
@@ -5079,6 +5131,10 @@
     "estado": "G",
     "pais": "EC"
   },
+  "gueret||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "guichen||fr": {
     "estado": "",
     "pais": "FR"
@@ -5522,6 +5578,10 @@
   "huasca de ocampo||mx": {
     "estado": "HID",
     "pais": "MX"
+  },
+  "huez||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "hue||vn": {
     "estado": "",
@@ -6211,6 +6271,10 @@
     "estado": "ENG",
     "pais": "GB"
   },
+  "kigali||rw": {
+    "estado": "",
+    "pais": "RW"
+  },
   "kilcunda||au": {
     "estado": "VIC",
     "pais": "AU"
@@ -6555,6 +6619,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "la maxe||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "la palmyre||fr": {
     "estado": "",
     "pais": "FR"
@@ -6715,6 +6783,10 @@
     "estado": "MA",
     "pais": "US"
   },
+  "langeais||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "langkawi||my": {
     "estado": "02",
     "pais": "MY"
@@ -6744,6 +6816,10 @@
     "pais": "PT"
   },
   "larnaca||cy": {
+    "estado": "",
+    "pais": "CY"
+  },
+  "larnaka||cy": {
     "estado": "",
     "pais": "CY"
   },
@@ -6916,6 +6992,10 @@
     "pais": "NL"
   },
   "lege-cap-ferret||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "lehon||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -7231,6 +7311,10 @@
     "estado": "",
     "pais": "IT"
   },
+  "lomza||pl": {
+    "estado": "",
+    "pais": "PL"
+  },
   "london borough of tower hamlets||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -7290,6 +7374,10 @@
   "lorena lorena||br": {
     "estado": "SP",
     "pais": "BR"
+  },
+  "lorenzago di cadore||it": {
+    "estado": "",
+    "pais": "IT"
   },
   "lorient||fr": {
     "estado": "",
@@ -8035,6 +8123,10 @@
     "estado": "AZ",
     "pais": "US"
   },
+  "mesologgi||gr": {
+    "estado": "",
+    "pais": "GR"
+  },
   "messine||it": {
     "estado": "",
     "pais": "IT"
@@ -8106,6 +8198,10 @@
   "millersburg||us": {
     "estado": "IA",
     "pais": "US"
+  },
+  "millevaches||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "milsons point||au": {
     "estado": "NSW",
@@ -9451,6 +9547,10 @@
     "estado": "PA",
     "pais": "BR"
   },
+  "pace||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "pacifica||us": {
     "estado": "CA",
     "pais": "US"
@@ -10020,6 +10120,10 @@
     "pais": "HR"
   },
   "ploemeur||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "ploeren||fr": {
     "estado": "",
     "pais": "FR"
   },
@@ -11115,6 +11219,10 @@
     "estado": "",
     "pais": "RU"
   },
+  "rybnik||pl": {
+    "estado": "",
+    "pais": "PL"
+  },
   "ryde||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -12011,6 +12119,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "sausset-les-pins||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "savannah||us": {
     "estado": "GA",
     "pais": "US"
@@ -12182,6 +12294,10 @@
   "seville||es": {
     "estado": "AN",
     "pais": "ES"
+  },
+  "seyssel||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "shanghai||cn": {
     "estado": "",
@@ -12943,6 +13059,10 @@
     "estado": "",
     "pais": "UZ"
   },
+  "tassin-la-demi-lune||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "taubate taubate||br": {
     "estado": "SP",
     "pais": "BR"
@@ -13587,6 +13707,10 @@
     "estado": "",
     "pais": "MN"
   },
+  "ulice||cz": {
+    "estado": "",
+    "pais": "CZ"
+  },
   "ullensaker||no": {
     "estado": "",
     "pais": "NO"
@@ -13834,6 +13958,14 @@
   "verbier||ch": {
     "estado": "",
     "pais": "CH"
+  },
+  "verdun||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
+  "verfeil||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "verlinghem||fr": {
     "estado": "",
