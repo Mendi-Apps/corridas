@@ -74,6 +74,15 @@
     "city": "Brasília",
     "pais": "BR",
     "estado": "DF",
+    "date": "2015-06-06"
+  },
+  {
+    "name": "Cross Urbano da Caixa",
+    "km": 6,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
     "date": "2016-04-30",
     "strava": "https://www.strava.com/activities/561133409/flyover?origin=shared",
     "device": "Polar",
