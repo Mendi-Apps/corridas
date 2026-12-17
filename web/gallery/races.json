@@ -1,5 +1,36 @@
 [
   {
+    "name": "Cross Urbano da Caixa",
+    "km": 6,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2016-04-30",
+    "strava": "https://www.strava.com/activities/561133409"
+  },
+  {
+    "name": "Wings for Life",
+    "km": 13.4,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2016-05-08",
+    "strava": "https://www.strava.com/activities/569506944",
+    "certificate": "certificates/wings-for-life-2016.pdf"
+  },
+  {
+    "name": "Cross Urbano da Caixa",
+    "km": 6.04,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2017-04-01",
+    "strava": "https://www.strava.com/activities/924055705"
+  },
+  {
     "name": "Meia das Torres",
     "km": 21.097,
     "milestones": [
@@ -100,6 +131,26 @@
     "strava": "https://strava.app.link/O2ESusKb03b",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea67da91019ebf7ddfd4e9895e2bae5"
+  },
+  {
+    "name": "Volta do Lago",
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2017-06-04",
+    "legs": [
+      {
+        "id": "Trecho 8",
+        "km": 8.59,
+        "strava": "https://www.strava.com/activities/1021226517"
+      },
+      {
+        "id": "Trecho 11",
+        "km": 7.16,
+        "strava": "https://www.strava.com/activities/1021287003"
+      }
+    ]
   },
   {
     "name": "15k Brasília",
@@ -380,6 +431,16 @@
     "deviceUrl": "https://flow.polar.com/shared/7ea6850c255110bca30eb6ecaee8b49c"
   },
   {
+    "name": "Cross Urbano da Caixa",
+    "km": 5.46,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2018-04-14",
+    "strava": "https://www.strava.com/activities/1508952821"
+  },
+  {
     "name": "Night Run",
     "km": 10,
     "milestone": "",
@@ -414,6 +475,16 @@
     "strava": "https://strava.app.link/A8E9Jq9W13b",
     "device": "Polar",
     "deviceUrl": "https://flow.polar.com/shared/7ea6880b40faa3826289107387bbea05"
+  },
+  {
+    "name": "Desafio Candy Run (virtual)",
+    "km": 10.54,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2020-07-31",
+    "strava": "https://www.strava.com/activities/3844012794"
   },
   {
     "name": "Volta ao Lago - Trecho 12",
