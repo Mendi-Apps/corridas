@@ -40,6 +40,35 @@
   },
   {
     "name": "Cross Urbano da Caixa",
+    "km": 7,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2014-11-15"
+  },
+  {
+    "name": "Corrida de Reis",
+    "km": 10,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2015-01-31",
+    "certificate": "certificates/corrida-de-reis-2015.pdf"
+  },
+  {
+    "name": "Wings for Life",
+    "km": 11.51,
+    "milestone": "",
+    "city": "Brasília",
+    "pais": "BR",
+    "estado": "DF",
+    "date": "2015-05-03",
+    "certificate": "certificates/wings-for-life-2015.pdf"
+  },
+  {
+    "name": "Cross Urbano da Caixa",
     "km": 6,
     "milestone": "",
     "city": "Brasília",
