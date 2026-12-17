@@ -112,16 +112,18 @@
        centres the whole stage in the viewport via this transform. */
     .stage { transition: transform .7s cubic-bezier(.22,.61,.36,1); }
     .scroller { position: relative; z-index: 1; overflow-x: auto; overflow-y: hidden; border-top: 1px solid #20242c; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
-    /* Progress scrubber: the shoe is the thumb of a thin track below the
-       timeline (oldest → today). It rides the track with scroll and wears
-       toward today, doubling as the timeline's scroll-position indicator. */
+    /* Progress scrubber below the timeline (oldest → today). The shoe stays
+       fixed at the horizontal centre and the year ribbon slides under it with
+       the timeline's scroll, so every year keeps a fixed minimum width and its
+       label never collides with its neighbours, however many years there are.
+       The shoe still wears toward today, doubling as the scroll indicator. */
     .shoe-track { position: relative; margin: 14px var(--gutter) 0; height: 58px; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease; }
     .shoe-track.shown { opacity: 1; }
     /* The ground the shoe walks on — a real dirt running surface that footprints
        get pressed into and fade from. */
-    .shoe-terrain { position: absolute; left: 0; right: 0; top: 30px; height: 18px; border-radius: 2px; overflow: hidden; background-color: #4a3724; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='52'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.55' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='52' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 80% at 30% 0%, rgba(120,90,58,.5), transparent 60%), linear-gradient(180deg,#5c4630 0%, #3d2d1c 64%, #2b1f12 100%); background-size: 180px 52px, 100% 100%, 100% 100%; background-repeat: repeat, no-repeat, no-repeat; background-blend-mode: overlay, normal, normal; box-shadow: inset 0 1px 0 rgba(255,224,180,.06), inset 0 -5px 9px -4px rgba(0,0,0,.6), 0 7px 18px -8px rgba(0,0,0,.75); }
+    .shoe-terrain { position: absolute; left: 0; right: 0; top: 30px; height: 18px; border-radius: 2px; overflow: hidden; background-color: #4a3724; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='52'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.55' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='52' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 80% at 30% 0%, rgba(120,90,58,.5), transparent 60%), linear-gradient(180deg,#5c4630 0%, #3d2d1c 64%, #2b1f12 100%); background-size: 180px 52px, 100% 100%, 100% 100%; background-repeat: repeat, no-repeat, no-repeat; background-blend-mode: overlay, normal, normal; background-position: var(--tx, 0px) 0, 0 0, 0 0; box-shadow: inset 0 1px 0 rgba(255,224,180,.06), inset 0 -5px 9px -4px rgba(0,0,0,.6), 0 7px 18px -8px rgba(0,0,0,.75); }
     /* darker clods + light pebbles scattered on the dirt */
-    .shoe-terrain::before { content: ""; position: absolute; inset: 0; opacity: .6; background-image: radial-gradient(circle at 14% 60%, rgba(0,0,0,.45) 0 1.6px, transparent 2.2px), radial-gradient(circle at 33% 32%, rgba(255,230,190,.16) 0 1.2px, transparent 1.8px), radial-gradient(circle at 52% 70%, rgba(0,0,0,.4) 0 1.8px, transparent 2.4px), radial-gradient(circle at 71% 40%, rgba(255,230,190,.13) 0 1.1px, transparent 1.7px), radial-gradient(circle at 88% 64%, rgba(0,0,0,.4) 0 1.5px, transparent 2.1px); background-size: 96px 18px; background-repeat: repeat-x; }
+    .shoe-terrain::before { content: ""; position: absolute; inset: 0; opacity: .6; background-image: radial-gradient(circle at 14% 60%, rgba(0,0,0,.45) 0 1.6px, transparent 2.2px), radial-gradient(circle at 33% 32%, rgba(255,230,190,.16) 0 1.2px, transparent 1.8px), radial-gradient(circle at 52% 70%, rgba(0,0,0,.4) 0 1.8px, transparent 2.4px), radial-gradient(circle at 71% 40%, rgba(255,230,190,.13) 0 1.1px, transparent 1.7px), radial-gradient(circle at 88% 64%, rgba(0,0,0,.4) 0 1.5px, transparent 2.1px); background-size: 96px 18px; background-repeat: repeat-x; background-position: var(--tx, 0px) 0; }
     /* lit contact edge where the shoe meets the dirt */
     .shoe-terrain::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(214,176,120,.3) 12%, rgba(214,176,120,.3) 88%, transparent); }
     .shoe-prints { position: absolute; left: 0; right: 0; top: 28px; height: 26px; pointer-events: none; }
@@ -133,15 +135,22 @@
     .dust-cloud { position: absolute; pointer-events: none; }
     .puff { position: absolute; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(206,176,128,.82), rgba(206,176,128,0) 72%); animation: puff var(--d,1s) ease-out forwards; }
     @keyframes puff { 0%{ transform: translate(0,4px) scale(.3); opacity: 0; } 18%{ opacity: var(--o,.6); } 100%{ transform: translate(var(--dx,0), var(--dy,-34px)) scale(var(--s,2.6)); opacity: 0; } }
-    .shoe-lab { position: absolute; top: 38px; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8b94a4; white-space: nowrap; }
-    .shoe-lab-start { left: 0; }
-    .shoe-lab-end { right: 0; color: #3b82f6; }
-    /* Year marks along the scrubber — a small tick + year for each intermediate
-       year (the oldest year and TODAY remain the prominent end labels). */
+    /* The sliding layer. The window is taller than the track (dust rises above
+       it) and fades the ribbon out at both edges, so years glide in and out and
+       the ends (oldest year, TODAY) only show up when the scroll reaches them. */
+    .shoe-window { position: absolute; left: 0; right: 0; top: -44px; bottom: 0; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+    .shoe-ribbon { position: absolute; left: 0; top: 44px; height: 58px; width: 0; will-change: transform; }
+    /* Year marks on the ribbon — a tick + year at the start of each year with
+       races, a dotted stretch for collapsed empty years, TODAY at the end. */
     .shoe-years { position: absolute; left: 0; right: 0; top: 0; height: 100%; }
     .shoe-yr { position: absolute; top: 38px; transform: translateX(-50%); font-size: 10px; font-weight: 700; letter-spacing: .02em; color: #9aa3b4; white-space: nowrap; }
     .shoe-yr::before { content: ""; position: absolute; left: 50%; top: -10px; width: 1px; height: 8px; background: #5b6678; transform: translateX(-50%); }
-    .shoe-stage { position: absolute; left: 0; bottom: 23px; width: clamp(54px, 6vw, 80px); transform: translateX(0); pointer-events: none; will-change: left, transform; }
+    .shoe-yr.today { font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #3b82f6; }
+    .shoe-yr.today::before { background: #3b82f6; }
+    .shoe-yr.gap { color: #6f7889; font-weight: 600; }
+    .shoe-yr.gap::before { top: -8px; width: 5px; height: 5px; border-radius: 50%; background: #5b6678; }
+    .shoe-gapline { position: absolute; top: 31px; height: 0; border-top: 2px dotted rgba(214,176,120,.42); }
+    .shoe-stage { position: absolute; left: 50%; bottom: 23px; width: clamp(54px, 6vw, 80px); transform: translateX(-50%); pointer-events: none; }
     /* A single contact shadow that stays on the dirt (does not bob with the shoe),
        so the shoe reads as standing on ONE ground — the real terrain. */
     .shoe-stage::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -2px; height: 7px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.5), rgba(0,0,0,0) 70%); z-index: -1; }
@@ -271,10 +280,10 @@
     <div class="scroller"><div class="track" id="track"></div></div>
     <div class="shoe-track" id="shoeTrack" aria-hidden="true">
       <span class="shoe-terrain"></span>
-      <div class="shoe-prints" id="shoePrints"></div>
-      <div class="shoe-years" id="shoeYears"></div>
-      <span class="shoe-lab shoe-lab-start" id="shoeLabStart"></span>
-      <span class="shoe-lab shoe-lab-end" id="shoeLabEnd"></span>
+      <div class="shoe-window"><div class="shoe-ribbon" id="shoeRibbon">
+        <div class="shoe-prints" id="shoePrints"></div>
+        <div class="shoe-years" id="shoeYears"></div>
+      </div></div>
       <div class="shoe-stage" id="shoeStage"></div>
     </div>
   </div>
@@ -965,15 +974,19 @@
         spawnFootprint(m); spawnDust(m);
       });
     })();
-    // A single progress value drives BOTH the thumb's position along the track
-    // and the shoe's wear, so they always move together.
+    // A single progress value drives BOTH where the ribbon sits under the shoe
+    // and the shoe's wear, so they always move together. pv is the fraction of
+    // the ribbon from the oldest year's tick (0) to TODAY's tick (1); the shoe
+    // stays at the track's centre and the ribbon (plus the dirt texture) slides
+    // so that point is under it.
+    var shoeRibbonEl=document.getElementById("shoeRibbon"), _ribbonLen=0;
     function applyShoe(pv){
       if(!shoeCtl) return;
       shoeCtl.setProgress(pv);
-      // left:p% + translateX(-p%) keeps the thumb fully inside the track at the
-      // ends (left-aligned at 0, right-aligned at 1, centred in between).
-      shoeEl.style.left = (pv*100) + "%";
-      shoeEl.style.transform = "translateX(" + (-pv*100) + "%)";
+      if(!shoeRibbonEl || !shoeTrackEl) return;
+      var off=shoeTrackEl.clientWidth/2 - pv*_ribbonLen;
+      shoeRibbonEl.style.transform="translate3d("+off.toFixed(1)+"px,0,0)";
+      shoeTrackEl.style.setProperty("--tx", off.toFixed(1)+"px");
     }
     function showShoe(){ if(shoeTrackEl) shoeTrackEl.classList.add("shown"); }
     // Press a footprint into the dirt — the sole shape, full shoe width, mirrored
@@ -1032,12 +1045,12 @@
       // over to the auto-drift. Done here, not in buildShoeYears, because the today
       // marker / endPos aren't laid out yet when the axis is first built. The even
       // year ticks (at i/N) stay put, so the thumb still aligns with the year in view.
-      if(_yearAxis.length>=2 && endPos!=null && endPos>0){
+      if(_yearAxis.length>=1 && endPos!=null && endPos>0){
         var _last=_yearAxis[_yearAxis.length-1];
         var _tx=(endPos + scroller.clientWidth*0.62)/(_zoom||1);
         if(_tx>_last.x0+1) _last.x1=_tx;
       }
-      var target=_yearAxis.length>=2 ? yearAxisFrac(focus)
+      var target=_yearAxis.length>=1 ? yearAxisFrac(focus)
                  : ((endPos!=null && endPos>0) ? clamp(sl/endPos, 0, 1) : 0);
       shoeCur += (target - shoeCur) * 0.12; // easing toward the scroll-derived target
       applyShoe(shoeCur);
@@ -1397,13 +1410,8 @@
       // empty-year gap-collapse + density-based widths then shrink the timeline.
       var races=(viewMode==="highlights") ? _data.races.filter(isHighlight) : _data.races;
       render(races,_data.loc,_data.paises);
-      // Scrubber end labels: oldest (rendered) year on the left, "today" on the right.
-      var _yrs=races.map(function(r){return +String(r.date||"").slice(0,4);}).filter(Boolean);
-      var _ls=document.getElementById("shoeLabStart"), _le=document.getElementById("shoeLabEnd");
-      if(_ls) _ls.textContent = _yrs.length ? Math.min.apply(null,_yrs) : "";
-      if(_le) _le.textContent = T.today;
       endPos=startScroll(); // "today" scroll offset (auto-advance upper bound)
-      buildShoeYears();     // year ticks spaced along the scrubber
+      buildShoeYears();     // the sliding year ribbon under the shoe
     }
     function draw(){
       fitPage(); // header text may have changed (language switch) → re-fit before measuring
@@ -1468,48 +1476,76 @@
         s.lab.style.left=(d<lo?lo:(d>hi?hi:d))+"px";
       }
     }
-    // Year marks along the scrubber: every intermediate year between the oldest
-    // (shoeLabStart) and TODAY (shoeLabEnd) gets an even-spaced tick — INCLUDING
-    // years collapsed into dotted gaps (e.g. years with no highlight in the
-    // highlights view), so the scrubber stays a continuous year axis. Read from
-    // both event-year (.ylabel) and gap (.gylab) labels.
+    // The year ribbon under the shoe. It mirrors the main timeline column by
+    // column: each year with races is a segment opening with a tick + its year,
+    // each collapsed run of empty years is a short dotted stretch with its
+    // "first–last" label in the middle (like the main timeline's gaps), and TODAY
+    // closes the ribbon. Segment widths are set from the measured label widths
+    // (never below a fixed minimum), so neighbouring labels can't touch in any
+    // language or with any number of years — the ribbon just gets longer and
+    // slides further. Each segment also keeps its 1× content range on the main
+    // timeline so the scroll maps onto the ribbon year by year.
+    var SHOE_YW=72, SHOE_GW=44, SHOE_PAD=18; // min year width, min gap width, min space between labels
     function buildShoeYears(){
       var host=document.getElementById("shoeYears"); if(!host || !scroller) return;
       var track=document.getElementById("track");
-      // Build contiguous per-year content ranges (1× layout space), so the shoe
-      // thumb can be placed on the SAME even year axis as the ticks below — the
-      // thumb tracks which YEAR is in view, not raw scroll (a wide current-year
-      // column would otherwise drag the thumb far from the year shown).
-      var axis=[];
+      var segs=[];
       if(track) Array.prototype.forEach.call(track.querySelectorAll(".sec"), function(s){
         var yl=s.querySelector(".ylabel");
-        if(yl){ var y=parseInt(yl.textContent,10); if(!isNaN(y)) axis.push({y:y, x0:s.offsetLeft, x1:s.offsetLeft+s.offsetWidth}); return; }
-        var dy=s.getAttribute("data-years"); // gap: split its width across its collapsed years
-        if(dy){ var ys=dy.split(",").map(function(t){return parseInt(t,10);}).filter(function(v){return !isNaN(v);});
-          ys.forEach(function(y,i){ var w=s.offsetWidth/ys.length; axis.push({y:y, x0:s.offsetLeft+i*w, x1:s.offsetLeft+(i+1)*w}); }); }
+        if(yl){ var y=parseInt(yl.textContent,10); if(!isNaN(y)) segs.push({kind:"year", lab:String(y), x0:s.offsetLeft, x1:s.offsetLeft+s.offsetWidth}); return; }
+        var dy=s.getAttribute("data-years");
+        if(dy){ var ys=dy.split(",").filter(function(t){return t!=="";});
+          if(ys.length) segs.push({kind:"gap", lab:(ys.length>1 ? ys[0]+"\u2013"+ys[ys.length-1] : ys[0]), x0:s.offsetLeft, x1:s.offsetLeft+s.offsetWidth}); }
       });
-      axis.sort(function(a,b){return a.y-b.y;});
-      axis=axis.filter(function(m,i){return i===0 || m.y!==axis[i-1].y;}); // de-dup
-      _yearAxis=axis;
-      // Each year gets an even slot of width 1/N; TODAY sits one slot past the most
-      // recent year (so e.g. 2026 has its own tick and HOJE is spaced after it).
-      var n=axis.length, html="";
-      for(var i=1;i<n;i++){ // include the most recent year (e.g. 2026); HOJE is the end label
-        html+='<span class="shoe-yr" style="left:'+(i/n*100)+'%">'+axis[i].y+'</span>';
-      }
+      // Drop any leading gap (the ribbon starts at the oldest year with races).
+      while(segs.length && segs[0].kind==="gap") segs.shift();
+      // Labels first (unpositioned) so their real widths can be measured.
+      var html="";
+      segs.forEach(function(g){ html+='<span class="shoe-yr'+(g.kind==="gap"?' gap':'')+'">'+esc(g.lab)+'</span>'; });
+      html+='<span class="shoe-yr today">'+esc(T.today)+'</span>';
       host.innerHTML=html;
+      var labs=host.querySelectorAll(".shoe-yr");
+      var lw=Array.prototype.map.call(labs, function(el){ return el.offsetWidth||0; });
+      // Lay the ribbon out left → right. A year's anchor (tick) is its start; a
+      // gap's anchor (dot) is its middle. Consecutive anchors are kept at least
+      // half of each label + SHOE_PAD apart.
+      var x=0, prev=null, prevAnchor=null, prevLw=0;
+      segs.forEach(function(g,i){
+        var start=x;
+        if(prev && prev.kind==="year") start=Math.max(start, prev.rs+SHOE_YW);
+        g.rw = g.kind==="gap" ? Math.max(SHOE_GW, lw[i]+SHOE_PAD) : 0;
+        var a = g.kind==="gap" ? g.rw/2 : 0;
+        if(prevAnchor!=null){ var need=prevAnchor+(prevLw+lw[i])/2+SHOE_PAD; if(start+a<need) start=need-a; }
+        if(prev) prev.rw=start-prev.rs;   // the previous segment runs up to this one
+        g.rs=start; g.anchor=start+a;
+        prev=g; prevAnchor=g.anchor; prevLw=lw[i];
+        x = start + g.rw;
+      });
+      var tw=lw[segs.length]||0, end=0;
+      if(prev){
+        end=Math.max(prev.rs+(prev.kind==="year"?SHOE_YW:prev.rw), prevAnchor+(prevLw+tw)/2+SHOE_PAD);
+        prev.rw=end-prev.rs;
+      }
+      segs.forEach(function(g,i){
+        labs[i].style.left=g.anchor+"px";
+        if(g.kind==="gap") host.insertAdjacentHTML("afterbegin", '<span class="shoe-gapline" style="left:'+g.rs+'px;width:'+g.rw+'px"></span>');
+      });
+      labs[segs.length].style.left=end+"px";
+      _ribbonLen=end;
+      if(shoeRibbonEl) shoeRibbonEl.style.width=(end+tw)+"px";
+      _yearAxis=segs;
+      if(shoeCtl) applyShoe(shoeCur); // re-centre the current position on the new ribbon
     }
-    // Map a 1× content-x to a position on the even year axis. Each year owns a
-    // 1/N slot; the most recent year runs from its tick toward TODAY (=1) as the
-    // view crosses its column, so the thumb keeps moving across it (never freezes)
-    // and reaches HOJE only at today.
+    // Map a 1× content-x on the main timeline to the ribbon fraction (0 = the
+    // oldest year's tick, 1 = TODAY): find the column the x falls in and place
+    // it proportionally inside that column's ribbon segment.
     function yearAxisFrac(x){
-      var A=_yearAxis, N=A.length; if(N<2) return 0;
+      var A=_yearAxis, N=A.length; if(!N || !_ribbonLen) return 0;
       for(var i=0;i<N;i++){
         if(x < A[i].x1 || i===N-1){
           var span=Math.max(1, A[i].x1-A[i].x0), f=(x-A[i].x0)/span;
           f=f<0?0:(f>1?1:f);
-          var fr=(i+f)/N;
+          var fr=(A[i].rs + f*A[i].rw)/_ribbonLen;
           return fr<0?0:(fr>1?1:fr);
         }
       }
@@ -1517,6 +1553,9 @@
     }
     var _rz=null;
     window.addEventListener("resize", function(){ fitPage(); if(_rz) clearTimeout(_rz); _rz=setTimeout(draw,150); });
+    // Web fonts change the label widths the ribbon was laid out with — re-lay it
+    // out once they are in (positions only; no re-render of the timeline).
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(_data) buildShoeYears(); });
 
     // Cache-bust with a per-load token. `no-cache` only *revalidates*, which a
     // CDN edge (or an old service worker) can still satisfy from a stale copy —
