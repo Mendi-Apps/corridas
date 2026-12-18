@@ -283,6 +283,10 @@
     "estado": "NY",
     "pais": "US"
   },
+  "albert park||au": {
+    "estado": "VIC",
+    "pais": "AU"
+  },
   "albion||us": {
     "estado": "IA",
     "pais": "US"
@@ -2190,6 +2194,10 @@
   "burnie||au": {
     "estado": "TAS",
     "pais": "AU"
+  },
+  "burnley||au": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "bursa||tr": {
     "estado": "16",
