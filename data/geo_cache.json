@@ -12551,6 +12551,10 @@
     "estado": "",
     "pais": "PT"
   },
+  "sevenoaks||gb": {
+    "estado": "ENG",
+    "pais": "GB"
+  },
   "sever do vouga||pt": {
     "estado": "",
     "pais": "PT"
@@ -14074,6 +14078,10 @@
   "valay||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "valbom||pt": {
+    "estado": "",
+    "pais": "PT"
   },
   "valence||es": {
     "estado": "",
