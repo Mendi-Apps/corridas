@@ -839,6 +839,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "auray||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "aurec-sur-loire||fr": {
     "estado": "",
     "pais": "FR"
@@ -1286,6 +1290,10 @@
   "beijing||cn": {
     "estado": "",
     "pais": "CN"
+  },
+  "beine-nauroy||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "beinwil am see||ch": {
     "estado": "AG",
@@ -2883,6 +2891,10 @@
     "estado": "",
     "pais": "CZ"
   },
+  "ceyzeriat||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "chabeuil||fr": {
     "estado": "",
     "pais": "FR"
@@ -4227,6 +4239,10 @@
     "estado": "",
     "pais": "ES"
   },
+  "emance||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "embrun||fr": {
     "estado": "",
     "pais": "FR"
@@ -4554,6 +4570,10 @@
   "fleet||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "flers||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "fleurbaix||fr": {
     "estado": "",
@@ -5806,6 +5826,10 @@
   "hornsea east yorkshire hu18 1pz||gb": {
     "estado": "ENG",
     "pais": "GB"
+  },
+  "horsens||dk": {
+    "estado": "",
+    "pais": "DK"
   },
   "horsley park||au": {
     "estado": "NSW",
@@ -8699,6 +8723,10 @@
     "estado": "MG",
     "pais": "BR"
   },
+  "mirto crosia||it": {
+    "estado": "",
+    "pais": "IT"
+  },
   "mississauga||ca": {
     "estado": "ON",
     "pais": "CA"
@@ -8859,6 +8887,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "montbeliard||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "montbrison||fr": {
     "estado": "",
     "pais": "FR"
@@ -8907,6 +8939,10 @@
     "estado": "CB",
     "pais": "ES"
   },
+  "monteux||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "montevideu||br": {
     "estado": "MO",
     "pais": "UY"
@@ -8934,6 +8970,10 @@
   "montreal||ca": {
     "estado": "QC",
     "pais": "CA"
+  },
+  "montrelais||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "montrichard val de cher||fr": {
     "estado": "",
@@ -8995,6 +9035,10 @@
     "estado": "NSW",
     "pais": "AU"
   },
+  "morestel||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "moriguchi||jp": {
     "estado": "",
     "pais": "JP"
@@ -9046,6 +9090,10 @@
   "most||cz": {
     "estado": "",
     "pais": "CZ"
+  },
+  "mouilleron-le-captif||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "moulins||fr": {
     "estado": "",
@@ -9566,6 +9614,10 @@
   "northwest washington||us": {
     "estado": "WA",
     "pais": "US"
+  },
+  "norville||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "norwich||gb": {
     "estado": "ENG",
@@ -10240,6 +10292,10 @@
     "pais": "US"
   },
   "parma||it": {
+    "estado": "",
+    "pais": "IT"
+  },
+  "parme||it": {
     "estado": "",
     "pais": "IT"
   },
@@ -11639,6 +11695,10 @@
     "estado": "",
     "pais": "BG"
   },
+  "roissy-en-brie||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "roissy-en-france||fr": {
     "estado": "",
     "pais": "FR"
@@ -11991,6 +12051,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "saint-jean-le-blanc||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "saint-jean-sur-reyssouze||fr": {
     "estado": "",
     "pais": "FR"
@@ -12159,6 +12223,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "sainte-mere-eglise||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "saire saire||br": {
     "estado": "PE",
     "pais": "BR"
@@ -12262,6 +12330,10 @@
   "sammamish||us": {
     "estado": "WA",
     "pais": "US"
+  },
+  "samoens||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "samois-sur-seine||fr": {
     "estado": "",
@@ -14023,6 +14095,10 @@
     "estado": "",
     "pais": "JP"
   },
+  "torcy||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "torhout||be": {
     "estado": "",
     "pais": "BE"
@@ -14086,6 +14162,10 @@
   "tossa de mar||es": {
     "estado": "",
     "pais": "ES"
+  },
+  "toucy||fr": {
+    "estado": "",
+    "pais": "FR"
   },
   "toulon||fr": {
     "estado": "",
