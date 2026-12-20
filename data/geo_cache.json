@@ -1387,6 +1387,10 @@
     "estado": "",
     "pais": "LK"
   },
+  "beograd||hu": {
+    "estado": "",
+    "pais": "RS"
+  },
   "beograd||rs": {
     "estado": "",
     "pais": "RS"
@@ -9502,6 +9506,10 @@
   "nicosia||cy": {
     "estado": "",
     "pais": "CY"
+  },
+  "nideggen||de": {
+    "estado": "",
+    "pais": "DE"
   },
   "niedernhall||de": {
     "estado": "BW",
