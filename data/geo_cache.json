@@ -1283,6 +1283,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "bedous||fr": {
+    "estado": "",
+    "pais": "FR"
+  },
   "beesands||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -10550,6 +10554,10 @@
   "phalempin||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "phetchaburi||th": {
+    "estado": "",
+    "pais": "TH"
   },
   "philadelphia||us": {
     "estado": "PA",
