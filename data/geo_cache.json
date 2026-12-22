@@ -4963,6 +4963,10 @@
     "estado": "QC",
     "pais": "CA"
   },
+  "gavle||se": {
+    "estado": "",
+    "pais": "SE"
+  },
   "gazeran||fr": {
     "estado": "",
     "pais": "FR"
@@ -5010,6 +5014,10 @@
   "georgetown||us": {
     "estado": "DE",
     "pais": "GY"
+  },
+  "geraldine||nz": {
+    "estado": "AL",
+    "pais": "US"
   },
   "gesnes-le-gandelin||fr": {
     "estado": "",
@@ -5510,6 +5518,10 @@
   "halls gap||au": {
     "estado": "VIC",
     "pais": "AU"
+  },
+  "halmstad||se": {
+    "estado": "",
+    "pais": "SE"
   },
   "halstead||gb": {
     "estado": "ENG",
@@ -6490,6 +6502,10 @@
   "karlovy vary||cz": {
     "estado": "",
     "pais": "CZ"
+  },
+  "karlstad||se": {
+    "estado": "",
+    "pais": "SE"
   },
   "kasese||ug": {
     "estado": "406",
@@ -10026,6 +10042,10 @@
   "osorio||br": {
     "estado": "RS",
     "pais": "BR"
+  },
+  "ostersund||se": {
+    "estado": "",
+    "pais": "SE"
   },
   "ostrava||cz": {
     "estado": "",
@@ -13575,6 +13595,10 @@
     "estado": "",
     "pais": "FI"
   },
+  "sundsvalls gustav adolf district||se": {
+    "estado": "",
+    "pais": "SE"
+  },
   "sungai petani||my": {
     "estado": "02",
     "pais": "MY"
@@ -14646,6 +14670,10 @@
   "vandra||ee": {
     "estado": "",
     "pais": "EE"
+  },
+  "vanersborg||se": {
+    "estado": "",
+    "pais": "SE"
   },
   "vang vieng||la": {
     "estado": "",
