@@ -134,7 +134,8 @@
       var reg = t.closest('.btn-inscricao');
       if (reg) {
         var item = reg.closest('.fonte-item'), nameEl = item && item.querySelector('.fonte-nome-text');
-        track('registration_click', { host: hostOf(reg.getAttribute('href') || ''), source: nameEl ? (nameEl.textContent || '').trim() : '' });
+        // Not `source`: GA4 reads source/medium/campaign as the visit's traffic source.
+        track('registration_click', { host: hostOf(reg.getAttribute('href') || ''), race_source: nameEl ? (nameEl.textContent || '').trim() : '' });
         return;
       }
       var link = t.closest('a[href^="http"]');
