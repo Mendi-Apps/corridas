@@ -5007,6 +5007,10 @@
     "estado": "GO",
     "pais": "BR"
   },
+  "foshan||cn": {
+    "estado": "",
+    "pais": "CN"
+  },
   "fougeres||fr": {
     "estado": "",
     "pais": "FR"
@@ -5667,6 +5671,10 @@
     "estado": "ON",
     "pais": "CA"
   },
+  "greding||de": {
+    "estado": "",
+    "pais": "DE"
+  },
   "green bay||us": {
     "estado": "WI",
     "pais": "US"
@@ -5838,6 +5846,10 @@
   "hai phong||vn": {
     "estado": "",
     "pais": "VN"
+  },
+  "haishu district||cn": {
+    "estado": "",
+    "pais": "CN"
   },
   "haliburton forest||ca": {
     "estado": "ON",
