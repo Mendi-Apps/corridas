@@ -1,114 +1,98 @@
 [main] iniciando scraping...
-[main] 11520 corridas no estado anterior
-[main] priorizando 2 fonte(s) com falha anterior: circuito_das_estacoes, evento_unico/london
+[main] 11545 corridas no estado anterior
+[main] priorizando 1 fonte(s) com falha anterior: circuito_das_estacoes
 [Atletis] 50 candidatos de 54 eventos
 [MKS Esportes] pulando 'Meia De Búzios' (sem distâncias publicadas)
-[Central da Corrida] sem distâncias, pulando: 'Rota61 Aquathlon Brasília 2027 - 1 Etapa'
+[Minhas Inscrições] 164 evento(s) no calendário
+[Minhas Inscrições] 75 candidato(s) de corrida; 23 fora de corrida; 65 sem página pública de detalhe (goMI/externo)
 [Ativo] 0 corridas encontradas
-[Central da Corrida] 27 corridas encontradas
-[Minhas Inscrições] 163 evento(s) no calendário
-[TF Sports App] catálogo: 124 atividade(s) de corrida
-[TF Sports App] filtrado (não é corrida): 'Treinão Da Amizade'[Minhas Inscrições] 75 candidato(s) de corrida; 23 fora de corrida; 64 sem página pública de detalhe (goMI/externo)
-
-[TF Sports App] 50 candidato(s); buscando detalhes...
+[Central da Corrida] sem distâncias, pulando: 'Rota61 Aquathlon Brasília 2027 - 1 Etapa'
+[Circuito das Estações] 0 corridas encontradas
 [TF Sports] catálogo: 124 atividade(s) de corrida
 [TF Sports] 73 candidato(s); buscando detalhes...
-[Circuito das Estações] 0 corridas encontradas
-[Runner Brasil] 9 eventos no calendário
+[TF Sports App] catálogo: 124 atividade(s) de corrida
+[TF Sports App] filtrado (não é corrida): 'Treinão Da Amizade'
+[TF Sports App] 50 candidato(s); buscando detalhes...
+[Central da Corrida] 27 corridas encontradas
 [MKS Esportes] erro ao parsear https://www.mksesportes.com.br/copabrasiliadetriathlon: 0
 [MKS Esportes] 2 corridas encontradas
-[Brasil Corrida] 5 corridas encontradas
+[Runner Brasil] 9 eventos no calendário
 [Yescom] 2 corridas encontradas
 [Portal das Corridas] 189 páginas para inspecionar
 [Iguana Sports] 10 corridas encontradas
+[Conta Passos] 2 corridas encontradas
+[Brasil Corrida] 5 corridas encontradas
 [TF Sports App] pulando 'Woman Run&Dance Londrina' (sem distâncias publicadas)
 [TF Sports App] pulando 'Woman Run&Dance Iguatemi Brasília' (sem distâncias publicadas)
 [TF Sports App] 48 corridas encontradas
-[Conta Passos] 2 corridas encontradas
 [TF Sports] pulando 'Pace Livre - Pré Carnaval' (sem distâncias publicadas)
+[Corridas Brasil] 1178 eventos na listagem, buscando detalhes...
 [TF Sports] 72 corridas encontradas
 [Maratona do Rio] 1 corrida: 2027-05-30 dist=[5.0, 10.0, 21.097, 42.195]
-[Largada Esportiva] HTTP OK 1210B → https://largadaesportiva.com.br/eventos
-[Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
-[Largada Esportiva] HTTP: página obtida (1210B) mas sem eventos reconhecíveis
 [SP City Marathon] artigo SP City não encontrado no calendário
 [São Silvestre] sem horário publicado no site oficial — evento incluído sem horário
 [Ticket Sports] distâncias de 'Trilheiros Trail Run' obtidas do regulamento
-[Runner Brasil] 9 corridas encontradas
-[BMW Berlin Marathon] nenhuma ediÃ§Ã£o futura identificada
 [Maratona de Porto Alegre] 1 corrida encontrada (TS 86759): 42ª Maratona Internacional De Porto Alegre - 2027
-[Largada Esportiva] Playwright https://largadaesportiva.com.br/eventos: 0 respostas JSON interceptadas
-[Corridas Brasil] 1178 eventos na listagem, buscando detalhes...
-[Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
+[BMW Berlin Marathon] nenhuma ediÃ§Ã£o futura identificada
 [TCS New York City Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Correr Brasília] 15 corridas encontradas
+[TCS Sydney Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Portal das Corridas] sem distâncias, pulando: 'Pousão Nigth Run'
+[Portal das Corridas] sem distâncias, pulando: 'Corrida Com Proposito 2027'
 [Stockholm Marathon] erro ao buscar pÃ¡gina: www.stockholmmarathon.se bloqueado (403)
 [Stockholm Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Dublin City Marathon] erro ao buscar pÃ¡gina: Server disconnected without sending a response.
+[Portal das Corridas] sem distâncias, pulando: '2ª Night Run Camanducaia'
 [Dublin City Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Portal das Corridas] 14 corridas encontradas
-[Largada Esportiva] Playwright https://largadaesportiva.com.br/corridas: 0 respostas JSON interceptadas
-[Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
-[Ticket Sports] distâncias de 'Vikings Run 2027' obtidas do regulamento
+[Prague Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Portal das Corridas] sem distâncias, pulando: 'Desafio Da Torre 2027'
 [Athens Classic Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Comrades Marathon] não foi possível extrair data/distância/chegada da página
 [Valencia Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Great North Run] nenhuma ediÃ§Ã£o futura identificada
 [Paris Marathon] erro ao buscar pÃ¡gina: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.schneiderelectricparismarathon.com'. (_ssl.c:1011)
 [Cardiff Half Marathon] erro ao buscar pÃ¡gina: www.cardiffhalfmarathon.co.uk bloqueado (403)
 [Cardiff Half Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Comrades Marathon] não foi possível extrair data/distância/chegada da página
-[Great North Run] nenhuma ediÃ§Ã£o futura identificada
-[TCS Sydney Marathon] nenhuma ediÃ§Ã£o futura identificada
-[Largada Esportiva] Playwright https://largadaesportiva.com.br/calendario: 0 respostas JSON interceptadas
-[Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
-[Prague Marathon] nenhuma ediÃ§Ã£o futura identificada
+[Ticket Sports] distâncias de 'Vikings Run 2027' obtidas do regulamento
+[Portal das Corridas] 23 corridas encontradas
 [RunSignup] API response keys: ['races']
 [RunSignup] total_results: ?
 [RunSignup] página 1: 250 corridas
-[World's Marathons] 7298 eventos no sitemap; buscando todos
-[Volta do Lago] evento não encontrado em nenhuma plataforma
+[Race Roster] 'running': 218 upcoming de 2000
 [RunSignup] página 2: 250 corridas
-[Largada Esportiva] Playwright https://largadaesportiva.com.br/corridas-de-rua: 0 respostas JSON interceptadas
-[Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
-[Race Roster] 'running': 136 upcoming de 2000
+[Race Roster] 'marathon': 176 upcoming de 2000
 [RunSignup] página 3: 250 corridas
-[Bora Correr] 17 corridas encontradas
+[Race Roster] '5k': 159 upcoming de 2000
+[Ticket Sports] distâncias de 'Videira Wine Run 2027' obtidas do regulamento
+[Race Roster] '10k': 185 upcoming de 2000
+[RunSignup] página 4: 250 corridas
+[RunSignup] 1000 corridas brutas no total
+[RunSignup] 919 corridas válidas (81 ignoradas)
+[Race Roster] 'half marathon': 49 upcoming de 300
+[Race Roster] 'trail run': 0 upcoming de 100
+[Race Roster] 5354 eventos únicos após dedup
+[Race Roster] 300 corridas válidas (5054 ignoradas)
+[World's Marathons] 7300 eventos no sitemap; buscando todos
+[Minhas Inscrições] 67 corridas encontradas
+[Ticket Sports] distâncias de 'Happy Birthday Run' obtidas do regulamento
+[Ticket Sports] distâncias de 'Corrida De Carnaval 2027' obtidas do regulamento
+[Ticket Sports] distâncias de 'Tri Power Brasil 2027' obtidas do regulamento
+[Runner Brasil] 9 corridas encontradas
 [Asdeporte] sem distâncias de corrida, pulando: 'Iztaccíhuatl: Sendero Alpino - 9 De Enero 2027'
 [Asdeporte] sem distâncias de corrida, pulando: 'Hike Mariposa Monarca - 10-Enero-2027'
 [Asdeporte] sem distâncias de corrida, pulando: 'Cumbre Volcán La Malinche - 16-Enero-2027'
 [Asdeporte] sem distâncias de corrida, pulando: 'Iztaccíhuatl : Refugio De Los 100 - 23 De Enero 2027'
 [Asdeporte] página 1/5: 16 evento(s)
-[RunSignup] página 4: 250 corridas
-[RunSignup] 1000 corridas brutas no total
 [Asdeporte] sem distâncias de corrida, pulando: 'Érase Una Vez - Carrera Virtual 5K & 10K'
 [Asdeporte] sem distâncias de corrida, pulando: 'Iztaccíhuatl: Sendero Alpino - 31 De Enero 2027'
 [Asdeporte] página 2/5: 16 evento(s)
-[RunSignup] 919 corridas válidas (81 ignoradas)
-[Carreras México] 17 evento(s) no calendário, 15 de corrida[Asdeporte] sem distâncias de corrida, pulando: 'Carrera Kid’S Del Golfo 2027'
-
+[Asdeporte] sem distâncias de corrida, pulando: 'Carrera Kid’S Del Golfo 2027'
 [Asdeporte] página 3/5: 16 evento(s)
-[Largada Esportiva] Playwright https://largadaesportiva.com.br: 1 respostas JSON interceptadas
 [Asdeporte] página 4/5: 16 evento(s)
-[Largada Esportiva] HTML: nenhum card encontrado. Tags raiz: ['noscript', 'div', 'script', 'script']
-[Largada Esportiva] 0 corridas encontradas
-[Minhas Inscrições] 67 corridas encontradas
 [Asdeporte] página 5/5: 8 evento(s)
 [Asdeporte] 72 evento(s) no catálogo → 37 corrida(s)
-[Race Roster] 'marathon': 168 upcoming de 2000
-[Race Roster] '5k': 8 upcoming de 300
-[Ticket Sports] distâncias de 'Videira Wine Run 2027' obtidas do regulamento
-[Carreras México] sem distâncias, pulando: 'Carrera Artesanías 5A Edición'
+[Carreras México] 17 evento(s) no calendário, 15 de corrida
 [Carreras México] sem distâncias, pulando: '12.ª La Sportiva Triple Corona'
-[Race Roster] '10k': 120 upcoming de 2000
-[Ticket Sports] distâncias de 'Happy Birthday Run' obtidas do regulamento
+[Carreras México] sem distâncias, pulando: 'Carrera Artesanías 5A Edición'
 [Carreras México] 13 corridas encontradas
-[Ticket Sports] distâncias de 'Corrida De Carnaval 2027' obtidas do regulamento
-[Race Roster] 'half marathon': 182 upcoming de 2000
-[Race Roster] 'trail run': 28 upcoming de 700
-[Race Roster] 5747 eventos únicos após dedup
-[Race Roster] 304 corridas válidas (5443 ignoradas)
-[Ticket Sports] distâncias de 'Tri Power Brasil 2027' obtidas do regulamento
-[Finishers] 4851 eventos road (de 11954 provas) no Typesense
-[Finishers] buscando horário de 4487 eventos novos ou sem horário em cache (buildId=dkoZX1MfJY1DihRKpqWVU)
 [Ticket Sports] distâncias de 'Treinão Coração Em Movimento' obtidas do regulamento
 [Ticket Sports] distâncias de 'Corrida Turística De Lindóia' obtidas do regulamento
 Ignoring wrong pointing object 6 0 (offset 0)
@@ -121,16 +105,27 @@ Ignoring wrong pointing object 21 0 (offset 0)
 Ignoring wrong pointing object 27 0 (offset 0)
 Ignoring wrong pointing object 38 0 (offset 0)
 Ignoring wrong pointing object 40 0 (offset 0)
+[Finishers] 4851 eventos road (de 11954 provas) no Typesense
+[Finishers] buscando horário de 4485 eventos novos ou sem horário em cache (buildId=dkoZX1MfJY1DihRKpqWVU)
+[Largada Esportiva] HTTP https://largadaesportiva.com.br/eventos: timed out
 [Ticket Sports] distâncias de '2ª Invictas Run' obtidas do regulamento
 Ignoring wrong pointing object 8 0 (offset 0)
 Ignoring wrong pointing object 119 0 (offset 0)
 Ignoring wrong pointing object 120 0 (offset 0)
 [Ticket Sports] distâncias de 'Xrun Edição Especial Pink Edition Búzios RJ' obtidas do regulamento
 [Ticket Sports] distâncias de '1ª Edição Lptr Noturna - Natividade Da Serra-Sp' obtidas do regulamento
-[Ticket Sports] distâncias de 'Corrida Do Chaves 2027 - Etapa SP' obtidas do regulamento
-[Corridas Brasil] 1178 corridas encontradas
-[Ticket Sports] distâncias de '7ª Edição Desafio Lptr - Morro Do Camelo' obtidas do regulamento
 [Atletis] 31 corridas encontradas
+[Ticket Sports] distâncias de 'Corrida Do Chaves 2027 - Etapa SP' obtidas do regulamento
+[Correr Brasília] proxy chain falhou: [Errno -9] Address family for hostname not supported; tentando Playwright...
+[Largada Esportiva] HTTP https://largadaesportiva.com.br/corridas: timed out
+[Ticket Sports] distâncias de '7ª Edição Desafio Lptr - Morro Do Camelo' obtidas do regulamento
+[Volta do Lago] Correr Brasília proxy chain falhou: [Errno -9] Address family for hostname not supported; tentando Playwright...
+[Bora Correr] 17 corridas encontradas
+[playwright] https://correrbrasilia.com.br/calendario/: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://correrbrasilia.com.br/calendario/", waiting until "domcontentloaded"
+
+[Correr Brasília] todos os métodos falharam para https://correrbrasilia.com.br/calendario/
 [Ticket Sports] pulando '101ª Corrida Internacional De São Silvestre' (sem distâncias)
 [Ticket Sports] pulando 'Registro De Treinadores De Santa Catarina 2026' (sem distâncias)
 [Ticket Sports] pulando 'Sun Ultra' (sem distâncias)
@@ -166,19 +161,55 @@ Ignoring wrong pointing object 120 0 (offset 0)
 [Ticket Sports] pulando 'Iron Biker Kids 2027' (sem distâncias)
 [Ticket Sports] pulando 'Ôxe Triatlo Maceió' (sem distâncias)
 [Ticket Sports] pulando 'AP - Federação Amapaense De Triahtlon - Featri - Registro Federativo - 2027' (sem distâncias)
-[Ticket Sports] 542 corridas encontradas
-[World's Marathons] 1232 corridas encontradas
-[US Road Running] 729 corridas encontradas
+[Ticket Sports] 547 corridas encontradas
+[playwright] https://correrbrasilia.com.br/calendario/: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://correrbrasilia.com.br/calendario/", waiting until "domcontentloaded"
+
+[Volta do Lago] Correr Brasília erro: todos os métodos falharam para https://correrbrasilia.com.br/calendario/
+[Largada Esportiva] HTTP https://largadaesportiva.com.br/calendario: timed out
+[Volta do Lago] Largada Esportiva proxy chain falhou: timed out; tentando Playwright...
+[playwright] https://largadaesportiva.com.br/api/Events: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://largadaesportiva.com.br/api/Events", waiting until "domcontentloaded"
+
+[Volta do Lago] evento não encontrado em nenhuma plataforma
 [Finishers] 4821 corridas encontradas
-[Tênis Certo] 143 corrida(s) encontrada(s)
-[main] 10253 registros coletados (antes do merge)
-[main] 10148 registros após validação
+[World's Marathons] 1233 corridas encontradas
+[US Road Running] 729 corridas encontradas
+[Largada Esportiva] HTTP https://largadaesportiva.com.br/corridas-de-rua: timed out
+[Tênis Certo] 146 corrida(s) encontrada(s)
+[Largada Esportiva] HTTP https://largadaesportiva.com.br: timed out
+[Largada Esportiva] Playwright https://largadaesportiva.com.br/eventos: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://largadaesportiva.com.br/eventos", waiting until "domcontentloaded"
+
+[Largada Esportiva] Playwright https://largadaesportiva.com.br/corridas: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://largadaesportiva.com.br/corridas", waiting until "domcontentloaded"
+
+[Largada Esportiva] Playwright https://largadaesportiva.com.br/calendario: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://largadaesportiva.com.br/calendario", waiting until "domcontentloaded"
+
+[Corridas Brasil] 1178 corridas encontradas
+[Largada Esportiva] Playwright https://largadaesportiva.com.br/corridas-de-rua: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://largadaesportiva.com.br/corridas-de-rua", waiting until "domcontentloaded"
+
+[Largada Esportiva] Playwright https://largadaesportiva.com.br: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://largadaesportiva.com.br/", waiting until "domcontentloaded"
+
+[Largada Esportiva] 0 corridas encontradas
+[main] 10252 registros coletados (antes do merge)
+[main] 10147 registros após validação
 [merger] 3 URL(s) detected as overused inscription links (treating as generic): ['https://tenis.cc/47kvapy', 'https://tenis.cc/4cw9ssp', 'https://tenis.cc/4rl2bqc']
 [main] 9458 corridas após merge
-[main] verificando links de 3118 evento(s) não encontrado(s) no scrape (limite 900.0s)...
-[main] recheck de links: 3066 resgatado(s), 0 removido(s), 0 adiado(s) para a próxima execução
-[main] 13900 corridas após reconciliação
-[main] 13900 corridas após dedup final
+[main] verificando links de 3124 evento(s) não encontrado(s) no scrape (limite 900.0s)...
+[main] recheck de links: 3118 resgatado(s), 0 removido(s), 0 adiado(s) para a próxima execução
+[main] 13906 corridas após reconciliação
+[main] 13906 corridas após dedup final
 [geo] limite de tempo (Nominatim/execução) atingido — adiando resoluções restantes para a próxima execução
 [main] 107 estado(s) resolvido(s) pelo geo cache
 [main] AVISO: 2355 evento(s) removido(s) por localização inválida:
@@ -206,4 +237,4 @@ Ignoring wrong pointing object 120 0 (offset 0)
 [selos] Wikidata indisponível — usando cache de majors: query.wikidata.org bloqueado (403)
 [selos] 7 Majors do Wikidata: ['Berlin Marathon', 'Boston Marathon', 'Chicago Marathon', 'London Marathon', 'New York City Marathon', 'Sydney Marathon', 'Tokyo Marathon']
 [selos] World Athletics indisponível — selos preservados do run anterior: __NEXT_DATA__ não encontrado
-[main] 11545 corridas salvas em /home/runner/work/corridas/corridas/data/corridas.json
+[main] 11551 corridas salvas em /home/runner/work/corridas/corridas/data/corridas.json
