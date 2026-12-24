@@ -8163,6 +8163,10 @@
     "estado": "AR",
     "pais": "US"
   },
+  "liuzhangli||tw": {
+    "estado": "",
+    "pais": "TW"
+  },
   "livadia||gr": {
     "estado": "",
     "pais": "RO"
@@ -10038,6 +10042,10 @@
   "new plymouth||nz": {
     "estado": "TKI",
     "pais": "NZ"
+  },
+  "new taipei||tw": {
+    "estado": "",
+    "pais": "TW"
   },
   "new territories||hk": {
     "estado": "",
