@@ -4399,6 +4399,10 @@
     "estado": "",
     "pais": "ES"
   },
+  "dores do indaia dores do indaia||br": {
+    "estado": "MG",
+    "pais": "BR"
+  },
   "dorking||gb": {
     "estado": "ENG",
     "pais": "GB"
@@ -5542,6 +5546,10 @@
   "gap||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "garanhuns garanhuns||br": {
+    "estado": "PE",
+    "pais": "BR"
   },
   "gardanne||fr": {
     "estado": "",
@@ -6945,6 +6953,10 @@
   },
   "itatiba itatiba||br": {
     "estado": "SP",
+    "pais": "BR"
+  },
+  "itirucu itirucu||br": {
+    "estado": "BA",
     "pais": "BR"
   },
   "itumbiara itumbiara||br": {
