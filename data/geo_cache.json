@@ -12943,6 +12943,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "richland||us": {
+    "estado": "IL",
+    "pais": "US"
+  },
   "richmond||gb": {
     "estado": "VA",
     "pais": "US"
@@ -16282,6 +16286,10 @@
   "ulong||au": {
     "estado": "150",
     "pais": "PW"
+  },
+  "ulrum||nl": {
+    "estado": "GR",
+    "pais": "NL"
   },
   "umea||se": {
     "estado": "",
