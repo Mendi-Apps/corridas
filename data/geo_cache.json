@@ -7187,6 +7187,10 @@
     "estado": "BA",
     "pais": "BR"
   },
+  "juhu||in": {
+    "estado": "MH",
+    "pais": "IN"
+  },
   "juiz de fora||br": {
     "estado": "MG",
     "pais": "BR"
@@ -9623,6 +9627,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "mendig||de": {
+    "estado": "",
+    "pais": "DE"
+  },
   "mendoza||br": {
     "estado": "M",
     "pais": "AR"
@@ -11746,6 +11754,10 @@
   "penafiel||pt": {
     "estado": "",
     "pais": "PT"
+  },
+  "pendle||gb": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "penedo penedo||br": {
     "estado": "AL",
@@ -17170,6 +17182,10 @@
   "west potomac park||us": {
     "estado": "DC",
     "pais": "US"
+  },
+  "west vale||gb": {
+    "estado": "ENG",
+    "pais": "GB"
   },
   "west windsor||us": {
     "estado": "NJ",
