@@ -3467,6 +3467,10 @@
     "estado": "",
     "pais": "FR"
   },
+  "chengdu||cn": {
+    "estado": "",
+    "pais": "CN"
+  },
   "chennai||in": {
     "estado": "TN",
     "pais": "IN"
@@ -17488,6 +17492,10 @@
     "pais": "ES"
   },
   "xiamen||cn": {
+    "estado": "",
+    "pais": "CN"
+  },
+  "xingyi||cn": {
     "estado": "",
     "pais": "CN"
   },
