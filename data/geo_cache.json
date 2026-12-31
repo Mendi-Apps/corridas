@@ -2899,6 +2899,10 @@
     "estado": "PR",
     "pais": "BR"
   },
+  "carangola carangola||br": {
+    "estado": "MG",
+    "pais": "BR"
+  },
   "carapicuiba carapicuiba||br": {
     "estado": "SP",
     "pais": "BR"
@@ -9267,6 +9271,10 @@
     "estado": "MG",
     "pais": "BR"
   },
+  "manhumirim manhumirim||br": {
+    "estado": "MG",
+    "pais": "BR"
+  },
   "manitou springs||us": {
     "estado": "CO",
     "pais": "US"
@@ -11323,6 +11331,10 @@
     "estado": "ON",
     "pais": "CA"
   },
+  "ottawa||us": {
+    "estado": "ON",
+    "pais": "CA"
+  },
   "ouarzazate||ma": {
     "estado": "",
     "pais": "MA"
@@ -12258,6 +12270,10 @@
   "port angeles||us": {
     "estado": "WA",
     "pais": "US"
+  },
+  "port augusta||au": {
+    "estado": "SA",
+    "pais": "AU"
   },
   "port douglas||au": {
     "estado": "QLD",
@@ -13378,6 +13394,10 @@
   "saint helier||je": {
     "estado": "",
     "pais": "JE"
+  },
+  "saint john's||ag": {
+    "estado": "NL",
+    "pais": "CA"
   },
   "saint paul||us": {
     "estado": "MN",
@@ -14826,6 +14846,10 @@
   "siria||ro": {
     "estado": "",
     "pais": "RO"
+  },
+  "sirok - kokutpuszta||hu": {
+    "estado": "",
+    "pais": "HU"
   },
   "sisteron||fr": {
     "estado": "",
@@ -17066,6 +17090,10 @@
   "warszawa||pl": {
     "estado": "",
     "pais": "PL"
+  },
+  "wartrace||us": {
+    "estado": "TN",
+    "pais": "US"
   },
   "warwick||gb": {
     "estado": "ENG",
