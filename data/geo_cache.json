@@ -7199,6 +7199,10 @@
     "estado": "MH",
     "pais": "IN"
   },
+  "juiz de fora juiz de fora||br": {
+    "estado": "MG",
+    "pais": "BR"
+  },
   "juiz de fora||br": {
     "estado": "MG",
     "pais": "BR"
@@ -8586,6 +8590,10 @@
   "limeil-brevannes||fr": {
     "estado": "",
     "pais": "FR"
+  },
+  "limeira limeira||br": {
+    "estado": "SP",
+    "pais": "BR"
   },
   "limerick||ie": {
     "estado": "",
